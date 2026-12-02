@@ -65,10 +65,14 @@ function houseFurnRoom(id, g = houseGeometry()) {
   if (id === 'dining') return { x: g.diningX, y: g.stairW, w: g.diningW + g.blueW, h: g.diningH };
   const map = {
     kitchen: g.zones.kitchen,
-    tvSofa: g.zones.tvRoom,
+    tvChair: g.zones.tvRoom,
+    tvTable: g.zones.tvRoom,
+    tvFridge: g.zones.tvRoom,
     tvBed: g.zones.tvRoom,
+    tvAC: g.zones.tvRoom,
     bed1: g.zones.bed1,
     bed2: g.zones.bed2,
+    bed2AC: g.zones.bed2,
     washer: g.zones.tinWasher,
     reservoir: g.zones.tinReservoir,
     f1Lounge: g.zones.upperLounge,
@@ -309,7 +313,39 @@ function groundFurnArt(id, w, h) {
     return s;
   }
 
-  if (id === 'tvSofa' || id === 'f1LivingSofa') {
+  if (id === 'tvChair') {
+    const arm = Math.max(4, w * .18), bh = Math.max(5.5, h * .24);
+    let s = rect(.5, .5, w - 1, h - 1, '#d4dcd4', '#5c705d', .85, 3);
+    s += rect(.8, .8, w - 1.6, bh, '#9eb39e', '#586d5a', .7, 2.2);
+    s += rect(.8, bh * .7, arm, h - bh * .7 - .8, '#b2c4b2', '#5c705d', .65, 2);
+    s += rect(w - arm - .8, bh * .7, arm, h - bh * .7 - .8, '#b2c4b2', '#5c705d', .65, 2);
+    s += rect(arm + 1.2, bh + .8, w - 2 * arm - 2.4, h - bh - 2.2, '#e2e9e1', '#7c907c', .55, 1.8);
+    return s;
+  }
+
+  if (id === 'tvTable') {
+    let s = rect(.5, .5, w - 1, h - 1, '#dfd2bc', '#735e45', .85, 1.8);
+    s += rect(2, 2, w - 4, h - 4, 'none', '#bfa989', .45, 1.2);
+    s += rect(w * .34, h * .34, w * .28, h * .32, '#5f5345', '#42382e', .55, .8);
+    s += rect(w * .66, 3.5, 2.8, h - 7, '#27342f', '#18201d', .65, 1);
+    return s;
+  }
+
+  if (id === 'tvFridge') {
+    let s = rect(.5, .5, w - 1, h - 1, '#dce5ea', '#4a616b', .9, 2.2);
+    s += rect(2, 2, w - 6.2, h - 4, '#e9eff2', '#7e939c', .5, 1.4);
+    s += line(w - 3.6, 1.5, w - 3.6, h - 1.5, '#617983', .75);
+    s += line(w - 2, 4.5, w - 2, h * .44, '#3f555e', 1.1) + line(w - 2, h * .56, w - 2, h - 4.5, '#3f555e', 1.1);
+    return s;
+  }
+
+  if (id === 'tvAC' || id === 'bed2AC') {
+    let s = rect(.4, .4, w - .8, h - .8, '#c9dee0', '#5a787e', .75, 1.4).replace('/>', ' stroke-dasharray="2.5 1.8"/>');
+    s += line(2.5, h - 2.2, w - 2.5, h - 2.2, '#4c6c73', .8);
+    return s;
+  }
+
+  if (id === 'f1LivingSofa') {
     const bw = Math.min(7.5, w * .26), arm = Math.min(5.5, h * .1);
     let s = rect(.4, .4, w - .8, h - .8, '#d4dcd4', '#5c705d', .85, 2);
     s += rect(w - bw - .4, .4, bw, h - .8, '#9eb39e', '#586d5a', .7, 1.4);
@@ -366,8 +402,8 @@ function groundFurnSvg(id, g) {
   s += `<g transform="${transform({ x: b.x, y: b.y, w: o.w, h: o.h, r: o.r })}">${groundFurnArt(id, o.w, o.h)}</g>`;
   const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
   const shortTag = {
-    dining: 'Dining', kitchen: 'Counter', tvSofa: 'Sofa', tvBed: 'Daybed',
-    bed1: 'Bed 1', bed2: 'Bed 2', washer: 'Washer', reservoir: 'Reservoir',
+    dining: 'Dining', kitchen: 'Counter', tvChair: 'Chair', tvTable: 'TV Table', tvFridge: 'Fridge', tvBed: 'Bed', tvAC: 'AC',
+    bed1: 'Bed 1', bed2: 'Bed 2', bed2AC: 'AC', washer: 'Washer', reservoir: 'Reservoir',
     f1Lounge: 'Pantry / Desk', f1LivingSofa: 'Living Sofa', f1Bed3: 'Front Bed', f1Bed3Ward: 'Wardrobe'
   }[id];
   if (id === 'dining') {
@@ -376,10 +412,16 @@ function groundFurnSvg(id, g) {
   } else if (id === 'bed1' || id === 'bed2' || id === 'tvBed' || id === 'f1Bed3') {
     s += wording(cx, cy + 4, shortTag, 6.8, 'fill="#5c4739" font-weight="650"');
     s += wording(cx, cy + 12.5, `${ft(o.w)} × ${ft(o.h)}`, 5.4, 'fill="#725a49"');
+  } else if (id === 'tvAC' || id === 'bed2AC') {
+    s += wording(cx, cy, 'AC', 4.6, 'fill="#2e4d54" font-weight="700"');
   } else if (id === 'kitchen') {
     s += wording(cx, cy - 1, 'Sink', 5.2, 'fill="#425744" font-weight="600" stroke="#e4ece2" stroke-width="1.6" paint-order="stroke"');
-  } else if (id === 'tvSofa' || id === 'f1LivingSofa') {
-    s += wording(cx - 2, cy, id === 'f1LivingSofa' ? 'Lounge Sofa' : 'Sofa', 5.8, 'fill="#3f5440" font-weight="650"');
+  } else if (id === 'tvChair' || id === 'f1LivingSofa') {
+    s += wording(cx, cy + 1, id === 'f1LivingSofa' ? 'Lounge Sofa' : 'Chair', 5.6, 'fill="#3f5440" font-weight="650"');
+  } else if (id === 'tvTable') {
+    s += `<g transform="translate(${b.x + Math.min(5, b.w * .27)} ${cy}) rotate(-90)">${wording(0, 0, 'TV Table', 4.6, 'fill="#4e3f2d" font-weight="650"')}</g>`;
+  } else if (id === 'tvFridge') {
+    s += wording(cx - 1, cy, 'Fridge', 5.2, 'fill="#334a54" font-weight="650"');
   } else if (id === 'f1Lounge') {
     s += wording(cx + 5, cy + 5, 'Study / Pantry', 4.8, 'fill="#384e3b" font-weight="650"');
   } else if (id === 'f1Bed3Ward') {
@@ -884,11 +926,15 @@ function houseInspector() {
     content += `<div class="rotation-row"><h3 class="mini-title">Orientation</h3><div><span class="angle">${o.r}°</span><button id="rotate" class="rotate" ${canRot ? '' : 'disabled'} title="${canRot ? 'Turn clockwise by 90 degrees' : 'This rotation exceeds the room dimensions'}">${svgIcon('rotate')}Rotate 90°</button></div></div>`;
     const hints = {
       dining: 'Placed inside the U-wrap stair pocket and openly connected blue zone — drag across either zone.',
-      kitchen: 'Placed in the 7′ × 9′ 6″ ground kitchen. Leaves passage to the TV room.',
-      tvSofa: 'Seating inside the 13′ × 9′ 6″ ground TV / living room.',
-      tvBed: 'Daybed inside the 13′ × 9′ 6″ ground TV / living room.',
-      bed1: 'Bed inside ground Bedroom 1 (13′ × 10′).',
-      bed2: 'Bed inside ground Bedroom 2 (13′ × 10′).',
+      kitchen: 'Placed in the 7′ × 9′ 6″ ground kitchen. Leaves passage to the TV room and Bedroom 1.',
+      tvChair: 'Single chair inside the 13′ × 9′ 6″ ground TV / living room (no sofa).',
+      tvTable: 'TV placed on a table along the kitchen dividing wall facing the daybed.',
+      tvFridge: 'Fridge placed along the kitchen dividing wall beside the TV table, clear of the kitchen door.',
+      tvBed: '4′ × 7′ bed inside the 13′ × 9′ 6″ ground TV / living room.',
+      tvAC: 'Overhead split AC mounted high on the north side outer wall of the living room.',
+      bed1: '6′ × 7′ bed inside ground Bedroom 1 (13′ × 10′).',
+      bed2: '5′ × 7′ bed inside ground Bedroom 2 (13′ × 10′).',
+      bed2AC: 'Overhead split AC mounted high on the south side outer wall of Bedroom 2.',
       washer: 'Located in the ground-only far-left tin-shed utility bay (no concrete slab above).',
       reservoir: 'Water reservoir and twin utensils wash area in the ground-only far-left tin-shed bay.',
       f1Lounge: 'Study desk and pantry nook in the 7′ × 9′ 6″ space above the ground kitchen, connecting Blue Hall to the Master Bedroom.',
@@ -907,8 +953,13 @@ function houseAlerts(floor, g) {
   if (floor === 'ground') {
     issues.push('Left-wing & tin-shed dimensions are assumed provisional values — edit in Inspector when measured on site.');
     issues.push(`Verify side double-door (${ft(house.sideDoorW)}) and veranda main double-door (${ft(house.mainDoorW)}) widths and swings on site.`);
-    if (overlap(groundFurnBounds('tvBed', g), groundFurnBounds('tvSofa', g))) {
-      issues.push('TV room daybed and seating overlap in plan.');
+    const tvKeys = ['tvBed', 'tvChair', 'tvTable', 'tvFridge'];
+    for (let i = 0; i < tvKeys.length; i++) {
+      for (let j = i + 1; j < tvKeys.length; j++) {
+        if (overlap(groundFurnBounds(tvKeys[i], g), groundFurnBounds(tvKeys[j], g))) {
+          issues.push(`${houseFurnMeta[tvKeys[i]][0]} and ${houseFurnMeta[tvKeys[j]][0].toLowerCase()} overlap in plan.`);
+        }
+      }
     }
     if (g.bath2W < 48) issues.push(`Bathroom 2 width (${ft(g.bath2W)}) is tight.`);
     const b2Shared = g.leftW - Math.max(g.blueX, g.utilityW + g.bath1W);

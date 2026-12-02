@@ -26,33 +26,33 @@ const BALCONY={depth:36,wall:'right'};
 const fixedWalls={window:'right',topWindow:'top',balconyDoor:'right',ac:'top'};
 const doors=['door','balconyDoor'],windows=['window','topWindow'];
 const defaults={
-  bed:{x:18,y:0,w:72,h:84,r:0},
-  desk:{x:108,y:0,w:84,h:24,r:180},
-  chair1:{x:120,y:26,w:18,h:20,r:180},
-  chair2:{x:162,y:26,w:18,h:20,r:180},
-  wardrobe:{x:120,y:90,w:72,h:24,r:180},
-  vanity:{x:94,y:98,w:24,h:16,r:0},
-  tv:{wall:'bottom',offset:36,span:49,depth:2},
+  bed:{x:105,y:0,w:72,h:84,r:0},
+  desk:{x:0,y:0,w:84,h:24,r:180},
+  chair1:{x:18,y:26,w:18,h:20,r:180},
+  chair2:{x:56,y:26,w:18,h:20,r:180},
+  wardrobe:{x:33,y:90,w:72,h:24,r:180},
+  vanity:{x:0,y:48,w:24,h:16,r:90},
+  tv:{wall:'bottom',offset:110,span:49,depth:2},
   door:{wall:'left',offset:80,span:32,hinge:'end',swing:'in'},
-  window:{wall:'right',offset:2,span:48},
-  topWindow:{wall:'top',offset:138,span:44},
-  balconyDoor:{wall:'right',offset:55,span:32,hinge:'start',swing:'in'},
-  ac:{wall:'top',offset:91,span:34,depth:9},
+  window:{wall:'right',offset:18,span:48},
+  topWindow:{wall:'top',offset:18,span:44},
+  balconyDoor:{wall:'right',offset:82,span:32,hinge:'end',swing:'in'},
+  ac:{wall:'top',offset:76,span:34,depth:9},
   fan:{x:96,y:57,span:44}
 };
 const meta={
   bed:['Bed','bed','#e9c6ad','The starting 6 × 7 ft footprint is measured at the outside of the bed frame. Enter the full frame size if 6 × 7 ft describes your mattress.'],
-  desk:['Two-person desk','desk','#c7d7c0','Each person has 42 in of worktop. The desk sits under the top and right windows. Confirm the sill heights allow room for the monitors.'],
+  desk:['Two-person desk','desk','#c7d7c0','Each person has 42 in of worktop in the study zone near the top window. Confirm the sill height allows room for the monitors.'],
   chair1:['Desk chair 1','chair','#d1ded0','The curved back marks the rear of the chair. Pull it back to test seating space.'],
   chair2:['Desk chair 2','chair','#d1ded0','The curved back marks the rear of the chair. Pull it back to test seating space.'],
-  wardrobe:['Sliding wardrobe','wardrobe','#ead7b2','Sliding panels face the work area. The wardrobe shares the interior wall with the dressing table.'],
-  vanity:['Dressing table','desk','#e8cfd1','A compact dressing table with a wall-mounted, face-lit mirror and a stool tucked underneath. Select it to check the space in front.'],
-  tv:['Wall-mounted TV','tv','#d2d7d7','The 49 in starting width allows for a 55 in diagonal TV. Use the actual cabinet width and mount projection once you choose the model.'],
-  door:['Entry door','door','#ecdbc6','The bedroom entry is provisional. Check its location and swing against the landing.'],
-  window:['Right window','window','#cbdfe0','A 4 ft starting opening beside the desk, overlooking the front balcony. Adjust its position along the right wall.'],
-  topWindow:['Top window','window','#cbdfe0','The starting opening brings light to the desk. Its position is adjustable along the 16 ft exterior wall.'],
-  balconyDoor:['Balcony door','door','#ecdbc6','The starting 32 in door opens into the room, keeping the 3 ft balcony clear. Drag it along the front wall or edit the offset.'],
-  ac:['Split AC · overhead','ac','#c9dee0','Indoor unit mounted high on the top exterior wall. Its dashed outline indicates the overhead projection. Check mounting height and service space for your chosen unit.']
+  wardrobe:['Sliding wardrobe','wardrobe','#ead7b2','Sliding panels face into the dressing and study zone, clear of the left entry door swing.'],
+  vanity:['Dressing table','desk','#e8cfd1','A compact dressing table along the west wall with a wall-mounted, face-lit mirror and a stool tucked underneath. Select it to check the space in front.'],
+  tv:['Wall-mounted TV','tv','#d2d7d7','The 49 in starting width allows for a 55 in diagonal TV opposite the foot of the bed. Use the actual cabinet width and mount projection once you choose the model.'],
+  door:['Entry door','door','#ecdbc6','The bedroom entry from the Upper Study / Pantry is provisional. Check its location and swing against the wardrobe clearance.'],
+  window:['Right window','window','#cbdfe0','A 4 ft starting opening beside the bed, overlooking the front balcony. Adjust its position along the right wall.'],
+  topWindow:['Top window','window','#cbdfe0','The starting opening brings natural daylight onto the two-person desk. Its position is adjustable along the 16 ft exterior wall.'],
+  balconyDoor:['Balcony door','door','#ecdbc6','The starting 32 in corner door opens into the room, keeping the 3 ft balcony clear and giving 21 in left / 15 in right bedside space (18 in each side if outward or sliding).'],
+  ac:['Split AC · overhead','ac','#c9dee0','Indoor unit mounted high on the top exterior wall above the bed-desk transition aisle. Check mounting height and service space for your chosen unit.']
 };
 const keys=Object.keys(meta);
 const walls=['top','right','bottom','left'];
@@ -87,10 +87,14 @@ const houseDefaults={
   furn:{
     dining:{dx:18,dy:18,w:48,h:36,r:0},
     kitchen:{dx:60,dy:6,w:24,h:78,r:0},
-    tvSofa:{dx:96,dy:24,w:30,h:66,r:0},
-    tvBed:{dx:16,dy:0,w:60,h:78,r:0},
+    tvChair:{dx:38,dy:12,w:28,h:28,r:0},
+    tvTable:{dx:0,dy:6,w:18,h:40,r:0},
+    tvFridge:{dx:0,dy:50,w:26,h:26,r:0},
+    tvBed:{dx:72,dy:0,w:48,h:84,r:90},
+    tvAC:{dx:38,dy:0,w:34,h:8,r:0},
     bed1:{dx:82,dy:36,w:72,h:84,r:180},
-    bed2:{dx:72,dy:48,w:72,h:84,r:90},
+    bed2:{dx:72,dy:60,w:60,h:84,r:90},
+    bed2AC:{dx:14,dy:112,w:34,h:8,r:180},
     washer:{dx:12,dy:16,w:28,h:28,r:0},
     reservoir:{dx:8,dy:10,w:48,h:52,r:0},
     f1Lounge:{dx:12,dy:6,w:60,h:24,r:0},
@@ -115,10 +119,14 @@ const houseRanges={
 const houseFurnMeta={
   dining:['Dining table','desk','#ead9bc'],
   kitchen:['Kitchen counter','wardrobe','#d2dfd0'],
-  tvSofa:['TV room seating','chair','#d4dcd4'],
-  tvBed:['TV room daybed','bed','#e9c6ad'],
-  bed1:['Bedroom 1 bed','bed','#e9c6ad'],
-  bed2:['Bedroom 2 bed','bed','#e9c6ad'],
+  tvChair:['TV room chair','chair','#d4dcd4'],
+  tvTable:['TV on table','tv','#dfd7c5'],
+  tvFridge:['Fridge','ac','#dce5ea'],
+  tvBed:['TV room bed (4×7)','bed','#e9c6ad'],
+  tvAC:['Living room AC (overhead)','ac','#c9dee0'],
+  bed1:['Bedroom 1 bed (6×7)','bed','#e9c6ad'],
+  bed2:['Bedroom 2 bed (5×7)','bed','#e9c6ad'],
+  bed2AC:['Bedroom 2 AC (overhead)','ac','#c9dee0'],
   washer:['Washing machine (utility)','ac','#dce5e7'],
   reservoir:['Water reservoir & wash','window','#cbe0e4'],
   f1Lounge:['1st floor study / pantry','desk','#d2dfd0'],
@@ -127,7 +135,7 @@ const houseFurnMeta={
   f1Bed3Ward:['1st floor front wardrobe','wardrobe','#ead7b2']
 };
 const houseFurnFloor={
-  dining:'ground',kitchen:'ground',tvSofa:'ground',tvBed:'ground',bed1:'ground',bed2:'ground',washer:'ground',reservoir:'ground',
+  dining:'ground',kitchen:'ground',tvChair:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',washer:'ground',reservoir:'ground',
   f1Lounge:'first',f1LivingSofa:'first',f1Bed3:'first',f1Bed3Ward:'first'
 };
 const houseFurnKeys=Object.keys(houseFurnMeta);
@@ -254,7 +262,7 @@ try{
   if(cache&&typeof cache==='object'){
     if(validHouse(cache.house)){
       house=loadHouse(cache.house);
-      const legacyV1={kitchen:{dx:60,dy:6,w:24,h:84,r:0},bed1:{dx:42,dy:0,w:72,h:84,r:0},bed2:{dx:42,dy:0,w:72,h:84,r:0}};
+      const legacyV1={kitchen:{dx:60,dy:6,w:24,h:84,r:0},tvBed:{dx:16,dy:0,w:60,h:78,r:0},bed1:{dx:42,dy:0,w:72,h:84,r:0},bed2:{dx:42,dy:0,w:72,h:84,r:0}};
       for(const [k,o] of Object.entries(legacyV1)){
         const f=house.furn[k];
         if(f&&f.dx===o.dx&&f.dy===o.dy&&f.w===o.w&&f.h===o.h&&f.r===o.r)house.furn[k]=clone(houseDefaults.furn[k]);
@@ -263,6 +271,9 @@ try{
     houseSelected=houseKeys.includes(cache.houseSelected)?cache.houseSelected:houseSelected;
     if(valid(cache.items)){
       state=loadPlan(cache.items);
+      if(state.bed.x===18&&state.bed.y===0&&state.bed.r===0&&state.desk.x===108&&state.balconyDoor.offset===55){
+        state=clone(defaults);
+      }
       view=views.includes(cache.view)?cache.view:(cache.ceilingView===true?'ceiling':view);
       ceilingView=view==='ceiling';
       selected=keys.includes(cache.selected)?cache.selected:selected;

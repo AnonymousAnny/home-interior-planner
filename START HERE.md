@@ -17,11 +17,11 @@ These concrete rooms reflect site measurements and are locked in the planner:
 
 - **Top row (`9′ 6″` / `114″` deep):**
   - **Kitchen (ground):** **`7′ × 9′ 6″`** (`84″ × 114″`, `66.5 sq ft`) — lower open archway to the blue zone and doors to the TV room and Bedroom 1.
-  - **TV / Living room (ground):** **`13′ × 9′ 6″`** (`156″ × 114″`, `123.5 sq ft`) — connects to the kitchen and lower veranda.
+  - **TV / Living room (ground):** **`13′ × 9′ 6″`** (`156″ × 114″`, `123.5 sq ft`) — connects to the kitchen and lower veranda; includes a `4′ × 7′` bed against the veranda wall, single chair (no sofa), TV on table, fridge along the kitchen wall, and overhead AC on the north outer wall.
   - **Veranda (ground):** **`6′ × 9′ 6″`** (`72″ × 114″`, `57 sq ft`) — outward-swinging double main entrance (`3′ 8″` / `44″` provisional width) with front window beside it on the east wall, plus doors to the TV room and Bedroom 2.
 - **Bottom row (`10′ 0″` / `120″` deep):**
   - **Bedroom 1 (ground):** **`13′ × 10′`** (`156″ × 120″`, `130 sq ft`) — doors from kitchen and to Bedroom 2; `6′ × 7′` bed at bottom-right (headboard on south wall).
-  - **Bedroom 2 (ground):** **`13′ × 10′`** (`156″ × 120″`, `130 sq ft`) — doors from veranda and Bedroom 1; `6′ × 7′` bed in bottom-right corner (headboard on east front wall).
+  - **Bedroom 2 (ground):** **`13′ × 10′`** (`156″ × 120″`, `130 sq ft`) — doors from veranda and Bedroom 1; `5′ × 7′` bed in bottom-right corner (headboard on east front wall) and overhead AC on the south outer wall.
 - **First floor over the measured right wing:**
   - **Upper study / pantry** (optional toggle: open stair passage): **`7′ × 9′ 6″`** (`84″ × 114″`, `66.5 sq ft`) over the ground kitchen.
   - **1st-floor master bedroom:** **`16′ × 9′ 6″`** (`192″ × 114″`, `152 sq ft`) spanning over the `13′` TV room plus `3′` of the `6′` veranda below.
@@ -41,11 +41,11 @@ Left-wing, tin-shed, stair, bath, and exterior entrance dimensions are starting 
 
 ---
 
-## Detailed 1st-floor bedroom & balcony (`16′ × 9′ 6″` + `3′` balcony)
+## Detailed 1st-floor bedroom & balcony (`16′ × 9′ 6″` + `3′` balcony · Option 1 Zone Swap)
 
-The first-floor master bedroom measures **`16 ft × 9 ft 6 in`** (`192″ × 114″`) between finished faces, giving **`152 sq ft`** indoors. A **`3 ft`** deep balcony runs across the full right-hand `9 ft 6 in` wall (`28.5 sq ft`). The upper long wall is exterior and the opposite long wall is interior. The left-side bedroom entry (`32″`) and right-side balcony door (`32″`) swing inward, and two provisional windows (`48″` right, `44″` top) sit beside the work area.
+The first-floor master bedroom measures **`16 ft × 9 ft 6 in`** (`192″ × 114″`) between finished faces, giving **`152 sq ft`** indoors. A **`3 ft`** deep balcony runs across the full right-hand `9 ft 6 in` wall (`28.5 sq ft`). The upper long wall is exterior and the opposite long wall is interior. The left-side bedroom entry (`32″`, bottom corner) and right-side balcony door (`32″`, bottom-right corner) both swing inward, while two provisional windows (`44″` top above the desk, `48″` right beside the bed) illuminate both zones.
 
-The `6 × 7 ft` (`72″ × 84″`) bed faces a proposed `55 in` diagonal TV with a `49 in` cabinet allowance (`2 in` projection). The shared two-person desk is `7 × 2 ft` (`84″ × 24″`) with two `18″ × 20″` chairs. A `6 × 2 ft` (`72″ × 24″`) sliding wardrobe and `24 × 16 in` dressing table occupy the interior bottom wall. Drawn clearances leave `18 in` at each bedside, `28 in` at the foot of the bed, and `44 in` between the chair backs and wardrobe front.
+The noisy/active zone sits on the left near the entry: the `7 × 2 ft` (`84″ × 24″`) shared two-person desk sits against the top-left corner with two `18″ × 20″` chairs, a `24 × 16 in` dressing table along the west wall (`y = 48″`), and a `6 × 2 ft` (`72″ × 24″`) sliding wardrobe along the bottom interior wall clear of the door swing (`x = 33″–105″`). The quieter sleep zone occupies the right side with a `6 × 7 ft` (`72″ × 84″`) bed at `x = 105″` facing a proposed `55 in` diagonal TV (`49″` cabinet allowance, `2″` projection). Drawn clearances leave `21 in` on the left bedside, `15 in` on the right bedside (`18 in` each side if switching to an outward/sliding balcony door), `28 in` at the foot of the bed, and `44 in` between the chair backs and wardrobe front.
 
 ### Fan and lighting
 
@@ -68,6 +68,7 @@ Use smoked oak, warm ivory plaster, sage linen, brushed/aged bronze, and pale-oa
 - **Schedules & numerical data (`Handoff/`):**
   - **[Handoff/Layout dimensions.json](Handoff/Layout%20dimensions.json)** — machine-readable coordinates in inches for BOTH the 1st-floor bedroom (origin at top-left finished inside corner; X right, Y down; fan uses its center) and the complete `"house"` object (`measured_right_wing_in`, `provisional_left_wing_in`, `overall_ground_footprint_in`, `concrete_slab_footprint_in`, `ground_floor_zones`, `first_floor_zones`, `stairs`, `entrances`; origin at top-left corner of overall footprint).
   - **[Handoff/House room schedule.csv](Handoff/House%20room%20schedule.csv)** — Ground Floor and First Floor room/zone schedule matching `houseGeometry()` with roof/slab type, width & depth (ft), area (sq ft), measured/provisional status, and notes.
+  - **[Handoff/First floor cost estimate - INR.csv](Handoff/First%20floor%20cost%20estimate%20-%20INR.csv)** — itemized 3-phase BOQ & cost breakdown (INR) localized for Kamarhati / Belghoria (`700056`), accounting for `10″` brick/pillar ground floor + thinner `5″`/AAC 1st-floor walls across Civil, Finishing/MEP, and Master Bedroom Option 1 fit-out.
   - **[Handoff/Placement schedule - inches.csv](Handoff/Placement%20schedule%20-%20inches.csv)** — 1st-floor bedroom furniture, openings, TV, AC, and ceiling fan coordinates in inches.
   - **[Handoff/Finish and controls schedule.csv](Handoff/Finish%20and%20controls%20schedule.csv)** — bedroom joinery, surface finishes, and switching specifications.
   - **[Handoff/Lighting fixture schedule.csv](Handoff/Lighting%20fixture%20schedule.csv)** — `L1–L9` fixture quantities, color temperature/CRI, and placement specifications.

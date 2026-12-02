@@ -119,33 +119,33 @@ const BALCONY={depth:36,wall:'right'};
 const fixedWalls={window:'right',topWindow:'top',balconyDoor:'right',ac:'top'};
 const doors=['door','balconyDoor'],windows=['window','topWindow'];
 const defaults={
-  bed:{x:18,y:0,w:72,h:84,r:0},
-  desk:{x:108,y:0,w:84,h:24,r:180},
-  chair1:{x:120,y:26,w:18,h:20,r:180},
-  chair2:{x:162,y:26,w:18,h:20,r:180},
-  wardrobe:{x:120,y:90,w:72,h:24,r:180},
-  vanity:{x:94,y:98,w:24,h:16,r:0},
-  tv:{wall:'bottom',offset:36,span:49,depth:2},
+  bed:{x:105,y:0,w:72,h:84,r:0},
+  desk:{x:0,y:0,w:84,h:24,r:180},
+  chair1:{x:18,y:26,w:18,h:20,r:180},
+  chair2:{x:56,y:26,w:18,h:20,r:180},
+  wardrobe:{x:33,y:90,w:72,h:24,r:180},
+  vanity:{x:0,y:48,w:24,h:16,r:90},
+  tv:{wall:'bottom',offset:110,span:49,depth:2},
   door:{wall:'left',offset:80,span:32,hinge:'end',swing:'in'},
-  window:{wall:'right',offset:2,span:48},
-  topWindow:{wall:'top',offset:138,span:44},
-  balconyDoor:{wall:'right',offset:55,span:32,hinge:'start',swing:'in'},
-  ac:{wall:'top',offset:91,span:34,depth:9},
+  window:{wall:'right',offset:18,span:48},
+  topWindow:{wall:'top',offset:18,span:44},
+  balconyDoor:{wall:'right',offset:82,span:32,hinge:'end',swing:'in'},
+  ac:{wall:'top',offset:76,span:34,depth:9},
   fan:{x:96,y:57,span:44}
 };
 const meta={
   bed:['Bed','bed','#e9c6ad','The starting 6 × 7 ft footprint is measured at the outside of the bed frame. Enter the full frame size if 6 × 7 ft describes your mattress.'],
-  desk:['Two-person desk','desk','#c7d7c0','Each person has 42 in of worktop. The desk sits under the top and right windows. Confirm the sill heights allow room for the monitors.'],
+  desk:['Two-person desk','desk','#c7d7c0','Each person has 42 in of worktop in the study zone near the top window. Confirm the sill height allows room for the monitors.'],
   chair1:['Desk chair 1','chair','#d1ded0','The curved back marks the rear of the chair. Pull it back to test seating space.'],
   chair2:['Desk chair 2','chair','#d1ded0','The curved back marks the rear of the chair. Pull it back to test seating space.'],
-  wardrobe:['Sliding wardrobe','wardrobe','#ead7b2','Sliding panels face the work area. The wardrobe shares the interior wall with the dressing table.'],
-  vanity:['Dressing table','desk','#e8cfd1','A compact dressing table with a wall-mounted, face-lit mirror and a stool tucked underneath. Select it to check the space in front.'],
-  tv:['Wall-mounted TV','tv','#d2d7d7','The 49 in starting width allows for a 55 in diagonal TV. Use the actual cabinet width and mount projection once you choose the model.'],
-  door:['Entry door','door','#ecdbc6','The bedroom entry is provisional. Check its location and swing against the landing.'],
-  window:['Right window','window','#cbdfe0','A 4 ft starting opening beside the desk, overlooking the front balcony. Adjust its position along the right wall.'],
-  topWindow:['Top window','window','#cbdfe0','The starting opening brings light to the desk. Its position is adjustable along the 16 ft exterior wall.'],
-  balconyDoor:['Balcony door','door','#ecdbc6','The starting 32 in door opens into the room, keeping the 3 ft balcony clear. Drag it along the front wall or edit the offset.'],
-  ac:['Split AC · overhead','ac','#c9dee0','Indoor unit mounted high on the top exterior wall. Its dashed outline indicates the overhead projection. Check mounting height and service space for your chosen unit.']
+  wardrobe:['Sliding wardrobe','wardrobe','#ead7b2','Sliding panels face into the dressing and study zone, clear of the left entry door swing.'],
+  vanity:['Dressing table','desk','#e8cfd1','A compact dressing table along the west wall with a wall-mounted, face-lit mirror and a stool tucked underneath. Select it to check the space in front.'],
+  tv:['Wall-mounted TV','tv','#d2d7d7','The 49 in starting width allows for a 55 in diagonal TV opposite the foot of the bed. Use the actual cabinet width and mount projection once you choose the model.'],
+  door:['Entry door','door','#ecdbc6','The bedroom entry from the Upper Study / Pantry is provisional. Check its location and swing against the wardrobe clearance.'],
+  window:['Right window','window','#cbdfe0','A 4 ft starting opening beside the bed, overlooking the front balcony. Adjust its position along the right wall.'],
+  topWindow:['Top window','window','#cbdfe0','The starting opening brings natural daylight onto the two-person desk. Its position is adjustable along the 16 ft exterior wall.'],
+  balconyDoor:['Balcony door','door','#ecdbc6','The starting 32 in corner door opens into the room, keeping the 3 ft balcony clear and giving 21 in left / 15 in right bedside space (18 in each side if outward or sliding).'],
+  ac:['Split AC · overhead','ac','#c9dee0','Indoor unit mounted high on the top exterior wall above the bed-desk transition aisle. Check mounting height and service space for your chosen unit.']
 };
 const keys=Object.keys(meta);
 const walls=['top','right','bottom','left'];
@@ -180,10 +180,14 @@ const houseDefaults={
   furn:{
     dining:{dx:18,dy:18,w:48,h:36,r:0},
     kitchen:{dx:60,dy:6,w:24,h:78,r:0},
-    tvSofa:{dx:96,dy:24,w:30,h:66,r:0},
-    tvBed:{dx:16,dy:0,w:60,h:78,r:0},
+    tvChair:{dx:38,dy:12,w:28,h:28,r:0},
+    tvTable:{dx:0,dy:6,w:18,h:40,r:0},
+    tvFridge:{dx:0,dy:50,w:26,h:26,r:0},
+    tvBed:{dx:72,dy:0,w:48,h:84,r:90},
+    tvAC:{dx:38,dy:0,w:34,h:8,r:0},
     bed1:{dx:82,dy:36,w:72,h:84,r:180},
-    bed2:{dx:72,dy:48,w:72,h:84,r:90},
+    bed2:{dx:72,dy:60,w:60,h:84,r:90},
+    bed2AC:{dx:14,dy:112,w:34,h:8,r:180},
     washer:{dx:12,dy:16,w:28,h:28,r:0},
     reservoir:{dx:8,dy:10,w:48,h:52,r:0},
     f1Lounge:{dx:12,dy:6,w:60,h:24,r:0},
@@ -208,10 +212,14 @@ const houseRanges={
 const houseFurnMeta={
   dining:['Dining table','desk','#ead9bc'],
   kitchen:['Kitchen counter','wardrobe','#d2dfd0'],
-  tvSofa:['TV room seating','chair','#d4dcd4'],
-  tvBed:['TV room daybed','bed','#e9c6ad'],
-  bed1:['Bedroom 1 bed','bed','#e9c6ad'],
-  bed2:['Bedroom 2 bed','bed','#e9c6ad'],
+  tvChair:['TV room chair','chair','#d4dcd4'],
+  tvTable:['TV on table','tv','#dfd7c5'],
+  tvFridge:['Fridge','ac','#dce5ea'],
+  tvBed:['TV room bed (4×7)','bed','#e9c6ad'],
+  tvAC:['Living room AC (overhead)','ac','#c9dee0'],
+  bed1:['Bedroom 1 bed (6×7)','bed','#e9c6ad'],
+  bed2:['Bedroom 2 bed (5×7)','bed','#e9c6ad'],
+  bed2AC:['Bedroom 2 AC (overhead)','ac','#c9dee0'],
   washer:['Washing machine (utility)','ac','#dce5e7'],
   reservoir:['Water reservoir & wash','window','#cbe0e4'],
   f1Lounge:['1st floor study / pantry','desk','#d2dfd0'],
@@ -220,7 +228,7 @@ const houseFurnMeta={
   f1Bed3Ward:['1st floor front wardrobe','wardrobe','#ead7b2']
 };
 const houseFurnFloor={
-  dining:'ground',kitchen:'ground',tvSofa:'ground',tvBed:'ground',bed1:'ground',bed2:'ground',washer:'ground',reservoir:'ground',
+  dining:'ground',kitchen:'ground',tvChair:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',washer:'ground',reservoir:'ground',
   f1Lounge:'first',f1LivingSofa:'first',f1Bed3:'first',f1Bed3Ward:'first'
 };
 const houseFurnKeys=Object.keys(houseFurnMeta);
@@ -347,7 +355,7 @@ try{
   if(cache&&typeof cache==='object'){
     if(validHouse(cache.house)){
       house=loadHouse(cache.house);
-      const legacyV1={kitchen:{dx:60,dy:6,w:24,h:84,r:0},bed1:{dx:42,dy:0,w:72,h:84,r:0},bed2:{dx:42,dy:0,w:72,h:84,r:0}};
+      const legacyV1={kitchen:{dx:60,dy:6,w:24,h:84,r:0},tvBed:{dx:16,dy:0,w:60,h:78,r:0},bed1:{dx:42,dy:0,w:72,h:84,r:0},bed2:{dx:42,dy:0,w:72,h:84,r:0}};
       for(const [k,o] of Object.entries(legacyV1)){
         const f=house.furn[k];
         if(f&&f.dx===o.dx&&f.dy===o.dy&&f.w===o.w&&f.h===o.h&&f.r===o.r)house.furn[k]=clone(houseDefaults.furn[k]);
@@ -356,6 +364,9 @@ try{
     houseSelected=houseKeys.includes(cache.houseSelected)?cache.houseSelected:houseSelected;
     if(valid(cache.items)){
       state=loadPlan(cache.items);
+      if(state.bed.x===18&&state.bed.y===0&&state.bed.r===0&&state.desk.x===108&&state.balconyDoor.offset===55){
+        state=clone(defaults);
+      }
       view=views.includes(cache.view)?cache.view:(cache.ceilingView===true?'ceiling':view);
       ceilingView=view==='ceiling';
       selected=keys.includes(cache.selected)?cache.selected:selected;
@@ -511,10 +522,14 @@ function houseFurnRoom(id, g = houseGeometry()) {
   if (id === 'dining') return { x: g.diningX, y: g.stairW, w: g.diningW + g.blueW, h: g.diningH };
   const map = {
     kitchen: g.zones.kitchen,
-    tvSofa: g.zones.tvRoom,
+    tvChair: g.zones.tvRoom,
+    tvTable: g.zones.tvRoom,
+    tvFridge: g.zones.tvRoom,
     tvBed: g.zones.tvRoom,
+    tvAC: g.zones.tvRoom,
     bed1: g.zones.bed1,
     bed2: g.zones.bed2,
+    bed2AC: g.zones.bed2,
     washer: g.zones.tinWasher,
     reservoir: g.zones.tinReservoir,
     f1Lounge: g.zones.upperLounge,
@@ -755,7 +770,39 @@ function groundFurnArt(id, w, h) {
     return s;
   }
 
-  if (id === 'tvSofa' || id === 'f1LivingSofa') {
+  if (id === 'tvChair') {
+    const arm = Math.max(4, w * .18), bh = Math.max(5.5, h * .24);
+    let s = rect(.5, .5, w - 1, h - 1, '#d4dcd4', '#5c705d', .85, 3);
+    s += rect(.8, .8, w - 1.6, bh, '#9eb39e', '#586d5a', .7, 2.2);
+    s += rect(.8, bh * .7, arm, h - bh * .7 - .8, '#b2c4b2', '#5c705d', .65, 2);
+    s += rect(w - arm - .8, bh * .7, arm, h - bh * .7 - .8, '#b2c4b2', '#5c705d', .65, 2);
+    s += rect(arm + 1.2, bh + .8, w - 2 * arm - 2.4, h - bh - 2.2, '#e2e9e1', '#7c907c', .55, 1.8);
+    return s;
+  }
+
+  if (id === 'tvTable') {
+    let s = rect(.5, .5, w - 1, h - 1, '#dfd2bc', '#735e45', .85, 1.8);
+    s += rect(2, 2, w - 4, h - 4, 'none', '#bfa989', .45, 1.2);
+    s += rect(w * .34, h * .34, w * .28, h * .32, '#5f5345', '#42382e', .55, .8);
+    s += rect(w * .66, 3.5, 2.8, h - 7, '#27342f', '#18201d', .65, 1);
+    return s;
+  }
+
+  if (id === 'tvFridge') {
+    let s = rect(.5, .5, w - 1, h - 1, '#dce5ea', '#4a616b', .9, 2.2);
+    s += rect(2, 2, w - 6.2, h - 4, '#e9eff2', '#7e939c', .5, 1.4);
+    s += line(w - 3.6, 1.5, w - 3.6, h - 1.5, '#617983', .75);
+    s += line(w - 2, 4.5, w - 2, h * .44, '#3f555e', 1.1) + line(w - 2, h * .56, w - 2, h - 4.5, '#3f555e', 1.1);
+    return s;
+  }
+
+  if (id === 'tvAC' || id === 'bed2AC') {
+    let s = rect(.4, .4, w - .8, h - .8, '#c9dee0', '#5a787e', .75, 1.4).replace('/>', ' stroke-dasharray="2.5 1.8"/>');
+    s += line(2.5, h - 2.2, w - 2.5, h - 2.2, '#4c6c73', .8);
+    return s;
+  }
+
+  if (id === 'f1LivingSofa') {
     const bw = Math.min(7.5, w * .26), arm = Math.min(5.5, h * .1);
     let s = rect(.4, .4, w - .8, h - .8, '#d4dcd4', '#5c705d', .85, 2);
     s += rect(w - bw - .4, .4, bw, h - .8, '#9eb39e', '#586d5a', .7, 1.4);
@@ -812,8 +859,8 @@ function groundFurnSvg(id, g) {
   s += `<g transform="${transform({ x: b.x, y: b.y, w: o.w, h: o.h, r: o.r })}">${groundFurnArt(id, o.w, o.h)}</g>`;
   const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
   const shortTag = {
-    dining: 'Dining', kitchen: 'Counter', tvSofa: 'Sofa', tvBed: 'Daybed',
-    bed1: 'Bed 1', bed2: 'Bed 2', washer: 'Washer', reservoir: 'Reservoir',
+    dining: 'Dining', kitchen: 'Counter', tvChair: 'Chair', tvTable: 'TV Table', tvFridge: 'Fridge', tvBed: 'Bed', tvAC: 'AC',
+    bed1: 'Bed 1', bed2: 'Bed 2', bed2AC: 'AC', washer: 'Washer', reservoir: 'Reservoir',
     f1Lounge: 'Pantry / Desk', f1LivingSofa: 'Living Sofa', f1Bed3: 'Front Bed', f1Bed3Ward: 'Wardrobe'
   }[id];
   if (id === 'dining') {
@@ -822,10 +869,16 @@ function groundFurnSvg(id, g) {
   } else if (id === 'bed1' || id === 'bed2' || id === 'tvBed' || id === 'f1Bed3') {
     s += wording(cx, cy + 4, shortTag, 6.8, 'fill="#5c4739" font-weight="650"');
     s += wording(cx, cy + 12.5, `${ft(o.w)} × ${ft(o.h)}`, 5.4, 'fill="#725a49"');
+  } else if (id === 'tvAC' || id === 'bed2AC') {
+    s += wording(cx, cy, 'AC', 4.6, 'fill="#2e4d54" font-weight="700"');
   } else if (id === 'kitchen') {
     s += wording(cx, cy - 1, 'Sink', 5.2, 'fill="#425744" font-weight="600" stroke="#e4ece2" stroke-width="1.6" paint-order="stroke"');
-  } else if (id === 'tvSofa' || id === 'f1LivingSofa') {
-    s += wording(cx - 2, cy, id === 'f1LivingSofa' ? 'Lounge Sofa' : 'Sofa', 5.8, 'fill="#3f5440" font-weight="650"');
+  } else if (id === 'tvChair' || id === 'f1LivingSofa') {
+    s += wording(cx, cy + 1, id === 'f1LivingSofa' ? 'Lounge Sofa' : 'Chair', 5.6, 'fill="#3f5440" font-weight="650"');
+  } else if (id === 'tvTable') {
+    s += `<g transform="translate(${b.x + Math.min(5, b.w * .27)} ${cy}) rotate(-90)">${wording(0, 0, 'TV Table', 4.6, 'fill="#4e3f2d" font-weight="650"')}</g>`;
+  } else if (id === 'tvFridge') {
+    s += wording(cx - 1, cy, 'Fridge', 5.2, 'fill="#334a54" font-weight="650"');
   } else if (id === 'f1Lounge') {
     s += wording(cx + 5, cy + 5, 'Study / Pantry', 4.8, 'fill="#384e3b" font-weight="650"');
   } else if (id === 'f1Bed3Ward') {
@@ -1330,11 +1383,15 @@ function houseInspector() {
     content += `<div class="rotation-row"><h3 class="mini-title">Orientation</h3><div><span class="angle">${o.r}°</span><button id="rotate" class="rotate" ${canRot ? '' : 'disabled'} title="${canRot ? 'Turn clockwise by 90 degrees' : 'This rotation exceeds the room dimensions'}">${svgIcon('rotate')}Rotate 90°</button></div></div>`;
     const hints = {
       dining: 'Placed inside the U-wrap stair pocket and openly connected blue zone — drag across either zone.',
-      kitchen: 'Placed in the 7′ × 9′ 6″ ground kitchen. Leaves passage to the TV room.',
-      tvSofa: 'Seating inside the 13′ × 9′ 6″ ground TV / living room.',
-      tvBed: 'Daybed inside the 13′ × 9′ 6″ ground TV / living room.',
-      bed1: 'Bed inside ground Bedroom 1 (13′ × 10′).',
-      bed2: 'Bed inside ground Bedroom 2 (13′ × 10′).',
+      kitchen: 'Placed in the 7′ × 9′ 6″ ground kitchen. Leaves passage to the TV room and Bedroom 1.',
+      tvChair: 'Single chair inside the 13′ × 9′ 6″ ground TV / living room (no sofa).',
+      tvTable: 'TV placed on a table along the kitchen dividing wall facing the daybed.',
+      tvFridge: 'Fridge placed along the kitchen dividing wall beside the TV table, clear of the kitchen door.',
+      tvBed: '4′ × 7′ bed inside the 13′ × 9′ 6″ ground TV / living room.',
+      tvAC: 'Overhead split AC mounted high on the north side outer wall of the living room.',
+      bed1: '6′ × 7′ bed inside ground Bedroom 1 (13′ × 10′).',
+      bed2: '5′ × 7′ bed inside ground Bedroom 2 (13′ × 10′).',
+      bed2AC: 'Overhead split AC mounted high on the south side outer wall of Bedroom 2.',
       washer: 'Located in the ground-only far-left tin-shed utility bay (no concrete slab above).',
       reservoir: 'Water reservoir and twin utensils wash area in the ground-only far-left tin-shed bay.',
       f1Lounge: 'Study desk and pantry nook in the 7′ × 9′ 6″ space above the ground kitchen, connecting Blue Hall to the Master Bedroom.',
@@ -1353,8 +1410,13 @@ function houseAlerts(floor, g) {
   if (floor === 'ground') {
     issues.push('Left-wing & tin-shed dimensions are assumed provisional values — edit in Inspector when measured on site.');
     issues.push(`Verify side double-door (${ft(house.sideDoorW)}) and veranda main double-door (${ft(house.mainDoorW)}) widths and swings on site.`);
-    if (overlap(groundFurnBounds('tvBed', g), groundFurnBounds('tvSofa', g))) {
-      issues.push('TV room daybed and seating overlap in plan.');
+    const tvKeys = ['tvBed', 'tvChair', 'tvTable', 'tvFridge'];
+    for (let i = 0; i < tvKeys.length; i++) {
+      for (let j = i + 1; j < tvKeys.length; j++) {
+        if (overlap(groundFurnBounds(tvKeys[i], g), groundFurnBounds(tvKeys[j], g))) {
+          issues.push(`${houseFurnMeta[tvKeys[i]][0]} and ${houseFurnMeta[tvKeys[j]][0].toLowerCase()} overlap in plan.`);
+        }
+      }
     }
     if (g.bath2W < 48) issues.push(`Bathroom 2 width (${ft(g.bath2W)}) is tight.`);
     const b2Shared = g.leftW - Math.max(g.blueX, g.utilityW + g.bath1W);
@@ -1619,7 +1681,7 @@ function lightLocations(){
   function mounted(o,symbols){return `<g transform="${transform(o)}">${symbols.map(([k,x,y])=>`<g transform="translate(${x} ${y}) rotate(${-o.r})">${previewKey(k,0,0)}</g>`).join('')}</g>`;}
   s+=mounted(b,[['L3',b.w/2,3],['L4',7,7],['L4',b.w-7,7],['L7',3,b.h*.68]]);
   s+=mounted(desk,[['L5',desk.w*.25,desk.h*.78],['L5',desk.w*.75,desk.h*.78]]);
-  s+=mounted(v,[['L6',v.w/2,v.h*.85]])+mounted(c,[['L8',c.w/2,c.h*.4]])+previewKey('L9',ROOM.w+4,102);
+  s+=mounted(v,[['L6',v.w/2,v.h*.85]])+mounted(c,[['L8',c.w/2,c.h*.4]])+previewKey('L9',ROOM.w+4,74);
   return s+'</g>';
 }
 function elevationSvg(side,scene,variant='screen'){
@@ -1648,53 +1710,53 @@ function elevationSvg(side,scene,variant='screen'){
   if(light[0])s+=glow(96,8,107,12,'warm',light[0]);
   s+=box(0,117.8,192,2.2,'#bda988')+box(0,120,192,2,'#c6b398','#9d8b73',.23);
   if(ext){
-    s+=box(8,20,91,99,pf('oak'),'#6f543e',.35,.7)+box(8.5,20.5,14,98.5,pf('flute'))+box(84.5,20.5,14,98.5,pf('flute'));
-    s+=box(22.5,21,62,64,'#baaa8d')+box(23.4,21,60.2,64,'#d8cbb3');
-    s+=glow(54,56,39,20,'warm',light[2]);
-    s+=box(15.5,59,77,48,pf('sage'),'#75846d',.6,4)+box(15.5,59,77,48,pf('linen'),'none',0,4);
-    for(let x=21;x<88;x+=6.5)s+=ln(x,61,x,98,'#84957f',.32);
-    s+=ln(17,59,91,59,light[2]?'#ffe6a4':'#b4b09c',.47);
-    for(const x of [24,84]){
-      s+=box(x-1.4,65,2.8,6,'#8f7754','#71614e',.24,1)+path(`M${x} 68l1.7 1.6 -1.9 2.1 -1.25-1.2z`,'#746646',.24,'#b09a71');
-      s+=glow(x,77,5,10,'warm',light[3]);
-    }
-    s+=box(18,105,72,11,pf('oak'),'#705a46',.4,1)+box(20,116,68,2,'#6d5c48');
-    s+=box(18,96,72,12,'#e7dfcb','#baafa0',.45,2);
-    for(const x of [21,57])s+=`<g transform="rotate(${x===21?-4:4} ${x+15} 92)">`+box(x,86,30,13,'#f6f0df','#c4b8a2',.43,2.7)+box(x+1.5,87.3,27,10.2,'none','#d8cdbb',.28,2.1)+'</g>';
-    s+=path('M18 97Q35 96 48 97T90 97V107Q78 109 62 107T18 108Z','#a88972',.5,'#c6a58a')+path('M18 99q17-1.5 34 0t38-.1','#ddc2a7',.48);
-    if(light[6])s+=glow(42,118,23,2,'warm',35);
-    s+=box(91,18,34,12,'#eeeae0','#a7a99b',.45,1.8)+box(93,26.6,30,1.4,'#a2aaa0','none',0,.4)+ln(94,28.5,122.5,28.5,'#c1c4b7',.3);
-    s+=box(137,31,46,47,'#b9b19a','#8c897b',.55)+box(138,32,44,45,pf('glass'));
-    s+=ln(160,32,160,77,'#8f9a8b',.85)+box(137.6,31.5,44.8,11,'#c8c6b4','#9c9d8e',.3);
-    for(let y=33;y<43;y+=1.4)s+=ln(138,y,182,y,'#dbd8c6',.34);
-    s+=box(108,89,84,1.5,pf('oak'),'#785f45',.4)+box(109,90.5,2.4,28,'#685542')+box(188.3,90.5,2.4,28,'#685542');
-    for(const x of [129,171]){
+    s+=box(17,31,46,47,'#b9b19a','#8c897b',.55)+box(18,32,44,45,pf('glass'));
+    s+=ln(40,32,40,77,'#8f9a8b',.85)+box(17.6,31.5,44.8,11,'#c8c6b4','#9c9d8e',.3);
+    for(let y=33;y<43;y+=1.4)s+=ln(18,y,62,y,'#dbd8c6',.34);
+    s+=box(0,89,84,1.5,pf('oak'),'#785f45',.4)+box(1,90.5,2.4,28,'#685542')+box(80.3,90.5,2.4,28,'#685542');
+    for(const x of [27,65]){
       s+=box(x-9.3,74.8,18.6,10.8,pf('screen'),'#36443e',.65,.6)+box(x-.65,85.8,1.3,2.8,'#657065')+box(x-3.4,88.4,6.8,.6,'#59665a');
       s+=ln(x-6.8,74.5,x+6.8,74.5,light[4]?'#edecca':'#636f65',.8)+glow(x,88,12,3.5,'task',light[4]);
       s+=box(x-8,91,16,16,'#92a58e','#6c806a',.55,3.1)+box(x-8.6,106,17.2,2.4,'#849a82','#667b64',.45,1)+box(x-.7,108.5,1.4,7.5,'#536451')+path(`M${x-7} 118l7-2 7 2`,'#536451',1.1);
     }
-    s+=labelLine(53,127,'Upholstered headboard')+labelLine(150,127,'Shared worktop · 7′');
+    s+=box(95,26,91,93,pf('oak'),'#6f543e',.35,.7)+box(95.5,26.5,14,92.5,pf('flute'))+box(171.5,26.5,14,92.5,pf('flute'));
+    s+=box(109.5,27,62,60,'#baaa8d')+box(110.4,27,60.2,60,'#d8cbb3');
+    s+=glow(141,56,39,20,'warm',light[2]);
+    s+=box(102.5,59,77,48,pf('sage'),'#75846d',.6,4)+box(102.5,59,77,48,pf('linen'),'none',0,4);
+    for(let x=108;x<175;x+=6.5)s+=ln(x,61,x,98,'#84957f',.32);
+    s+=ln(104,59,178,59,light[2]?'#ffe6a4':'#b4b09c',.47);
+    for(const x of [111,171]){
+      s+=box(x-1.4,65,2.8,6,'#8f7754','#71614e',.24,1)+path(`M${x} 68l1.7 1.6 -1.9 2.1 -1.25-1.2z`,'#746646',.24,'#b09a71');
+      s+=glow(x,77,5,10,'warm',light[3]);
+    }
+    s+=box(105,105,72,11,pf('oak'),'#705a46',.4,1)+box(107,116,68,2,'#6d5c48');
+    s+=box(105,96,72,12,'#e7dfcb','#baafa0',.45,2);
+    for(const x of [108,144])s+=`<g transform="rotate(${x===108?-4:4} ${x+15} 92)">`+box(x,86,30,13,'#f6f0df','#c4b8a2',.43,2.7)+box(x+1.5,87.3,27,10.2,'none','#d8cdbb',.28,2.1)+'</g>';
+    s+=path('M105 97Q122 96 135 97T177 97V107Q165 109 149 107T105 108Z','#a88972',.5,'#c6a58a')+path('M105 99q17-1.5 34 0t38-.1','#ddc2a7',.48);
+    if(light[6])s+=glow(124,118,20,2,'warm',35);
+    s+=box(76,12,34,11.5,'#eeeae0','#a7a99b',.45,1.8)+box(78,20.2,30,1.4,'#a2aaa0','none',0,.4)+ln(79,22,107.5,22,'#c1c4b7',.3);
+    s+=labelLine(42,127,'Shared worktop · 7′')+labelLine(141,127,'Upholstered headboard');
   }else{
-    s+=box(0,24,72,94,pf('oak'),'#7a6b58',.55);
-    for(const x of [1,36.4]){
+    s+=box(30,35,56,80,'#ded4bf','#c7baa0',.38,.7)+box(33,55.2,49,27.5,pf('screen'),'#354038',.72,.5);
+    s+=path('M37 78q15-15 28-13t16-7v23h-44z','none',0,'#53665a')+path('M35 78q15-8 28-7t18-3v13h-46z','none',0,'#435449');
+    s+=ln(33,83,82,83,'#b8ae98',.4);
+    s+=box(87,24,72,94,pf('oak'),'#7a6b58',.55);
+    for(const x of [88,123.4]){
       s+=box(x,25,34.6,91.8,'#a89f8b','#8e826f',.35,.3)+box(x+.8,25.7,33,57,'#b4aa95','#9f9580',.25)+box(x+.8,83.8,33,32.2,'#afa48d');
       s+=ln(x+30,56,x+30,88,'#8d7550',1.2);
     }
-    s+=box(74.3,88.8,23.8,4.3,pf('oak'),'#766047',.4,.6)+box(76,93.2,1.1,25.2,'#967e58')+box(96,93.2,1.1,25.2,'#967e58')+box(79.5,101,13.1,8.7,'#c9b49a','#a69278',.42,2.4)+box(81,110,10,8,'#9c8569','#92785f',.33,1.8);
-    s+=box(76.2,51,19.6,31,pf('glass'),'#9b845e',.8,9.5);
-    for(const x of [77.5,94.5])s+=ln(x,59,x,74,light[5]?'#fff1c9':'#d8cbb2',.9)+glow(x,66,4,13,'task',light[5]);
-    s+=box(104,35,56,80,'#ded4bf','#c7baa0',.38,.7)+box(107,55.2,49,27.5,pf('screen'),'#354038',.72,.5);
-    s+=path('M111 78q15-15 28-13t16-7v23h-44z','none',0,'#53665a')+path('M109 78q15-8 28-7t18-3v13h-46z','none',0,'#435449');
-    s+=ln(107,83,156,83,'#b8ae98',.4);
-    s+=labelLine(36,127,'Wardrobe · 6′')+labelLine(85.7,127,'Dressing table')+labelLine(131.5,127,'55″ wall-mounted TV');
+    s+=box(176,88.8,15.5,4.3,pf('oak'),'#766047',.4,.6)+box(177.2,93.2,1.1,25.2,'#967e58')+box(189.2,93.2,1.1,25.2,'#967e58')+box(179,110,10,8,'#9c8569','#92785f',.33,1.8);
+    s+=box(189.5,51,2.2,31,pf('glass'),'#9b845e',.7,1);
+    if(light[5])s+=ln(189,58,189,75,'#fff1c9',.9)+glow(188,66,4,13,'task',light[5]);
+    s+=labelLine(57.5,127,'55″ wall-mounted TV')+labelLine(123,127,'Wardrobe · 6′')+labelLine(183,127,'Vanity (side)');
   }
   const shade={Night:.77,Cinema:.47,Reading:.24,Evening:.13,Dressing:.025,Work:0}[scene];
   if(shade){
     s+=box(0,0,192,120,'#26372f').replace('fill=', 'opacity="'+shade+'" fill=');
     if(light[0])s+=ln(0,6.5,192,6.5,'#ffeab7',.52)+glow(96,8,108,6,'warm',light[0]);
-    if(ext&&light[2])s+=ln(17,59,91,59,'#ffdfa5',.5)+glow(54,57,37,5,'warm',light[2]);
-    if(ext&&light[3])for(const x of [24,84])s+=glow(x,77,5,10,'warm',light[3]);
-    if(ext&&light[6])s+=ln(18,116.5,44,116.5,'#efd093',.56)+glow(32,118,18,2.2,'warm',35);
+    if(ext&&light[2])s+=ln(104,59,178,59,'#ffdfa5',.5)+glow(141,57,37,5,'warm',light[2]);
+    if(ext&&light[3])for(const x of [111,171])s+=glow(x,77,5,10,'warm',light[3]);
+    if(ext&&light[6])s+=ln(105,116.5,131,116.5,'#efd093',.56)+glow(119,118,18,2.2,'warm',35);
   }
   return s+'</svg>';
 }
@@ -1707,8 +1769,8 @@ function sceneControls(){
   return `<div class="scene-picks" aria-label="Lighting scenes">${Object.keys(scenes).map(name=>`<button class="scene-pick" data-scene="${name}" aria-pressed="${name===activeScene}">${name}</button>`).join('')}</div><p class="scene-note" aria-live="polite">${data.note}</p><div class="level-bars">${data.levels.map((level,i)=>`<div><span>${['Cove','Downlights','Headboard','Reading','Desk','Mirror','Night path'][i]}</span><i><b style="width:${level}%"></b></i><strong>${level}%</strong></div>`).join('')}</div><p class="level-caption">Starting dimmer settings. Wardrobe lights use door sensors. The balcony has a separate switch.</p>`;
 }
 const finishNotes=[
- ['Sleep wall','A sage upholstered headboard sits inside a smoked-oak surround. Narrow fluted side panels frame the bed, with reading lights within reach. Keep the 18″ bedside passages free of floor lamps and cabinets.'],
- ['Work wall','A matte oak worktop, concealed cable trough and two monitor arms keep the desk clear. Recess-fit solar shades soften daylight from both windows. Add blackout rollers for sleeping. Keep the split AC filter accessible.'],
+ ['Sleep wall','A sage upholstered headboard sits inside a smoked-oak surround along the right exterior corner. Narrow fluted side panels frame the bed, with reading lights within reach. Keep the 21″ left and 15″ right bedside passages clear (18″ each side if using an outward/sliding balcony door).'],
+ ['Work wall','A matte oak worktop (7′ on left), concealed cable trough and two monitor arms keep the desk clear under the top window. Recess-fit solar shades soften daylight and pair with blackout rollers for sleeping. Keep the split AC filter accessible above the aisle.'],
  ['Media & dressing wall','A satin limestone-effect panel frames the TV. Recess the cable route and omit a projecting console to preserve the 28″ foot passage. Pair an oval face-lit mirror with the slim vanity and a tucked linen stool.'],
  ['Storage & floor','Use mushroom-coloured sliding wardrobe fronts, bronze finger pulls and illuminated interiors. Lay pale-oak planks along the 16 ft axis. Keep the centre field of the ceiling matte warm white for an even cove reflection.'],
  ['Balcony & entry','Use warm stone-look, slip-resistant exterior porcelain with a shielded wall light. Keep the 3 ft balcony travel line clear. Carry the oak finish onto the bedroom entry and match the hardware in aged bronze.'],
