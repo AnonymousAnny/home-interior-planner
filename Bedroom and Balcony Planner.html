@@ -179,11 +179,11 @@ const houseDefaults={
   showRoofBelow:true,
   furn:{
     dining:{dx:18,dy:18,w:48,h:36,r:0},
-    kitchen:{dx:60,dy:6,w:24,h:84,r:0},
+    kitchen:{dx:60,dy:6,w:24,h:78,r:0},
     tvSofa:{dx:96,dy:24,w:30,h:66,r:0},
     tvBed:{dx:16,dy:0,w:60,h:78,r:0},
-    bed1:{dx:42,dy:0,w:72,h:84,r:0},
-    bed2:{dx:42,dy:0,w:72,h:84,r:0},
+    bed1:{dx:82,dy:36,w:72,h:84,r:180},
+    bed2:{dx:72,dy:48,w:72,h:84,r:90},
     washer:{dx:12,dy:16,w:28,h:28,r:0},
     reservoir:{dx:8,dy:10,w:48,h:52,r:0},
     f1Lounge:{dx:12,dy:6,w:60,h:24,r:0},
@@ -345,7 +345,14 @@ const past=[],future=[];
 try{
   const cache=JSON.parse(localStorage.getItem(storageKey));
   if(cache&&typeof cache==='object'){
-    if(validHouse(cache.house))house=loadHouse(cache.house);
+    if(validHouse(cache.house)){
+      house=loadHouse(cache.house);
+      const legacyV1={kitchen:{dx:60,dy:6,w:24,h:84,r:0},bed1:{dx:42,dy:0,w:72,h:84,r:0},bed2:{dx:42,dy:0,w:72,h:84,r:0}};
+      for(const [k,o] of Object.entries(legacyV1)){
+        const f=house.furn[k];
+        if(f&&f.dx===o.dx&&f.dy===o.dy&&f.w===o.w&&f.h===o.h&&f.r===o.r)house.furn[k]=clone(houseDefaults.furn[k]);
+      }
+    }
     houseSelected=houseKeys.includes(cache.houseSelected)?cache.houseSelected:houseSelected;
     if(valid(cache.items)){
       state=loadPlan(cache.items);
@@ -952,11 +959,13 @@ function houseSvgParts(floor, printOnly = false) {
 
     s += wording(g.leftW + 29, 52, 'Kitchen', 8.2, 'fill="#30483b" font-weight="650"');
     s += wording(g.leftW + 29, 62, '7′ × 9′ 6″', 6.2, 'fill="#586a5c"');
-    s += wording(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW * .54, 102, 'TV / Living Room · 13′ × 9′ 6″', 6.8, 'fill="#30483b" font-weight="650"');
+    s += wording(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW * .43, 102, 'TV / Living Room · 13′ × 9′ 6″', 6.4, 'fill="#30483b" font-weight="650"');
     s += wording(z.veranda.x + z.veranda.w / 2, 34, 'Veranda', 8, 'fill="#334c3d" font-weight="650"');
     s += wording(z.veranda.x + z.veranda.w / 2, 44, '6′ × 9′ 6″', 6, 'fill="#556b5c"');
-    s += wording(z.bed1.x + z.bed1.w / 2, z.bed1.y + 101, 'Bedroom 1 · 13′ × 10′', 8, 'fill="#30483b" font-weight="650"');
-    s += wording(z.bed2.x + z.bed2.w / 2, z.bed2.y + 101, 'Bedroom 2 · 13′ × 10′', 8, 'fill="#30483b" font-weight="650"');
+    s += wording(z.bed1.x + 41, z.bed1.y + 62, 'Bedroom 1', 8, 'fill="#30483b" font-weight="650"');
+    s += wording(z.bed1.x + 41, z.bed1.y + 72.5, '13′ × 10′', 6.2, 'fill="#586a5c"');
+    s += wording(z.bed2.x + 36, z.bed2.y + 62, 'Bedroom 2', 8, 'fill="#30483b" font-weight="650"');
+    s += wording(z.bed2.x + 36, z.bed2.y + 72.5, '13′ × 10′', 6.2, 'fill="#586a5c"');
   } else {
     s += wording(g.utilityW / 2, g.totalH / 2 - 12, 'TIN SHED BELOW', 6.8, 'fill="#526466" font-weight="700"');
     s += wording(g.utilityW / 2, g.totalH / 2, 'Ground tin shed below', 5.4, 'fill="#657678"');
@@ -1051,17 +1060,18 @@ function houseSvgParts(floor, printOnly = false) {
     s += houseSwingDoor(0, 82, 26, 0, 1, 1, 0);
     s += houseSwingDoor(g.utilityW - 14, g.upperLeftH, 24, -1, 0, 0, -1);
 
-    // Blue -> Kitchen open archway
-    s += line(g.leftW, 38, g.leftW, 74, '#f9f8f2', 4.4);
-    s += line(g.leftW, 38, g.leftW, 74, '#a6b1a4', .7, 'stroke-dasharray="2 2"');
+    // Blue -> Kitchen open archway (lower section aligned toward Bedroom 1 door)
+    s += line(g.leftW, 76, g.leftW, 110, '#f9f8f2', 4.4);
+    s += line(g.leftW, 76, g.leftW, 110, '#a6b1a4', .7, 'stroke-dasharray="2 2"');
 
+    // Kitchen -> TV Room, TV Room -> Veranda (bottom corner), Kitchen -> Bed 1, Bed 1 <-> Bed 2, Veranda -> Bed 2
     s += houseSwingDoor(g.leftW + HOUSE_RIGHT.kitchenW, 111, 24, 0, -1, 1, 0);
-    s += houseSwingDoor(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW, 92, 32, 0, -1, -1, 0);
+    s += houseSwingDoor(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW, HOUSE_RIGHT.topH - 2, 30, 0, -1, -1, 0);
     s += houseWin(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW, 14, g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW, 52, 1, 0);
 
-    const b1Y = HOUSE_RIGHT.topH + Math.min(36, Math.max(6, (g.upperLeftH - HOUSE_RIGHT.topH - 30) / 2));
-    s += houseSwingDoor(g.leftW, b1Y, 30, 0, 1, 1, 0);
-    s += houseSwingDoor(g.leftW + HOUSE_RIGHT.bed1W + 8, HOUSE_RIGHT.topH, 30, 1, 0, 0, 1);
+    s += houseSwingDoor(g.leftW + 70, HOUSE_RIGHT.topH, 30, -1, 0, 0, 1);
+    s += houseSwingDoor(g.leftW + HOUSE_RIGHT.bed1W, HOUSE_RIGHT.topH + 4, 28, 0, 1, 1, 0);
+    s += houseSwingDoor(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW + 4, HOUSE_RIGHT.topH, 30, 1, 0, 0, 1);
 
     const b1DoorX = Math.min(g.utilityW + g.bath1W - 8, g.blueX - 8);
     s += houseSwingDoor(b1DoorX, g.upperLeftH, 28, -1, 0, 0, 1);
@@ -1074,7 +1084,6 @@ function houseSvgParts(floor, printOnly = false) {
 
     s += houseWin(g.leftW + 14, 0, g.leftW + 52, 0, 0, 1);
     s += houseWin(g.leftW + HOUSE_RIGHT.kitchenW + 88, 0, g.leftW + HOUSE_RIGHT.kitchenW + 136, 0, 0, 1);
-    s += houseWin(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW + 12, 0, g.totalW - 12, 0, 0, 1);
     s += houseWin(g.leftW + 50, g.totalH, g.leftW + 106, g.totalH, 0, -1);
     s += houseWin(g.leftW + HOUSE_RIGHT.bed1W + 50, g.totalH, g.leftW + HOUSE_RIGHT.bed1W + 106, g.totalH, 0, -1);
     s += houseWin(g.totalW, HOUSE_RIGHT.topH + 38, g.totalW, HOUSE_RIGHT.topH + 82, -1, 0);
@@ -1088,6 +1097,11 @@ function houseSvgParts(floor, printOnly = false) {
 
     const my = clamp(house.mainDoorY, 0, Math.max(0, HOUSE_RIGHT.topH - house.mainDoorW));
     const mw = clamp(house.mainDoorW, 12, HOUSE_RIGHT.topH);
+    if (my >= 24) {
+      s += houseWin(g.totalW, Math.max(8, my - 46), g.totalW, my - 4, -1, 0);
+    } else if (HOUSE_RIGHT.topH - (my + mw) >= 24) {
+      s += houseWin(g.totalW, my + mw + 4, g.totalW, Math.min(HOUSE_RIGHT.topH - 8, my + mw + 46), -1, 0);
+    }
     s += houseDoubleDoor('mainDoor', g.totalW, my, mw, 1, 0, 0, 1, 'Main Entry', houseSelected === 'mainDoor');
 
     for (const id of houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground')) {

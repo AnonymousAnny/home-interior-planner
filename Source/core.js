@@ -86,11 +86,11 @@ const houseDefaults={
   showRoofBelow:true,
   furn:{
     dining:{dx:18,dy:18,w:48,h:36,r:0},
-    kitchen:{dx:60,dy:6,w:24,h:84,r:0},
+    kitchen:{dx:60,dy:6,w:24,h:78,r:0},
     tvSofa:{dx:96,dy:24,w:30,h:66,r:0},
     tvBed:{dx:16,dy:0,w:60,h:78,r:0},
-    bed1:{dx:42,dy:0,w:72,h:84,r:0},
-    bed2:{dx:42,dy:0,w:72,h:84,r:0},
+    bed1:{dx:82,dy:36,w:72,h:84,r:180},
+    bed2:{dx:72,dy:48,w:72,h:84,r:90},
     washer:{dx:12,dy:16,w:28,h:28,r:0},
     reservoir:{dx:8,dy:10,w:48,h:52,r:0},
     f1Lounge:{dx:12,dy:6,w:60,h:24,r:0},
@@ -252,7 +252,14 @@ const past=[],future=[];
 try{
   const cache=JSON.parse(localStorage.getItem(storageKey));
   if(cache&&typeof cache==='object'){
-    if(validHouse(cache.house))house=loadHouse(cache.house);
+    if(validHouse(cache.house)){
+      house=loadHouse(cache.house);
+      const legacyV1={kitchen:{dx:60,dy:6,w:24,h:84,r:0},bed1:{dx:42,dy:0,w:72,h:84,r:0},bed2:{dx:42,dy:0,w:72,h:84,r:0}};
+      for(const [k,o] of Object.entries(legacyV1)){
+        const f=house.furn[k];
+        if(f&&f.dx===o.dx&&f.dy===o.dy&&f.w===o.w&&f.h===o.h&&f.r===o.r)house.furn[k]=clone(houseDefaults.furn[k]);
+      }
+    }
     houseSelected=houseKeys.includes(cache.houseSelected)?cache.houseSelected:houseSelected;
     if(valid(cache.items)){
       state=loadPlan(cache.items);
