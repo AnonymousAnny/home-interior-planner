@@ -1,0 +1,42 @@
+# Project Status & Next Plan
+
+**Live Planner URL:** https://anonymousanny.github.io/home-interior-planner/  
+**Repository:** https://github.com/AnonymousAnny/home-interior-planner (`main`)  
+**Site Location:** Belghoria / Kamarhati (`22.662006° N, 88.396691° E`), Kamarhati Municipality (`Kolkata - 700056`), North 24 Parganas, West Bengal, India
+
+---
+
+## 1. Completed Work (Published & Synced Across Planner + Handoffs)
+
+1. **Ground Floor Layout (`46′ × 19′ 6″` total = `40′` concrete core/right wing + `6′` far-left ground-only tin shed):**
+   - Verified right wing (`26′ × 19′ 6″`): Kitchen (`7′ × 9′ 6″`), TV / Living Room (`13′ × 9′ 6″`), Veranda (`6′ × 9′ 6″`), Bedroom 1 (`13′ × 10′`), Bedroom 2 (`13′ × 10′`).
+   - Exact doors & openings applied: lower Blue Space ↔ Kitchen archway (`y = 76″–110″`), Blue Space ↔ Bedroom 1 closed wall, Kitchen ↔ Bedroom 1 (`30″` door), Bedroom 1 ↔ Bedroom 2 (`28″` door), TV Room ↔ Veranda (`30″` bottom-corner door), Veranda ↔ Bedroom 2 (`30″` door), plus `42″` east front window beside **Main Entry** on Veranda.
+   - Exact ground furniture & ACs applied: **Bed 1** (`6′ × 7′`, headboard on south wall), **Bed 2** (`5′ × 7′`, bottom-right corner, headboard on east front wall), **TV Room Bed** (`4′ × 7′`, headboard on east Veranda wall), single **Chair** (no sofa), **TV Table**, **Fridge**, and **2 Split ACs** (`1` on TV Room north outer wall, `1` on Bedroom 2 south outer wall).
+2. **1st-Floor Complete Plan & Couple Bedroom (`Option 1 — Zone Swap`):**
+   - Master Bedroom (`16′ × 9′ 6″`, `152 sq ft`) + `3′` Front Balcony (`28.5 sq ft`) spanning the `13′` TV room + `3′` of the `6′` veranda below.
+   - Switched Master Bedroom to **Option 1 (Zone Swap)**: `7′` Two-person desk + Top window (`offset 18″`) + Compact west-wall Vanity + `6′` Wardrobe (`x = 33″–105″`) on the active left side; `6′ × 7′` Bed (`x = 105″–177″`) + `55″` TV (`offset 110″`) + Right window (`offset 18″`) + Bottom-right Balcony door (`offset 82″`) on the quieter right side; Split AC overhead (`offset 76″`). Zero overlaps (`21″` left / `15″` right bedside, `28″` bed foot).
+   - Both Exterior (north) and Interior (south) wall elevations in [Source/interior.js](Source/interior.js), schedules, SVGs, CAD DXFs, and 5-page & 7-page PDFs synced to Option 1.
+   - Surrounding 1st floor: Wall-free **Open Blue Hall** + U-wrap stairs (`17 risers`, `3′ 6″` wide), **Upper Study / Pantry** (`7′ × 9′ 6″` over Kitchen), **Family Living Lounge** (`13′ × 10′` over Bed 1), **Front Bedroom — No Balcony** (`13′ × 10′` over Bed 2), **Linen / Utility + 1st-Fl Bath** (`14′ × 6′` over Ground Baths), and **No Slab** over the `6′ × 19′ 6″` tin shed.
+3. **1st-Floor Expansion Cost Estimate (Kamarhati / Kolkata Mid-Range INR BOQ):**
+   - Published in [Handoff/First floor cost estimate - INR.csv](Handoff/First%20floor%20cost%20estimate%20-%20INR.csv), factoring in **ground floor `10″` brick walls + brick pillars** and **thinner `5″` / lightweight `125 mm` AAC walls** on the 1st floor plus **Seismic Zone III/IV transfer beam & tie bands**.
+   - **Phase 1 (Civil & Structural, `780 sq ft`):** `₹8,88,000 – ₹11,30,000` (Standard: **`₹9,89,000`** with new stairs; **`₹9,11,000`** if ground-to-roof stairs already exist).
+   - **Phase 2 (Standard Finishing, Doors/Windows, Railings & MEP):** `₹5,65,000 – ₹7,63,000` (Standard: **`₹6,50,000`**).
+   - **Turnkey Civil + Finishing (Phase 1 + 2):** **`₹16,39,000`** (`~₹2,101 / sq ft`, range `₹14.53L – ₹18.93L`; or **`₹15,61,000`** excluding staircase).
+   - **Phase 3A (Master Bedroom Option 1 Bespoke Woodwork, Ceiling Cove & L1–L9 Lighting):** `₹2,21,000 – ₹3,22,000` (Standard: **`₹2,63,000`**).
+   - **Phase 3B (New 55″ TV + 1.5T AC + Fan, if not reusing):** `₹78,000 – ₹1,02,000` (Standard: **`₹87,500`**).
+   - **Phase 3C (Starter Joinery Allowance for Study/Pantry, Family Living & Front Bedroom):** `₹1,45,000 – ₹2,25,000` (Standard: **`₹1,75,000`**).
+
+---
+
+## 2. Next Plan (To Resume in Next Session)
+
+1. **Collect Exact Left-Wing & Site Measurements (from user):**
+   - Site-verify provisional left-wing dimensions: Tin-shed bay width (`6′` assumed), U-wrap stair width (`3′ 6″` / `42″`), Dining pocket (`6′ × 6′ 6″`), Blue Space width (`4′ 6″`), Bath 1 & Bath 2 (`7′ × 6′` each), floor-to-ceiling slab height (`10′` assumed), and Side/Main Entrance widths/positions.
+   - Structural engineer check on existing Ground Veranda slab/pillars where the `16′` 1st-floor Master Bedroom wall shifts `3′` forward (transfer beam & lightweight `4″–5″` AAC walls).
+2. **Collect Room-by-Room Object Inventory (from user):**
+   - Receive exact furniture, wardrobes, TV units, study/pantry items, appliances, and dimensions for **Ground Kitchen, Dining, Utility/Reservoir** and **1st-Floor Upper Study/Pantry, Family Living Lounge, Front Bedroom, Linen/Utility, Bath**.
+   - Optimize placement and suggest space-saving reorganizations across every room in the interactive planner.
+3. **Build Interactive 3D Model + `.obj` / Texture Export:**
+   - Add a live **3D View tab** inside the offline/hosted web planner (rendering Ground Floor, 1st Floor, Tin Shed roof, U-wrap stairs, railings, lighting, and all room furniture in interactive 3D orbit/walkthrough) plus downloadable `.obj` / 3D assets, while syncing all CAD DXF, SVGs, CSVs, JSON, and PDFs.
+4. **Integrate Cost Calculator & Custom Quantity Updates:**
+   - Refine `First floor cost estimate - INR.csv` (and optionally add an in-app Cost Estimator breakdown) once actual contractor quotes, stair existence, and AAC vs `5″` brick preference are confirmed.
