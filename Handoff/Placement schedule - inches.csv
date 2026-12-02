@@ -1,0 +1,14 @@
+﻿Item,Wall or plane,X from left (fan center or footprint left),Y from top (fan center or footprint top),Wall offset from left or top,Width or span,Depth or length,Rotation clockwise deg,Fan diameter,Hinge end,Door swing
+Bed,floor,18,0,,72,84,0,,,
+Two-person desk,floor,108,0,,84,24,180,,,
+Desk chair 1,floor,120,26,,18,20,180,,,
+Desk chair 2,floor,162,26,,18,20,180,,,
+Sliding wardrobe,floor,120,90,,72,24,180,,,
+Dressing table,floor,94,98,,24,16,0,,,
+Wall-mounted TV,bottom,,,36,49,2,,,,
+Entry door,left,,,80,32,,,,end,in
+Right window,right,,,2,48,,,,,
+Top window,top,,,138,44,,,,,
+Balcony door,right,,,55,32,,,,start,in
+Split AC · overhead,top,,,91,34,9,,,,
+Ceiling fan,ceiling,96,57,,,,,44,,

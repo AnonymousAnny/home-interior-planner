@@ -1,0 +1,123 @@
+{
+  "room": {
+    "w": 192,
+    "h": 114
+  },
+  "balcony": {
+    "depth": 36,
+    "wall": "right"
+  },
+  "items": {
+    "bed": {
+      "x": 18,
+      "y": 0,
+      "w": 72,
+      "h": 84,
+      "r": 0
+    },
+    "desk": {
+      "x": 108,
+      "y": 0,
+      "w": 84,
+      "h": 24,
+      "r": 180
+    },
+    "chair1": {
+      "x": 120,
+      "y": 26,
+      "w": 18,
+      "h": 20,
+      "r": 180
+    },
+    "chair2": {
+      "x": 162,
+      "y": 26,
+      "w": 18,
+      "h": 20,
+      "r": 180
+    },
+    "wardrobe": {
+      "x": 120,
+      "y": 90,
+      "w": 72,
+      "h": 24,
+      "r": 180
+    },
+    "vanity": {
+      "x": 94,
+      "y": 98,
+      "w": 24,
+      "h": 16,
+      "r": 0
+    },
+    "tv": {
+      "wall": "bottom",
+      "offset": 36,
+      "span": 49,
+      "depth": 2
+    },
+    "door": {
+      "wall": "left",
+      "offset": 80,
+      "span": 32,
+      "hinge": "end",
+      "swing": "in"
+    },
+    "window": {
+      "wall": "right",
+      "offset": 2,
+      "span": 48
+    },
+    "topWindow": {
+      "wall": "top",
+      "offset": 138,
+      "span": 44
+    },
+    "balconyDoor": {
+      "wall": "right",
+      "offset": 55,
+      "span": 32,
+      "hinge": "start",
+      "swing": "in"
+    },
+    "ac": {
+      "wall": "top",
+      "offset": 91,
+      "span": 34,
+      "depth": 9
+    },
+    "fan": {
+      "x": 96,
+      "y": 57,
+      "span": 44
+    }
+  },
+  "coveWidth": 16,
+  "lights": [
+    [
+      8,
+      32
+    ],
+    [
+      8,
+      80
+    ],
+    [
+      184,
+      32
+    ],
+    [
+      184,
+      80
+    ]
+  ],
+  "units": "inches",
+  "origin": "top-left finished inside corner; x right, y down; fan uses its center",
+  "vertical_assumptions_in": {
+    "floor_to_slab": 120,
+    "perimeter_drop": 6
+  },
+  "opening_status": "provisional",
+  "tv_diagonal_assumption_in": 55,
+  "wall_outline_graphic_offset_in": 1.9
+}
