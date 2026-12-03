@@ -505,11 +505,13 @@
       {"from": "kitchen", "to": "bed1", "wall_y_in": 114, "x1_in": 280, "x2_in": 310, "span_in": 30, "type": "door"},
       {"from": "bed1", "to": "bed2", "wall_x_in": 396, "y1_in": 118, "y2_in": 146, "span_in": 28, "type": "door"},
       {"from": "veranda", "to": "bed2", "wall_y_in": 114, "x1_in": 484, "x2_in": 514, "span_in": 30, "type": "door"},
-      {"from": "underStairs", "to": "tinReservoir", "wall_x_in": 72, "y1_in": 146, "y2_in": 172, "span_in": 26, "type": "door", "note": "Reservoir entry door beside under-stair fridge"}
+      {"from": "underStairs", "to": "tinReservoir", "wall_x_in": 72, "y1_in": 146, "y2_in": 172, "span_in": 26, "type": "door", "note": "Reservoir entry door beside under-stair fridge"},
+      {"from": "underStairs", "to": "bath1", "wall_y_in": 174, "x1_in": 127, "x2_in": 153, "span_in": 26, "type": "door", "hinge": "right corner", "swing": "inward"},
+      {"from": "openPassage", "to": "bath2", "wall_y_in": 174, "x1_in": 211, "x2_in": 237, "span_in": 26, "type": "door", "hinge": "right corner", "swing": "inward"}
     ],
     "ground_floor_furniture": {
       "dining": {"dx_in": 10, "dy_in": 16, "w_in": 60, "h_in": 38, "r_deg": 0, "type": "6-person dining table"},
-      "diningBasin": {"dx_in": 31, "dy_in": 120, "w_in": 34, "h_in": 18, "r_deg": 0, "location": "outer bathroom wall between Bath 1 and Bath 2 directly under flat ceiling overhang"},
+      "diningBasin": {"dx_in": 48, "dy_in": 120, "w_in": 30, "h_in": 18, "r_deg": 0, "location": "outside north wall of Bath 2 directly under flat ceiling overhang (between Bath 1 & Bath 2 corner doors)"},
       "kitchen": {"dx_in": 60, "dy_in": 6, "w_in": 24, "h_in": 78, "r_deg": 0},
       "tvChair": {"dx_in": 38, "dy_in": 12, "w_in": 28, "h_in": 28, "r_deg": 0},
       "tvChair2": {"dx_in": 124, "dy_in": 50, "w_in": 26, "h_in": 26, "r_deg": 90, "location": "living room beside pillow section of 4x7 ft bed"},

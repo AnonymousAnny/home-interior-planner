@@ -91,7 +91,7 @@ const houseDefaults={
   showSite:true,
   furn:{
     dining:{dx:10,dy:16,w:60,h:38,r:0},
-    diningBasin:{dx:31,dy:120,w:34,h:18,r:0},
+    diningBasin:{dx:48,dy:120,w:30,h:18,r:0},
     kitchen:{dx:60,dy:6,w:24,h:78,r:0},
     tvChair:{dx:38,dy:12,w:28,h:28,r:0},
     tvChair2:{dx:124,dy:50,w:26,h:26,r:90},

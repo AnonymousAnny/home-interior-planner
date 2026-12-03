@@ -708,10 +708,10 @@ function houseSvgParts(floor, printOnly = false, noInteriors = typeof municipali
       s += wording(g.blueX + g.blueW / 2, 24.5, '& Passage', 6.4, 'fill="#30483b" font-weight="650"');
       s += wording(g.blueX + g.blueW / 2, 33, `${ft(g.blueW)} × ${ft(g.upperLeftH)}`, 5.4, 'fill="#586a5c"');
 
-      s += wording(g.utilityW + g.bath1W * .38, g.upperLeftH + g.bathH * .58, 'Bath 1', 7.0, 'fill="#364f54" font-weight="650"');
-      s += wording(g.utilityW + g.bath1W * .38, g.upperLeftH + g.bathH * .58 + 8.2, `${ft(g.bath1W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
-      s += wording(g.utilityW + g.bath1W + g.bath2W * .62, g.upperLeftH + g.bathH * .58, 'Bath 2', 7.0, 'fill="#364f54" font-weight="650"');
-      s += wording(g.utilityW + g.bath1W + g.bath2W * .62, g.upperLeftH + g.bathH * .58 + 8.2, `${ft(g.bath2W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
+      s += wording(g.utilityW + g.bath1W * .46, g.upperLeftH + g.bathH * .56, 'Bath 1', 7.0, 'fill="#364f54" font-weight="650"');
+      s += wording(g.utilityW + g.bath1W * .46, g.upperLeftH + g.bathH * .56 + 8.2, `${ft(g.bath1W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
+      s += wording(g.utilityW + g.bath1W + g.bath2W * .46, g.upperLeftH + g.bathH * .56, 'Bath 2', 7.0, 'fill="#364f54" font-weight="650"');
+      s += wording(g.utilityW + g.bath1W + g.bath2W * .46, g.upperLeftH + g.bathH * .56 + 8.2, `${ft(g.bath2W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
 
       s += wording(g.leftW + 29, 52, 'Kitchen', 8.2, 'fill="#30483b" font-weight="650"');
       s += wording(g.leftW + 29, 62, '7′ × 9′ 6″', 6.2, 'fill="#586a5c"');
@@ -825,7 +825,7 @@ function houseSvgParts(floor, printOnly = false, noInteriors = typeof municipali
   // 8. Openings, Doors, Windows & Interactive Items
   if (floor === 'ground') {
     const resDoorY = Math.min(g.upperLeftH - 28, Math.max(g.reservoirY + 2, g.upperLeftH - 28));
-    if (!noInteriors) s += houseBathArt(z.bath1, false) + houseBathArt(z.bath2, true);
+    if (!noInteriors) s += houseBathArt(z.bath1, true) + houseBathArt(z.bath2, true);
     s += houseSwingDoor(0, Math.min(82, g.reservoirY - 34), 26, 0, 1, 1, 0);
     s += houseSwingDoor(36, g.reservoirY, 22, -1, 0, 0, -1);
     s += houseSwingDoor(g.utilityW, resDoorY, 26, 0, 1, -1, 0);
@@ -843,13 +843,15 @@ function houseSvgParts(floor, printOnly = false, noInteriors = typeof municipali
     s += houseSwingDoor(g.leftW + HOUSE_RIGHT.bed1W, HOUSE_RIGHT.topH + 4, 28, 0, 1, 1, 0);
     s += houseSwingDoor(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW + 4, HOUSE_RIGHT.topH, 30, 1, 0, 0, 1);
 
-    const b1DoorX = Math.min(g.utilityW + g.bath1W - 30, g.blueX - 30);
-    s += houseSwingDoor(b1DoorX, g.upperLeftH, 26, -1, 0, 0, 1);
+    const b1DoorR = g.utilityW + g.bath1W - 3;
+    const b1Span = Math.min(26, g.bath1W - 8);
+    s += houseSwingDoor(b1DoorR, g.upperLeftH, b1Span, -1, 0, 0, 1);
 
     const b2Start = Math.max(g.blueX, g.utilityW + g.bath1W);
-    if (g.leftW - b2Start >= 24) {
-      const b2Span = Math.min(28, g.leftW - b2Start - 4);
-      s += houseSwingDoor(b2Start + 4, g.upperLeftH, b2Span, 1, 0, 0, 1);
+    const b2DoorR = g.leftW - 3;
+    if (b2DoorR - b2Start >= 24) {
+      const b2Span = Math.min(26, b2DoorR - b2Start - 2);
+      s += houseSwingDoor(b2DoorR, g.upperLeftH, b2Span, -1, 0, 0, 1);
     }
 
     s += houseWin(g.leftW + 14, 0, g.leftW + 52, 0, 0, 1);
@@ -1153,7 +1155,7 @@ function houseInspector() {
     content += `<div class="rotation-row"><h3 class="mini-title">Orientation</h3><div><span class="angle">${o.r}°</span><button id="rotate" class="rotate" ${canRot ? '' : 'disabled'} title="${canRot ? 'Turn clockwise by 90 degrees' : 'This rotation exceeds the room dimensions'}">${svgIcon('rotate')}Rotate 90°</button></div></div>`;
     const hints = {
       dining: '6-person dining table placed in the dining pocket & open under-stair space — drag anywhere up to the open hall.',
-      diningBasin: 'Box-cupboard style washbasin along the outer north wall between Bath 1 & Bath 2 directly under the concrete ceiling overhang, with the 3′ hanging stairs shifted inside.',
+      diningBasin: 'Box-cupboard style washbasin along the outer north wall of Bath 2 directly under the concrete ceiling overhang, with the 3′ hanging stairs shifted inside.',
       kitchen: 'Placed in the 7′ × 9′ 6″ ground kitchen. Leaves passage to the TV room and Bedroom 1.',
       tvChair: 'Chair near the TV / bed foot inside the 13′ × 9′ 6″ ground TV / living room.',
       tvChair2: 'Second living room chair placed just beside the pillow end of the 4′ × 7′ bed.',

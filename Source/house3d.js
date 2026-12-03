@@ -399,9 +399,12 @@ function buildHouse3DScene(opts = view3dOpts) {
     b.addWallSpan(g.leftW + HOUSE_RIGHT.bed1W, HOUSE_RIGHT.topH, g.leftW + HOUSE_RIGHT.bed1W, g.totalH, 0, wh, 5, [
       { kind: 'door', t0: 4, t1: 32, outward: true }
     ], '#ebe8df', '#44594d');
+    const b1Span = Math.min(26, g.bath1W - 8), b1T1 = g.bath1W - 3;
+    const b2MinT = Math.max(g.blueX, g.utilityW + g.bath1W) - g.utilityW + 2, b2T1 = g.coreW - 3;
+    const b2Openings = b2T1 - b2MinT >= 24 ? [{ kind: 'door', t0: b2T1 - Math.min(26, b2T1 - b2MinT - 2), t1: b2T1, hingeEnd: true }] : [];
     b.addWallSpan(g.utilityW, g.upperLeftH, g.leftW, g.upperLeftH, 0, wh, 5, [
-      { kind: 'door', t0: Math.max(4, Math.min(g.bath1W - 30, g.blueX - g.utilityW - 30) - 26), t1: Math.min(g.bath1W - 30, g.blueX - g.utilityW - 30) },
-      { kind: 'door', t0: Math.max(g.blueX, g.utilityW + g.bath1W) - g.utilityW + 4, t1: Math.min(g.coreW, Math.max(g.blueX, g.utilityW + g.bath1W) - g.utilityW + 32) }
+      { kind: 'door', t0: Math.max(4, b1T1 - b1Span), t1: b1T1, hingeEnd: true },
+      ...b2Openings
     ], '#ebe8df', '#44594d');
     b.addWallSpan(g.utilityW + g.bath1W, g.upperLeftH, g.utilityW + g.bath1W, g.totalH, 0, wh, 5, [], '#ebe8df', '#44594d');
 
@@ -435,7 +438,7 @@ function buildHouse3DScene(opts = view3dOpts) {
       }
       b.addBox(z.bath1.x + 4, z.bath1.y + 4, 0, 20, 20, 2, '#d5e6ea');
       b.addBox(z.bath2.x + 4, z.bath2.y + 4, 0, 20, 20, 2, '#d5e6ea');
-      b.addBox(z.bath1.x + 4, z.bath1.y + z.bath1.h - 22, 0, 12, 16, 16, '#f6f9f9');
+      b.addBox(z.bath1.x + z.bath1.w - 16, z.bath1.y + z.bath1.h - 22, 0, 12, 16, 16, '#f6f9f9');
       b.addBox(z.bath2.x + z.bath2.w - 16, z.bath2.y + z.bath2.h - 22, 0, 12, 16, 16, '#f6f9f9');
     }
 
