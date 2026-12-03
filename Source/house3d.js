@@ -197,7 +197,7 @@ function addFurn3D(b, x, y, w, h, zBase, id, fullObj) {
     rotBox(51, 7, 18, 2.5, 32, 12, '#2d3b35');
     return;
   }
-  if (id === 'chair1' || id === 'chair2' || id === 'tvChair') {
+  if (id === 'chair1' || id === 'chair2' || id === 'tvChair' || id === 'tvChair2') {
     const fw = fullObj.w, fh = fullObj.h;
     rotBox(2, 2, fw - 4, fh - 4, 14, 4, '#9eb39e', '#cad8c8');
     rotBox(2, 0, fw - 4, 5, 18, 16, '#849b85', '#9eb39e');
@@ -228,7 +228,7 @@ function addFurn3D(b, x, y, w, h, zBase, id, fullObj) {
     return;
   }
   if (id === 'tvFridge') {
-    b.addBox(x, y, zBase, w, h, view3dOpts.cutWalls ? 42 : 66, '#d0dce1', '#e5eef2');
+    b.addBox(x, y, zBase, w, h, view3dOpts.cutWalls ? 42 : 62, '#d0dce1', '#e5eef2');
     return;
   }
   if (id === 'dining') {
@@ -290,10 +290,11 @@ function buildHouse3DScene(opts = view3dOpts) {
   const bedRightX = bedX0 + ROOM.w;
 
   if (showG) {
+    const resDoorY = Math.min(g.upperLeftH - 28, Math.max(g.reservoirY + 2, g.upperLeftH - 28));
     b.setGroup('Ground_Slab_And_Floors');
     b.addBox(g.utilityW, 0, -6, g.coreW + HOUSE_RIGHT.totalW, g.totalH, 6, '#dcd9cd', '#efece2');
     b.addBox(0, 0, -5, g.utilityW, g.totalH, 5, '#d5dad6', '#e6eae6');
-    b.addBox(g.blueX, 0, 0, g.blueW, g.upperLeftH, 0.35, '#cde6f6', '#cde6f6', false);
+    b.addBox(g.blueX, 0, 0, g.blueW, g.upperLeftH, 0.35, '#ebeae0', '#ebeae0', false);
     b.addBox(z.veranda.x, 0, 0, z.veranda.w, z.veranda.h, 0.35, '#dde8dc', '#dde8dc', false);
     b.addBox(z.bath1.x, z.bath1.y, 0, g.bath1W + g.bath2W, g.bathH, 0.35, '#e2eff2', '#e2eff2', false);
 
@@ -316,7 +317,9 @@ function buildHouse3DScene(opts = view3dOpts) {
       { kind: 'win', t0: g.coreW + 50, t1: g.coreW + 106, sill: 34, head: 82 },
       { kind: 'win', t0: g.coreW + HOUSE_RIGHT.bed1W + 50, t1: g.coreW + HOUSE_RIGHT.bed1W + 106, sill: 34, head: 82 }
     ], '#e9e6dc', '#35483e');
-    b.addWallSpan(g.utilityW, 0, g.utilityW, g.totalH, 0, wh, 9, [], '#e9e6dc', '#35483e');
+    b.addWallSpan(g.utilityW, 0, g.utilityW, g.totalH, 0, wh, 9, [
+      { kind: 'door', t0: resDoorY, t1: resDoorY + 26, head: 70 }
+    ], '#e9e6dc', '#35483e');
     b.addWallSpan(g.totalW, 0, g.totalW, g.totalH, 0, wh, 9, [
       ...verWin,
       { kind: 'door', t0: mainY, t1: mainY + mainW, leafSpan: mainW / 2, outward: true },
@@ -345,19 +348,24 @@ function buildHouse3DScene(opts = view3dOpts) {
 
     b.setGroup('Tin_Shed_Bay');
     const tinH = opts.cutWalls ? 46 : 98;
+    const tinDoorY = Math.min(82, g.reservoirY - 34);
     b.addWallSpan(0, 0, 0, g.totalH, 0, tinH, 5, [
       { kind: 'win', t0: 16, t1: 48, sill: 28, head: 42 },
-      { kind: 'door', t0: 82, t1: 108, outward: true }
+      { kind: 'door', t0: tinDoorY, t1: tinDoorY + 26, outward: true }
     ], '#dce2df', '#617275');
     b.addBox(0, 0, 0, g.utilityW, 4, tinH, '#dce2df', '#617275');
     b.addBox(0, g.totalH - 4, 0, g.utilityW, 4, tinH, '#dce2df', '#617275');
-    b.addWallSpan(0, g.upperLeftH, g.utilityW, g.upperLeftH, 0, tinH, 4, [{ kind: 'door', t0: g.utilityW - 38, t1: g.utilityW - 14 }], '#dce2df', '#617275');
+    b.addWallSpan(0, g.reservoirY, g.utilityW, g.reservoirY, 0, tinH, 4, [{ kind: 'door', t0: 14, t1: 36 }], '#dce2df', '#617275');
     if (opts.tinRoof && (!show1 || !opts.cutWalls)) {
       // Sloped tin roof panels above the ground-only utility bay
       const zLow = 100, zHigh = 115;
       const q = (p0, p1, p2, p3, c) => b.addQuad(p0, p1, p2, p3, hexRgb(c), true);
       const p00 = b.pt(0, 0, zLow), p10 = b.pt(g.utilityW, 0, zHigh), p11 = b.pt(g.utilityW, g.totalH, zHigh), p01 = b.pt(0, g.totalH, zLow);
       q(p00, p01, p11, p10, '#8ea0a6');
+    }
+    if (!show1 && !opts.cutWalls && g.stairInset >= 6) {
+      b.setGroup('Washbasin_Ceiling_Soffit');
+      b.addBox(g.utilityW, g.slabEdgeY, fh - 5, g.stairW + g.diningW, g.stairInset, 5, '#dcd9cd', '#efece2');
     }
 
     b.setGroup('Ground_Furniture_And_AC');
@@ -409,21 +417,21 @@ function buildHouse3DScene(opts = view3dOpts) {
     const rightIsBed3 = house.firstFloorRight !== 'terrace';
     const bathsBuilt = house.firstFloorBaths !== 'terrace';
     b.setGroup('First_Floor_Slab');
-    // Cast 1st floor slab in clean pieces leaving the Dining Pocket / Open Well void
+    // Cast 1st floor slab leaving Open Well + shifted stairBot opening free, with solid ceiling over y=slabEdgeY..totalH (including Washbasin)
     b.addBox(g.utilityW, 0, z1 - 5, g.totalW - g.utilityW, g.stairW, 5, '#dcd9cd', '#efece2');
     b.addBox(g.utilityW, g.stairW, z1 - 5, g.stairW, g.diningH, 5, '#dcd9cd', '#efece2');
-    b.addBox(g.blueX, g.stairW, z1 - 5, g.totalW - g.blueX, g.diningH, 5, '#dcd9cd', '#efece2');
-    b.addBox(g.utilityW, g.stairW + g.diningH, z1 - 5, g.totalW - g.utilityW, g.totalH - (g.stairW + g.diningH), 5, '#dcd9cd', '#efece2');
-    b.addBox(g.blueX, 0, z1 + 0.1, g.blueW, g.upperLeftH, 0.35, '#cde6f6', '#cde6f6', false);
+    b.addBox(g.blueX, g.stairW, z1 - 5, g.totalW - g.blueX, g.slabEdgeY - g.stairW, 5, '#dcd9cd', '#efece2');
+    b.addBox(g.utilityW, g.slabEdgeY, z1 - 5, g.totalW - g.utilityW, g.totalH - g.slabEdgeY, 5, '#dcd9cd', '#efece2');
+    b.addBox(g.blueX, 0, z1 + 0.1, g.blueW, g.f1UpperLeftH, 0.35, '#ebeae0', '#ebeae0', false);
     b.addBox(bedRightX, 0, z1 + 0.1, BALCONY.depth, ROOM.h, 0.4, '#dce6db', '#dce6db', false);
 
     // Open Well & Stair Railings + Front Balcony Railings
     b.setGroup('First_Floor_Railings');
-    const rCol = '#355c78', glCol = '#c8e4f0';
+    const rCol = '#354e3f', glCol = '#d7e3d8';
     for (const [rx, ry, rw, rd] of [
       [g.diningX, g.stairW, g.diningW, 1.5],
-      [g.diningX, g.stairW, 1.5, g.diningH],
-      [g.diningX, g.stairW + g.diningH - 1.5, g.diningW, 1.5],
+      [g.diningX, g.stairW, 1.5, g.slabEdgeY - g.stairW],
+      [g.diningX, g.slabEdgeY - 1.5, g.diningW, 1.5],
       [g.blueX - 1.5, g.stairW, 1.5, g.diningH],
       [g.blueX - 1.5, 0, 1.5, g.stairW]
     ]) {
@@ -469,7 +477,7 @@ function buildHouse3DScene(opts = view3dOpts) {
       b.addBox(g.totalW - 2, HOUSE_RIGHT.topH, z1, 2, HOUSE_RIGHT.botH, 36, '#90a695', '#526b57');
     }
     // Internal partitions
-    const livDoorY = HOUSE_RIGHT.topH + Math.min(28, Math.max(6, (g.upperLeftH - HOUSE_RIGHT.topH - 30) / 2));
+    const livDoorY = HOUSE_RIGHT.topH + Math.min(28, Math.max(6, (g.f1UpperLeftH - HOUSE_RIGHT.topH - 30) / 2));
     b.addWallSpan(g.leftW, 0, g.leftW, g.totalH, z1, wh, 5, [
       { kind: 'arch', t0: 24, t1: 90, head: 90 },
       { kind: 'door', t0: livDoorY, t1: livDoorY + 30 }
@@ -483,14 +491,14 @@ function buildHouse3DScene(opts = view3dOpts) {
     ], '#f1ede4', '#44594d');
     if (bathsBuilt) {
       const b2Start = Math.max(g.blueX, g.utilityW + g.bath1W);
-      b.addWallSpan(g.utilityW, g.upperLeftH, g.leftW, g.upperLeftH, z1, wh, 5, [
+      b.addWallSpan(g.utilityW, g.f1UpperLeftH, g.leftW, g.f1UpperLeftH, z1, wh, 5, [
         { kind: 'door', t0: b2Start - g.utilityW + 4, t1: b2Start - g.utilityW + Math.min(28, g.leftW - b2Start - 4) + 4 }
       ], '#f1ede4', '#44594d');
-      b.addWallSpan(g.utilityW + g.bath1W, g.upperLeftH, g.utilityW + g.bath1W, g.totalH, z1, wh, 5, [
+      b.addWallSpan(g.utilityW + g.bath1W, g.f1UpperLeftH, g.utilityW + g.bath1W, g.totalH, z1, wh, 5, [
         { kind: 'door', t0: 10, t1: 36, outward: true }
       ], '#f1ede4', '#44594d');
     } else {
-      b.addBox(g.utilityW, g.upperLeftH - 2, z1, g.coreW, 2, 36, '#90a695', '#526b57');
+      b.addBox(g.utilityW, g.f1UpperLeftH - 2, z1, g.coreW, 2, 36, '#90a695', '#526b57');
     }
 
     b.setGroup('First_Floor_Master_Suite');
@@ -519,7 +527,7 @@ function buildHouse3DScene(opts = view3dOpts) {
     if (bathsBuilt) {
       b.addBox(z.f1Bath2.x + 4, z.f1Bath2.y + 4, z1, 20, 20, 2, '#d5e6ea');
       b.addBox(z.f1Bath2.x + z.f1Bath2.w - 16, z.f1Bath2.y + z.f1Bath2.h - 22, z1, 12, 16, 16, '#f6f9f9');
-      b.addBox(z.f1Bath1.x + 4, z.f1Bath1.y + 4, z1, 14, z.f1Bath1.h - 8, 72, '#ded4be', '#e8e0cc');
+      b.addBox(z.f1Bath1.x + 4, z.f1Bath1.y + 4, z1, 14, z.f1Bath1.h - 8, opts.cutWalls ? 42 : 72, '#ded4be', '#e8e0cc');
     }
 
     if (opts.showRoof) {

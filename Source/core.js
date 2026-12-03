@@ -70,10 +70,10 @@ const HOUSE_RIGHT={
 };
 const houseDefaults={
   utilityW:72,
-  stairW:42,
-  diningW:72,
+  stairW:36,
+  diningW:78,
   blueW:54,
-  bathH:72,
+  bathH:60,
   bath1W:84,
   floorH:120,
   mainDoorY:60,
@@ -85,19 +85,20 @@ const houseDefaults={
   firstFloorBaths:'baths',
   showRoofBelow:true,
   furn:{
-    dining:{dx:10,dy:20,w:60,h:38,r:0},
-    diningBasin:{dx:26,dy:102,w:34,h:18,r:0},
+    dining:{dx:10,dy:16,w:60,h:38,r:0},
+    diningBasin:{dx:31,dy:120,w:34,h:18,r:0},
     kitchen:{dx:60,dy:6,w:24,h:78,r:0},
     tvChair:{dx:38,dy:12,w:28,h:28,r:0},
+    tvChair2:{dx:124,dy:50,w:26,h:26,r:90},
     tvTable:{dx:0,dy:6,w:18,h:40,r:0},
-    tvFridge:{dx:0,dy:50,w:26,h:26,r:0},
+    tvFridge:{dx:0,dy:80,w:26,h:26,r:0},
     tvBed:{dx:72,dy:0,w:48,h:84,r:90},
     tvAC:{dx:38,dy:0,w:34,h:8,r:0},
     bed1:{dx:82,dy:36,w:72,h:84,r:180},
     bed2:{dx:72,dy:60,w:60,h:84,r:90},
     bed2AC:{dx:14,dy:112,w:34,h:8,r:180},
     washer:{dx:12,dy:16,w:28,h:28,r:0},
-    reservoir:{dx:8,dy:10,w:48,h:52,r:0},
+    reservoir:{dx:8,dy:32,w:48,h:52,r:0},
     f1Lounge:{dx:12,dy:6,w:60,h:24,r:0},
     f1LivingSofa:{dx:39,dy:82,w:78,h:32,r:0},
     f1Bed3:{dx:54,dy:0,w:72,h:84,r:0},
@@ -122,8 +123,9 @@ const houseFurnMeta={
   diningBasin:['Box-cupboard washbasin','window','#d8e9ec'],
   kitchen:['Kitchen counter','wardrobe','#d2dfd0'],
   tvChair:['TV room chair','chair','#d4dcd4'],
+  tvChair2:['Living room chair (bedside)','chair','#d4dcd4'],
   tvTable:['TV on table','tv','#dfd7c5'],
-  tvFridge:['Fridge','ac','#dce5ea'],
+  tvFridge:['Fridge (under stairs)','ac','#dce5ea'],
   tvBed:['TV room bed (4×7)','bed','#e9c6ad'],
   tvAC:['Living room AC (overhead)','ac','#c9dee0'],
   bed1:['Bedroom 1 bed (6×7)','bed','#e9c6ad'],
@@ -137,7 +139,7 @@ const houseFurnMeta={
   f1Bed3Ward:['1st floor front wardrobe','wardrobe','#ead7b2']
 };
 const houseFurnFloor={
-  dining:'ground',diningBasin:'ground',kitchen:'ground',tvChair:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',washer:'ground',reservoir:'ground',
+  dining:'ground',diningBasin:'ground',kitchen:'ground',tvChair:'ground',tvChair2:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',washer:'ground',reservoir:'ground',
   f1Lounge:'first',f1LivingSofa:'first',f1Bed3:'first',f1Bed3Ward:'first'
 };
 const houseFurnKeys=Object.keys(houseFurnMeta);
@@ -264,10 +266,22 @@ try{
   if(cache&&typeof cache==='object'){
     if(validHouse(cache.house)){
       house=loadHouse(cache.house);
-      const legacyV1={dining:{dx:18,dy:18,w:48,h:36,r:0},kitchen:{dx:60,dy:6,w:24,h:84,r:0},tvBed:{dx:16,dy:0,w:60,h:78,r:0},bed1:{dx:42,dy:0,w:72,h:84,r:0},bed2:{dx:42,dy:0,w:72,h:84,r:0}};
-      for(const [k,o] of Object.entries(legacyV1)){
+      if(house.stairW===42&&house.diningW===72&&house.bathH===72){
+        house.stairW=houseDefaults.stairW;house.diningW=houseDefaults.diningW;house.bathH=houseDefaults.bathH;
+      }
+      const legacyV1={
+        dining:[{dx:18,dy:18,w:48,h:36,r:0},{dx:10,dy:20,w:60,h:38,r:0}],
+        diningBasin:[{dx:26,dy:102,w:34,h:18,r:0}],
+        kitchen:[{dx:60,dy:6,w:24,h:84,r:0}],
+        tvFridge:[{dx:0,dy:50,w:26,h:26,r:0}],
+        tvBed:[{dx:16,dy:0,w:60,h:78,r:0}],
+        bed1:[{dx:42,dy:0,w:72,h:84,r:0}],
+        bed2:[{dx:42,dy:0,w:72,h:84,r:0}],
+        reservoir:[{dx:8,dy:10,w:48,h:52,r:0}]
+      };
+      for(const [k,list] of Object.entries(legacyV1)){
         const f=house.furn[k];
-        if(f&&f.dx===o.dx&&f.dy===o.dy&&f.w===o.w&&f.h===o.h&&f.r===o.r)house.furn[k]=clone(houseDefaults.furn[k]);
+        if(f&&list.some(o=>f.dx===o.dx&&f.dy===o.dy&&f.w===o.w&&f.h===o.h&&f.r===o.r))house.furn[k]=clone(houseDefaults.furn[k]);
       }
     }
     houseSelected=houseKeys.includes(cache.houseSelected)?cache.houseSelected:houseSelected;

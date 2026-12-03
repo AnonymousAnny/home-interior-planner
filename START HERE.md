@@ -16,8 +16,8 @@ Open **[index.html](index.html)** or **[Bedroom and Balcony Planner.html](Bedroo
 These concrete rooms reflect site measurements and are locked in the planner:
 
 - **Top row (`9′ 6″` / `114″` deep):**
-  - **Kitchen (ground):** **`7′ × 9′ 6″`** (`84″ × 114″`, `66.5 sq ft`) — lower open archway to the blue zone and doors to the TV room and Bedroom 1.
-  - **TV / Living room (ground):** **`13′ × 9′ 6″`** (`156″ × 114″`, `123.5 sq ft`) — connects to the kitchen and lower veranda; includes a `4′ × 7′` bed against the veranda wall, single chair (no sofa), TV on table, fridge along the kitchen wall, and overhead AC on the north outer wall.
+  - **Kitchen (ground):** **`7′ × 9′ 6″`** (`84″ × 114″`, `66.5 sq ft`) — lower open archway to the open dining passage and doors to the TV room and Bedroom 1.
+  - **TV / Living room (ground):** **`13′ × 9′ 6″`** (`156″ × 114″`, `123.5 sq ft`) — connects to the kitchen and lower veranda; includes a `4′ × 7′` bed against the veranda wall, two chairs (one near the bed foot + one beside the pillow end of the bed; no sofa), TV on table, and overhead AC on the north outer wall.
   - **Veranda (ground):** **`6′ × 9′ 6″`** (`72″ × 114″`, `57 sq ft`) — outward-swinging double main entrance (`3′ 8″` / `44″` provisional width) with front window beside it on the east wall, plus doors to the TV room and Bedroom 2.
 - **Bottom row (`10′ 0″` / `120″` deep):**
   - **Bedroom 1 (ground):** **`13′ × 10′`** (`156″ × 120″`, `130 sq ft`) — doors from kitchen and to Bedroom 2; `6′ × 7′` bed at bottom-right (headboard on south wall).
@@ -29,15 +29,15 @@ These concrete rooms reflect site measurements and are locked in the planner:
   - **Family living lounge:** **`13′ × 10′`** (`156″ × 120″`, `130 sq ft`) over ground Bedroom 1.
   - **1st-floor front bedroom:** **`13′ × 10′`** (`156″ × 120″`, `130 sq ft`) over ground Bedroom 2, sitting flush to the outer right wall with **NO balcony** (optional planner toggle to Open Front Terrace).
 
-### Assumed provisional left wing (`20′ × 19′ 6″` overall = `6′` tin shed + `14′` concrete core)
+### Left wing & utilities (`20′ × 19′ 6″` overall = `6′` tin shed + `14′` concrete core)
 
-Left-wing, tin-shed, stair, bath, and exterior entrance dimensions are starting provisional assumptions editable in the planner Inspector until verified on site:
+Stair width (`3′`), ground bath depth (`5′`), washbasin ceiling overhang, under-stair fridge & reservoir door reflect your corrections; remaining tin-shed & outer door offsets can be adjusted in the planner Inspector:
 
-- **Far-left tin-shed utility & reservoir bay (`6′ × 19′ 6″` · `117 sq ft`):** Ground level only with **NO concrete ceiling / NO 1st-floor slab** — split into **Utility / Washing** (`6′ × 13′ 6″`, `81 sq ft`) and **Water Reservoir & Wash** (`6′ × 6′`, `36 sq ft`).
-- **U-wrap two-L hanging staircase (`3′ 6″` / `42″` flight width):** Hanging concrete flights climbing **`← ↓ →`** (open space underneath the stairs for storage/fixtures). Sized for an assumed `10′` (`120″`) floor-to-slab height with **`17` risers** at `7.06″` and **`16` treads** at `13.88″` (`89.25 sq ft` plan footprint).
-- **Dining pocket (`6′ × 6′ 6″` · `39 sq ft`) & under-stair box washbasin:** Holds a **6-person dining table (`5′ × 3′ 2″`)** openly connected to the blue zone, plus a **box-cupboard style washbasin (`2′ 10″ × 1′ 6″`)** on the outer bathroom wall between Bath 1 and Bath 2 beneath the upper hanging stair flight; forms a railed double-height **Open Well** (`Stairs Below`) on the 1st floor.
-- **Open wall-free blue zone (`4′ 6″ × 13′ 6″` · `60.75 sq ft`):** Ground **Dining / Open Blue Space** with a provisional `3′ 6″` (`42″`) outward double side entry on the top wall and an open archway to the kitchen; continues vertically as the wall-free **Open Blue Hall** on the 1st floor.
-- **Bathrooms (`7′ × 6′` · `42 sq ft` each; `14′ × 6′` / `84 sq ft` combined):** Ground **Bath 1** and **Bath 2** (`7′ × 6′` each); 1st-floor **Linen / Utility** (`7′ × 6′`) and **1st-Fl Bath** (`7′ × 6′`), with an optional planner toggle to **Terrace over Baths** (`14′ × 6′`).
+- **Far-left tin-shed utility & reservoir bay (`6′ × 19′ 6″` · `117 sq ft`):** Ground level only with **NO concrete ceiling / NO 1st-floor slab** — split into **Utility / Washing** (`6′ × 12′`, `72 sq ft`) and **Water Reservoir & Wash** (`6′ × 7′ 6″`, `45 sq ft`), entered directly through a `26″` doorway beside the under-stair fridge (`x = 72″`, `y = 146″–172″`).
+- **U-wrap two-L hanging staircase (`3′` / `36″` flight width):** Hanging concrete flights climbing **`← ↓ →`** (`17` risers at `7.06″`, `16` treads). Beneath the taller corner of the middle stair section (`x = 72″`) sits the **Fridge (`26″ × 26″`)** right beside the Reservoir entry door; the bottom stair flight (`stairBot`, `y = 120″–156″`) is shifted **`1′ 6″` (`18″`) inward** from the ground bathroom north wall.
+- **Dining pocket (`6′ 6″ × 7′` open core · total floor up to `y = 174″`) & washbasin alcove:** Holds a **6-person dining table (`5′ × 3′ 2″`)** cleanly inside the pocket plus a **box-cupboard style washbasin (`2′ 10″ × 1′ 6″`)** on the outer north wall between Bath 1 & Bath 2 (`y = 156″–174″`), directly under the flat 1st-floor ceiling overhang (`no stairs overhead over the washbasin`).
+- **Open dining & passage (`4′ 6″ × 14′ 6″` ground / `4′ 6″ × 13′ 6″` 1st floor):** Wall-free connecting passage with a `3′ 6″` (`42″`) outward double side entry on the ground top wall and an open archway to the kitchen; continues vertically as the wall-free **Open Hall** on the 1st floor.
+- **Bathrooms:** Ground **Bath 1** and **Bath 2** are **`7′ × 5′`** (`35 sq ft` each, `y = 174″–234″`); 1st-floor **Linen / Utility** and **1st-Fl Bath** are **`7′ × 6′`** (`42 sq ft` each, `y = 162″–234″`, with `6″` stair-edge slab apron covering down to `y = 156″`), with an optional toggle to **Terrace over Baths**.
 
 ---
 
@@ -74,11 +74,11 @@ Use smoked oak, warm ivory plaster, sage linen, brushed/aged bronze, and pale-oa
   - **[Handoff/Lighting fixture schedule.csv](Handoff/Lighting%20fixture%20schedule.csv)** — `L1–L9` fixture quantities, color temperature/CRI, and placement specifications.
   - **[Handoff/Lighting scene presets.csv](Handoff/Lighting%20scene%20presets.csv)** — starting dimmer percentages for all six lighting scenes.
 - **CAD & vector exports (`Handoff/` and `Handoff/Vector drawings/`):**
-  - **[Handoff/House ground and first floor - 3D.obj](Handoff/House%20ground%20and%20first%20floor%20-%203D.obj)** — Wavefront 3D architectural mesh in metres (`1 in = 0.0254 m`) of both Ground & 1st floors, sloped tin-shed roof, U-wrap stairs, ACs, furniture, and Option 1 Master Suite (`1,699` quads, `6,796` vertices).
-  - **[Handoff/House ground and first floor - millimetres.dxf](Handoff/House%20ground%20and%20first%20floor%20-%20millimetres.dxf)** — complete Ground & First Floor CAD drawing in millimetres (`AC1024`, layers `A-WALL`, `A-TIN-SHED`, `A-STAIR`, `A-BLUE-HALL`, `A-DOOR`, `A-OPEN`, `A-BALCONY`, `A-FURN`, `A-TEXT`, `A-DIM`).
+  - **[Handoff/House ground and first floor - 3D.obj](Handoff/House%20ground%20and%20first%20floor%20-%203D.obj)** — Wavefront 3D architectural mesh in metres (`1 in = 0.0254 m`) of both Ground & 1st floors, sloped tin-shed roof, U-wrap stairs, ACs, furniture, and Option 1 Master Suite (`1,837` quads, `7,348` vertices).
+  - **[Handoff/House ground and first floor - millimetres.dxf](Handoff/House%20ground%20and%20first%20floor%20-%20millimetres.dxf)** — complete Ground & First Floor CAD drawing in millimetres (`AC1024`, layers `A-WALL`, `A-TIN-SHED`, `A-STAIR`, `A-OPEN-HALL`, `A-DOOR`, `A-OPEN`, `A-BALCONY`, `A-FURN`, `A-TEXT`, `A-DIM`).
   - **[Handoff/Bedroom floor and ceiling - millimetres.dxf](Handoff/Bedroom%20floor%20and%20ceiling%20-%20millimetres.dxf)** — layered bedroom CAD drawing in millimetres (origin at lower-left finished inside corner; +Y toward top wall; layers `A-WALL`, `A-OPEN`, `A-DOOR`, `A-FURN`, `A-BALCONY`, `A-CEILING`, `E-FAN`, `E-LIGHTS`, `M-AC`, `A-TEXT`, `E-TEXT`).
   - **[Handoff/Vector drawings/Ground floor plan.svg](Handoff/Vector%20drawings/Ground%20floor%20plan.svg)** — complete ground floor vector plan (`46′ × 19′ 6″`).
-  - **[Handoff/Vector drawings/First floor plan.svg](Handoff/Vector%20drawings/First%20floor%20plan.svg)** — complete 1st-floor concrete plan (`Open Blue Hall`, `16′ × 9′ 6″` master suite + `3′` balcony, and `13′ × 10′` front bedroom with no balcony).
+  - **[Handoff/Vector drawings/First floor plan.svg](Handoff/Vector%20drawings/First%20floor%20plan.svg)** — complete 1st-floor concrete plan (`Open Hall`, `16′ × 9′ 6″` master suite + `3′` balcony, and `13′ × 10′` front bedroom with no balcony).
   - **[Handoff/Vector drawings/Furniture and openings.svg](Handoff/Vector%20drawings/Furniture%20and%20openings.svg)** — 1st-floor bedroom and balcony floor plan.
   - **[Handoff/Vector drawings/Ceiling and lighting.svg](Handoff/Vector%20drawings/Ceiling%20and%20lighting.svg)** — 1st-floor bedroom ceiling, `16″` cove, `44″` fan, and `L1–L9` fixture locations.
   - **[Handoff/Vector drawings/Exterior wall elevation.svg](Handoff/Vector%20drawings/Exterior%20wall%20elevation.svg)** — bed, headboard, AC, and shared two-person worktop elevation.
@@ -90,7 +90,7 @@ Use smoked oak, warm ivory plaster, sage linen, brushed/aged bronze, and pale-oa
 
 ## Before construction
 
-- **House structure & left wing:** Field-measure the tin-shed utility bay (`6′`), U-wrap stair core (`3′ 6″` flights), dining pocket (`6′`), open blue zone (`4′ 6″`), baths (`7′ × 6′`), floor-to-slab height (`10′` assumed), and both outward double entrances (`3′ 6″` side, `3′ 8″` main). Verify beam and cantilever structural support at the `3′` ground-veranda line where the `16′ × 9′ 6″` 1st-floor master bedroom and `3′` front balcony extend across the `13′` TV room and `6′` veranda below. Confirm stair headroom, riser/tread comfort, and 1st-floor stair-well guard railings.
+- **House structure & left wing:** Field-measure remaining provisional dimensions: tin-shed utility/reservoir partition (`12′ / 7′ 6″`), `6′ 6″ × 7′` dining pocket, `4′ 6″` open dining passage, `3′` hanging stairs, `7′ × 5′` ground baths & `1′ 6″` washbasin ceiling overhang, floor-to-slab height (`10′` assumed), and outward entrances (`3′ 6″` side, `3′ 8″` main, `26″` under-stair reservoir door). Verify beam and cantilever structural support at the `3′` ground-veranda line where the `16′ × 9′ 6″` 1st-floor master bedroom and `3′` front balcony extend across the `13′` TV room and `6′` veranda below. Confirm stair headroom over the fridge (`~6′`), riser/tread comfort, and 1st-floor stair-well guard railings.
 - **Bedroom & balcony interior:** Measure the room after allowing for wall finishes. Confirm opening widths, offsets, jambs, balcony threshold, and both door swings against the landing and balcony. Record sill and head heights, finished slab height, beam positions, and AC service space. Confirm fan support, downrod, and fixture clearances with selected products, and detail the balcony structure, guard, drainage, and waterproofing for the actual building.
 - **Fit-out & MEP:** Confirm the bed frame’s outer size, chair travel, desktop and monitor heights, seated mirror height, and TV cabinet projection. Set reading heads with both partners seated against the headboard, and finalize sockets, data outlets, controls, and driver access before closing walls and ceiling.
 

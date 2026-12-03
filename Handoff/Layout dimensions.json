@@ -136,22 +136,27 @@
     },
     "provisional_left_wing_in": {
       "utilityW": 72,
-      "stairW": 42,
-      "diningW": 72,
-      "blueW": 54,
-      "bathH": 72,
+      "stairW": 36,
+      "diningW": 78,
+      "openHallW": 54,
+      "bathH": 60,
       "bath1W": 84,
       "bath2W": 84,
+      "f1BathH": 72,
       "floorH": 120
     },
     "derived_left_wing_in": {
       "coreW": 168,
       "leftW": 240,
-      "upperLeftH": 162,
-      "diningH": 78,
+      "upperLeftH": 174,
+      "slabEdgeY": 156,
+      "stairInset": 18,
+      "f1UpperLeftH": 162,
+      "reservoirY": 144,
+      "diningH": 84,
       "stairX": 72,
-      "diningX": 114,
-      "blueX": 186
+      "diningX": 108,
+      "openHallX": 186
     },
     "overall_ground_footprint_in": {
       "w": 552,
@@ -176,89 +181,89 @@
         "x": 0,
         "y": 0,
         "w": 72,
-        "h": 162,
+        "h": 144,
         "roof_or_slab": "Tin shed roof (ground only; no concrete ceiling)",
         "status": "provisional"
       },
       "tinReservoir": {
         "x": 0,
-        "y": 162,
+        "y": 144,
         "w": 72,
-        "h": 72,
+        "h": 90,
         "roof_or_slab": "Tin shed roof (ground only; no concrete ceiling)",
         "status": "provisional"
       },
       "stairTop": {
-        "x": 114,
+        "x": 108,
         "y": 0,
-        "w": 72,
-        "h": 42,
+        "w": 78,
+        "h": 36,
         "roof_or_slab": "Concrete slab",
-        "status": "provisional"
+        "status": "updated"
       },
       "landingTop": {
         "x": 72,
         "y": 0,
-        "w": 42,
-        "h": 42,
+        "w": 36,
+        "h": 36,
         "roof_or_slab": "Concrete slab",
-        "status": "provisional"
+        "status": "updated"
       },
       "stairLeft": {
         "x": 72,
-        "y": 42,
-        "w": 42,
-        "h": 78,
-        "roof_or_slab": "Concrete slab",
-        "status": "provisional"
+        "y": 36,
+        "w": 36,
+        "h": 84,
+        "roof_or_slab": "Concrete slab (hanging middle run; Fridge at lower corner)",
+        "status": "updated"
       },
       "landingBot": {
         "x": 72,
         "y": 120,
-        "w": 42,
-        "h": 42,
-        "roof_or_slab": "Concrete slab",
-        "status": "provisional"
+        "w": 36,
+        "h": 36,
+        "roof_or_slab": "Concrete slab (shifted 18 in inward from Bath 1 north wall)",
+        "status": "updated"
       },
       "stairBot": {
-        "x": 114,
+        "x": 108,
         "y": 120,
-        "w": 72,
-        "h": 42,
-        "roof_or_slab": "Concrete slab",
-        "status": "provisional"
+        "w": 78,
+        "h": 36,
+        "roof_or_slab": "Hanging flight (shifted 18 in inward; flat 1st-floor ceiling sits directly over 18 in washbasin strip y=156..174)",
+        "status": "updated"
       },
       "dining": {
-        "x": 114,
-        "y": 42,
-        "w": 72,
-        "h": 78,
-        "roof_or_slab": "Concrete core (open stair well above)",
-        "status": "provisional"
+        "x": 108,
+        "y": 36,
+        "w": 78,
+        "h": 120,
+        "roof_or_slab": "Open stair well center (y=36..120) + ceiling overhang over y=156..174 washbasin strip",
+        "status": "updated"
       },
-      "blue": {
+      "openPassage": {
         "x": 186,
         "y": 0,
         "w": 54,
-        "h": 162,
+        "h": 174,
         "roof_or_slab": "Concrete slab",
         "status": "provisional"
       },
       "bath1": {
         "x": 72,
-        "y": 162,
+        "y": 174,
         "w": 84,
-        "h": 72,
+        "h": 60,
         "roof_or_slab": "Concrete slab",
-        "status": "provisional"
+        "status": "updated"
       },
       "bath2": {
         "x": 156,
-        "y": 162,
+        "y": 174,
         "w": 84,
-        "h": 72,
+        "h": 60,
         "roof_or_slab": "Concrete slab",
-        "status": "provisional"
+        "status": "updated"
       },
       "kitchen": {
         "x": 240,
@@ -315,10 +320,10 @@
         "x": 72,
         "y": 0,
         "w": 114,
-        "h": 162,
-        "roof_or_slab": "Concrete slab (U-wrap stair core; excludes 72x78 in openWell)",
-        "status": "provisional",
-        "net_area_sq_ft": 89.25,
+        "h": 156,
+        "roof_or_slab": "Concrete slab (U-wrap stair core; excludes 78x84 in openWell)",
+        "status": "updated",
+        "net_area_sq_ft": 81,
         "segments": [
           "landingTop",
           "stairTop",
@@ -326,22 +331,22 @@
           "landingBot",
           "stairBot"
         ],
-        "note": "Bounding envelope around the 72x78 in openWell; 42 in stair flight width."
+        "note": "36 in stair flight width, shifted 18 in inward so y=156..174 has flat ceiling directly above washbasin."
       },
       "openWell": {
-        "x": 114,
-        "y": 42,
-        "w": 72,
-        "h": 78,
+        "x": 108,
+        "y": 36,
+        "w": 78,
+        "h": 84,
         "roof_or_slab": "Open stair well (railed void over ground dining pocket)",
-        "status": "provisional"
+        "status": "updated"
       },
-      "blue": {
+      "openHall": {
         "x": 186,
         "y": 0,
         "w": 54,
         "h": 162,
-        "roof_or_slab": "Concrete roof slab (open blue hall; no room or wall)",
+        "roof_or_slab": "Concrete roof slab (open wall-free stair hall; no room or wall)",
         "status": "provisional"
       },
       "upperLounge": {
@@ -432,20 +437,20 @@
         "down",
         "right"
       ],
-      "width_in": 42,
+      "width_in": 36,
       "risers": 17,
       "treads": 16,
       "riser_in": 7.06,
-      "tread_in": 13.88,
-      "note": "Cantilevered/hanging concrete flights with open space beneath stairs"
+      "tread_in": 15.0,
+      "note": "Cantilevered/hanging concrete flights shifted 18 in inward from Bath 1/2 north wall; flat ceiling directly above washbasin y=156..174"
     },
     "entrances": {
       "sideDoor": {
         "label": "Side Entry",
         "wall": "top",
-        "zone": "blue",
+        "zone": "openPassage",
         "type": "double outward",
-        "offset_from_blue_left_in": 6,
+        "offset_from_hall_left_in": 6,
         "x_in": 192,
         "y_in": 0,
         "width_in": 42,
@@ -474,25 +479,28 @@
       }
     },
     "ground_floor_openings": [
-      {"from": "blue", "to": "kitchen", "wall_x_in": 240, "y1_in": 76, "y2_in": 110, "span_in": 34, "type": "archway"},
+      {"from": "openPassage", "to": "kitchen", "wall_x_in": 240, "y1_in": 76, "y2_in": 110, "span_in": 34, "type": "archway"},
       {"from": "kitchen", "to": "tvRoom", "wall_x_in": 324, "y1_in": 87, "y2_in": 111, "span_in": 24, "type": "door"},
       {"from": "tvRoom", "to": "veranda", "wall_x_in": 480, "y1_in": 82, "y2_in": 112, "span_in": 30, "type": "door"},
       {"from": "kitchen", "to": "bed1", "wall_y_in": 114, "x1_in": 280, "x2_in": 310, "span_in": 30, "type": "door"},
       {"from": "bed1", "to": "bed2", "wall_x_in": 396, "y1_in": 118, "y2_in": 146, "span_in": 28, "type": "door"},
-      {"from": "veranda", "to": "bed2", "wall_y_in": 114, "x1_in": 484, "x2_in": 514, "span_in": 30, "type": "door"}
+      {"from": "veranda", "to": "bed2", "wall_y_in": 114, "x1_in": 484, "x2_in": 514, "span_in": 30, "type": "door"},
+      {"from": "underStairs", "to": "tinReservoir", "wall_x_in": 72, "y1_in": 146, "y2_in": 172, "span_in": 26, "type": "door", "note": "Reservoir entry door beside under-stair fridge"}
     ],
     "ground_floor_furniture": {
-      "dining": {"dx_in": 10, "dy_in": 20, "w_in": 60, "h_in": 38, "r_deg": 0, "type": "6-person dining table"},
-      "diningBasin": {"dx_in": 26, "dy_in": 102, "w_in": 34, "h_in": 18, "r_deg": 0, "location": "outer bathroom wall between Bath 1 and Bath 2 beneath hanging stairs"},
+      "dining": {"dx_in": 10, "dy_in": 16, "w_in": 60, "h_in": 38, "r_deg": 0, "type": "6-person dining table"},
+      "diningBasin": {"dx_in": 31, "dy_in": 120, "w_in": 34, "h_in": 18, "r_deg": 0, "location": "outer bathroom wall between Bath 1 and Bath 2 directly under flat ceiling overhang"},
       "kitchen": {"dx_in": 60, "dy_in": 6, "w_in": 24, "h_in": 78, "r_deg": 0},
       "tvChair": {"dx_in": 38, "dy_in": 12, "w_in": 28, "h_in": 28, "r_deg": 0},
+      "tvChair2": {"dx_in": 124, "dy_in": 50, "w_in": 26, "h_in": 26, "r_deg": 90, "location": "living room beside pillow section of 4x7 ft bed"},
       "tvTable": {"dx_in": 0, "dy_in": 6, "w_in": 18, "h_in": 40, "r_deg": 0},
-      "tvFridge": {"dx_in": 0, "dy_in": 50, "w_in": 26, "h_in": 26, "r_deg": 0},
+      "tvFridge": {"dx_in": 0, "dy_in": 80, "w_in": 26, "h_in": 26, "r_deg": 0, "location": "against west concrete wall beneath taller corner of middle stair flight beside reservoir entry door"},
       "tvBed": {"dx_in": 72, "dy_in": 0, "w_in": 48, "h_in": 84, "r_deg": 90, "size": "4x7 ft", "headboard": "east veranda wall"},
       "tvAC": {"dx_in": 38, "dy_in": 0, "w_in": 34, "h_in": 8, "r_deg": 0, "wall": "north outer wall"},
       "bed1": {"dx_in": 82, "dy_in": 36, "w_in": 72, "h_in": 84, "r_deg": 180, "size": "6x7 ft", "headboard": "south wall"},
       "bed2": {"dx_in": 72, "dy_in": 60, "w_in": 60, "h_in": 84, "r_deg": 90, "size": "5x7 ft", "headboard": "east front wall"},
-      "bed2AC": {"dx_in": 14, "dy_in": 112, "w_in": 34, "h_in": 8, "r_deg": 180, "wall": "south outer wall"}
+      "bed2AC": {"dx_in": 14, "dy_in": 112, "w_in": 34, "h_in": 8, "r_deg": 180, "wall": "south outer wall"},
+      "reservoir": {"dx_in": 8, "dy_in": 32, "w_in": 48, "h_in": 52, "r_deg": 0}
     }
   }
 }

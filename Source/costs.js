@@ -17,14 +17,14 @@ const fmtInr = n => '₹' + Math.round(n).toLocaleString('en-IN');
 function computeFirstFloorCosts() {
   const g = houseGeometry();
   const rightBuiltSqFt = (ROOM.w * ROOM.h + HOUSE_RIGHT.kitchenW * HOUSE_RIGHT.topH + HOUSE_RIGHT.bed1W * HOUSE_RIGHT.botH + (house.firstFloorRight !== 'terrace' ? HOUSE_RIGHT.bed2W * HOUSE_RIGHT.botH : 0)) / 144;
-  const bathsSqFt = house.firstFloorBaths !== 'terrace' ? (g.coreW * g.bathH) / 144 : 0;
-  const stairBlueSqFt = (g.coreW * g.upperLeftH) / 144;
+  const bathsSqFt = house.firstFloorBaths !== 'terrace' ? (g.coreW * g.f1BathH) / 144 : 0;
+  const stairHallSqFt = (g.coreW * g.f1UpperLeftH) / 144;
   const balconySqFt = (BALCONY.depth * ROOM.h) / 144;
-  const enclosedSqFt = +(rightBuiltSqFt + bathsSqFt + stairBlueSqFt).toFixed(1);
+  const enclosedSqFt = +(rightBuiltSqFt + bathsSqFt + stairHallSqFt).toFixed(1);
   const roofSlabSqFt = +(enclosedSqFt + balconySqFt).toFixed(1);
   const openWellSqFt = +((g.diningW * g.diningH) / 144).toFixed(1);
-  const bathFloorSqFt = house.firstFloorBaths !== 'terrace' ? +((g.bath2W * g.bathH) / 144).toFixed(1) : 0;
-  const terraceSqFt = +((house.firstFloorRight === 'terrace' ? (HOUSE_RIGHT.bed2W * HOUSE_RIGHT.botH) / 144 : 0) + (house.firstFloorBaths === 'terrace' ? (g.coreW * g.bathH) / 144 : 0)).toFixed(1);
+  const bathFloorSqFt = house.firstFloorBaths !== 'terrace' ? +((g.bath2W * g.f1BathH) / 144).toFixed(1) : 0;
+  const terraceSqFt = +((house.firstFloorRight === 'terrace' ? (HOUSE_RIGHT.bed2W * HOUSE_RIGHT.botH) / 144 : 0) + (house.firstFloorBaths === 'terrace' ? (g.coreW * g.f1BathH) / 144 : 0)).toFixed(1);
   const dryTileSqFt = Math.max(0, +(enclosedSqFt - openWellSqFt - bathFloorSqFt).toFixed(1));
   const areaFactor = roofSlabSqFt / 780.0;
   const mult = COST_TIER_MULT[costState.tier] || 1.0;
@@ -40,7 +40,7 @@ function computeFirstFloorCosts() {
     ['Waterproofing (Roof Elastomeric Coat + Bath/Balcony/DPC)', `${roofSlabSqFt} + ${(bathFloorSqFt + balconySqFt).toFixed(1)} sq ft`, Math.round(62000 * areaFactor), 'Crucial leak barrier above old ground roof slab']
   ];
   if (costState.includeStairs) {
-    p1.push(['U-Wrap Concrete Staircase Flight (17 Risers × 3′ 6″)', '125 sq ft inclined', 78000, 'Turn off if ground-to-roof stairs already exist']);
+    p1.push([`U-Wrap Concrete Staircase Flight (${g.stairMetrics.risers} Risers × ${ft(g.stairW)})`, '118 sq ft inclined', 78000, 'Turn off if ground-to-roof stairs already exist']);
   }
 
   const tileSqFt = Math.round(dryTileSqFt + balconySqFt + bathFloorSqFt + terraceSqFt + (bathFloorSqFt > 0 ? 168 : 0));

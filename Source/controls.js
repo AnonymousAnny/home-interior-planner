@@ -106,7 +106,7 @@ function refresh(){
   $('ceilingLegend').hidden=view!=='ceiling';
   drawing.setAttribute('aria-label',
     view==='ground'?'Editable ground floor plan. Select rooms, entrances, or furniture to move or edit.':
-    view==='first'?'Editable first floor plan. Open blue stair hall with 16 by 9.5 foot bedroom and 3 foot balcony.':
+    view==='first'?'Editable first floor plan. Open stair hall with 16 by 9.5 foot bedroom and 3 foot balcony.':
     ceilingView?'Two-dimensional ceiling plan. Drag the fan or use arrow keys to position its center.':
     'Editable bedroom floor plan. Select furniture and use arrow keys to move it.');
   $('undo').disabled=!past.length;$('redo').disabled=!future.length;
