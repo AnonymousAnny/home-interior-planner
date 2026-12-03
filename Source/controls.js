@@ -63,12 +63,14 @@ function updateIntro(){
     $('introNote').textContent='3-phase INR BOQ';
     $('introNote').title='All rates reflect Greater Kolkata mid-range market pricing; verify brick-pillar footings on site.';
   }else if(isHouseView()){
-    const g=houseGeometry(),tinSqFt=Math.round((g.utilityW*g.totalH)/144),concSqFt=Math.round(((g.coreW+HOUSE_RIGHT.totalW)*g.totalH)/144);
-    $('introEyebrow').textContent=view==='ground'?'Existing home · ground level':'1st floor expansion · concrete slab';
-    $('introTitle').textContent=view==='ground'?'Ground floor plan':'First floor plan';
-    $('introMeta').innerHTML=`<b>${ft(g.totalW)} × ${ft(g.totalH)}</b><span class="dot">/</span><span>${concSqFt} sq ft concrete + ${tinSqFt} sq ft tin shed</span><span class="dot">/</span><span>Right wing 26′ × 19′ 6″ measured</span>`;
-    $('introNote').textContent='Provisional left wing & tin shed';
-    $('introNote').title='Edit left-wing and entrance dimensions in the inspector once measured on site.';
+    const g=houseGeometry(),tinSqFt=Math.round((g.utilityW*g.totalH)/144),concSqFt=Math.round(((g.coreW+HOUSE_RIGHT.totalW)*g.totalH)/144),plotSqFt=Math.round((g.site.plotW*g.site.plotH)/144);
+    $('introEyebrow').textContent=view==='ground'?'Existing home & site plot · ground level':'1st floor expansion · concrete slab';
+    $('introTitle').textContent=view==='ground'?'Ground floor & plot plan':'First floor plan';
+    $('introMeta').innerHTML=house.showSite!==false
+      ?`<b>${ft(g.site.plotW)} × ${ft(g.site.plotH)} plot (${plotSqFt} sq ft)</b><span class="dot">/</span><span>House ${ft(g.totalW)} × ${ft(g.totalH)} (${concSqFt} concrete + ${tinSqFt} tin)</span><span class="dot">/</span><span>${ft(g.backGardenW)} garden · ${ft(g.frontYardW)} front bike yard</span>`
+      :`<b>${ft(g.totalW)} × ${ft(g.totalH)}</b><span class="dot">/</span><span>${concSqFt} sq ft concrete + ${tinSqFt} sq ft tin shed</span><span class="dot">/</span><span>Right wing 26′ × 19′ 6″ measured</span>`;
+    $('introNote').textContent='Site setbacks & bike garage synced';
+    $('introNote').title='Edit plot setbacks, bike garage, and house dimensions in the inspector.';
   }else{
     $('introEyebrow').textContent='First floor · above TV room & veranda';
     $('introTitle').textContent='Bedroom & balcony';
@@ -191,10 +193,10 @@ $('inspector').addEventListener('click',e=>{
     const camBtn=e.target.closest('[data-cam]');
     if(camBtn){
       const cams={
-        iso:{yaw:-0.58,pitch:0.74,zoom:1.05,panX:0,panY:0,panZ:0},
-        front:{yaw:1.45,pitch:0.52,zoom:1.12,panX:20,panY:0,panZ:0},
+        iso:{yaw:-0.58,pitch:0.74,zoom:0.86,panX:0,panY:0,panZ:0},
+        front:{yaw:1.45,pitch:0.52,zoom:1.0,panX:60,panY:0,panZ:0},
         suite:{floors:'first',yaw:0.55,pitch:0.78,zoom:2.1,panX:115,panY:0,panZ:-56},
-        top:{yaw:0,pitch:1.48,zoom:0.95,panX:0,panY:0,panZ:0}
+        top:{yaw:0,pitch:1.48,zoom:0.78,panX:0,panY:0,panZ:0}
       };
       Object.assign(view3dOpts,cams[camBtn.dataset.cam]||{});
       if(camBtn.dataset.cam==='suite')$('v3dFloors').value='first';

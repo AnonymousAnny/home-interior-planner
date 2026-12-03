@@ -174,10 +174,15 @@ const houseDefaults={
   mainDoorW:44,
   sideDoorX:6,
   sideDoorW:42,
+  backGardenW:120,
+  northLaneW:36,
+  southDrainW:36,
+  frontYardW:96,
   firstFloorLounge:'lounge',
   firstFloorRight:'bedroom3',
   firstFloorBaths:'baths',
   showRoofBelow:true,
+  showSite:true,
   furn:{
     dining:{dx:10,dy:16,w:60,h:38,r:0},
     diningBasin:{dx:31,dy:120,w:34,h:18,r:0},
@@ -193,6 +198,7 @@ const houseDefaults={
     bed2AC:{dx:14,dy:112,w:34,h:8,r:180},
     washer:{dx:12,dy:16,w:28,h:28,r:0},
     reservoir:{dx:8,dy:32,w:48,h:52,r:0},
+    bikeShed:{dx:6,dy:128,w:84,h:98,r:0},
     f1Lounge:{dx:12,dy:6,w:60,h:24,r:0},
     f1LivingSofa:{dx:39,dy:82,w:78,h:32,r:0},
     f1Bed3:{dx:54,dy:0,w:72,h:84,r:0},
@@ -210,7 +216,11 @@ const houseRanges={
   mainDoorY:[4,HOUSE_RIGHT.topH-4],
   mainDoorW:[30,72],
   sideDoorX:[2,92],
-  sideDoorW:[28,72]
+  sideDoorW:[28,72],
+  backGardenW:[0,240],
+  northLaneW:[0,120],
+  southDrainW:[0,120],
+  frontYardW:[0,240]
 };
 const houseFurnMeta={
   dining:['Dining table (6-person)','desk','#ead9bc'],
@@ -227,13 +237,14 @@ const houseFurnMeta={
   bed2AC:['Bedroom 2 AC (overhead)','ac','#c9dee0'],
   washer:['Washing machine (utility)','ac','#dce5e7'],
   reservoir:['Water reservoir & wash','window','#cbe0e4'],
+  bikeShed:['Bike garage (tin shed)','plan','#dfe4df'],
   f1Lounge:['1st floor study / pantry','desk','#d2dfd0'],
   f1LivingSofa:['1st floor living sofa','chair','#d4dcd4'],
   f1Bed3:['1st floor front bedroom bed','bed','#e9c6ad'],
   f1Bed3Ward:['1st floor front wardrobe','wardrobe','#ead7b2']
 };
 const houseFurnFloor={
-  dining:'ground',diningBasin:'ground',kitchen:'ground',tvChair:'ground',tvChair2:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',washer:'ground',reservoir:'ground',
+  dining:'ground',diningBasin:'ground',kitchen:'ground',tvChair:'ground',tvChair2:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',washer:'ground',reservoir:'ground',bikeShed:'ground',
   f1Lounge:'first',f1LivingSofa:'first',f1Bed3:'first',f1Bed3Ward:'first'
 };
 const houseFurnKeys=Object.keys(houseFurnMeta);
@@ -283,13 +294,15 @@ function valid(items){
     return [o.x,o.y,o.w,o.h].every(Number.isFinite)&&[0,90,180,270].includes(o.r)&&o.x>=0&&o.y>=0&&o.w>=1&&o.h>=1&&b.x+b.w<=ROOM.w+.0001&&b.y+b.h<=ROOM.h+.0001;
   });
 }
+const siteKeys=['backGardenW','northLaneW','southDrainW','frontYardW'];
 function validHouse(h){
   if(!h||typeof h!=='object'||Array.isArray(h))return false;
-  if(!Object.entries(houseRanges).every(([k,[mn,mx]])=>Number.isFinite(h[k])&&h[k]>=mn&&h[k]<=mx))return false;
+  if(!Object.entries(houseRanges).every(([k,[mn,mx]])=>(siteKeys.includes(k)&&h[k]===undefined)||(Number.isFinite(h[k])&&h[k]>=mn&&h[k]<=mx)))return false;
   if(h.firstFloorLounge!==undefined&&h.firstFloorLounge!=='lounge'&&h.firstFloorLounge!=='passage')return false;
   if(h.firstFloorRight!==undefined&&h.firstFloorRight!=='bedroom3'&&h.firstFloorRight!=='terrace')return false;
   if(h.firstFloorBaths!==undefined&&h.firstFloorBaths!=='baths'&&h.firstFloorBaths!=='terrace')return false;
   if(h.showRoofBelow!==undefined&&typeof h.showRoofBelow!=='boolean')return false;
+  if(h.showSite!==undefined&&typeof h.showSite!=='boolean')return false;
   if(h.furn!==undefined){
     if(!h.furn||typeof h.furn!=='object'||Array.isArray(h.furn))return false;
     for(const id of houseFurnKeys){
@@ -318,6 +331,7 @@ function fitHouse(h){
   if(h.firstFloorRight!=='bedroom3'&&h.firstFloorRight!=='terrace')h.firstFloorRight=houseDefaults.firstFloorRight;
   if(h.firstFloorBaths!=='baths'&&h.firstFloorBaths!=='terrace')h.firstFloorBaths=houseDefaults.firstFloorBaths;
   if(typeof h.showRoofBelow!=='boolean')h.showRoofBelow=houseDefaults.showRoofBelow;
+  if(typeof h.showSite!=='boolean')h.showSite=houseDefaults.showSite;
   if(!h.furn||typeof h.furn!=='object'||Array.isArray(h.furn))h.furn={};
   for(const [id,def] of Object.entries(houseDefaults.furn)){
     const cur=h.furn[id];
@@ -496,6 +510,16 @@ function houseGeometry() {
   const stairX = utilityW;
   const diningX = utilityW + stairW;
   const blueX = diningX + diningW;
+  const backGardenW = house.backGardenW ?? 120;
+  const northLaneW = house.northLaneW ?? 36;
+  const southDrainW = house.southDrainW ?? 36;
+  const frontYardW = house.frontYardW ?? 96;
+  const plotX0 = -backGardenW;
+  const plotY0 = -northLaneW;
+  const plotX1 = totalW + frontYardW;
+  const plotY1 = totalH + southDrainW;
+  const plotW = plotX1 - plotX0;
+  const plotH = plotY1 - plotY0;
 
   const risers = Math.round(house.floorH / 7);
   const treads = risers - 1;
@@ -506,10 +530,16 @@ function houseGeometry() {
   return {
     utilityW, stairW, diningW, blueW, bathH, bath1W, bath2W, coreW, leftW,
     totalW, totalH, upperLeftH, slabEdgeY, stairInset, f1BathH, f1UpperLeftH, reservoirY, diningH, stairX, diningX, blueX,
+    backGardenW, northLaneW, southDrainW, frontYardW,
+    site: { plotX0, plotY0, plotX1, plotY1, plotW, plotH },
     zones: {
       tinWasher:    { x: 0, y: 0, w: utilityW, h: reservoirY },
       tinReservoir: { x: 0, y: reservoirY, w: utilityW, h: totalH - reservoirY },
       tinRoofBelow: { x: 0, y: 0, w: utilityW, h: totalH },
+      backGarden:   { x: plotX0, y: plotY0, w: backGardenW, h: plotH },
+      northLane:    { x: 0, y: plotY0, w: totalW + frontYardW, h: northLaneW },
+      southDrain:   { x: 0, y: totalH, w: totalW + frontYardW, h: southDrainW },
+      frontYard:    { x: totalW, y: 0, w: frontYardW, h: totalH },
       dining:       { x: diningX, y: stairW, w: diningW, h: slabEdgeY - stairW },
       blue:         { x: blueX, y: 0, w: blueW, h: upperLeftH },
       bath1:        { x: utilityW, y: upperLeftH, w: bath1W, h: bathH },
@@ -555,6 +585,7 @@ function houseFurnRoom(id, g = houseGeometry()) {
     bed2AC: g.zones.bed2,
     washer: g.zones.tinWasher,
     reservoir: g.zones.tinReservoir,
+    bikeShed: g.zones.frontYard,
     f1Lounge: g.zones.upperLounge,
     f1LivingSofa: g.zones.f1Living,
     f1Bed3: g.zones.f1Bed3,
@@ -867,6 +898,25 @@ function groundFurnArt(id, w, h) {
     return s;
   }
 
+  if (id === 'bikeShed') {
+    let s = rect(.4, .4, w - .8, h - .8, '#e3e8e4', '#58685c', .9, 1.5).replace('/>', ' stroke-dasharray="4.5 2.5"/>');
+    s += rect(1, 1, w - 2, h - 2, 'url(#tinStripe)');
+    for (const bx of [2, w - 5]) {
+      for (const by of [2, h - 5]) s += rect(bx, by, 3, 3, '#4c5b50');
+    }
+    const nBikes = h >= 68 ? 2 : 1;
+    const ys = nBikes === 2 ? [h * .34, h * .72] : [h * .55];
+    const bl = Math.min(54, w * .68), bx0 = (w - bl) / 2;
+    for (const cy of ys) {
+      s += rect(bx0 + bl * .15, cy - 3.5, bl * .7, 7, '#64736c', '#36423c', .7, 3);
+      s += rect(bx0, cy - 2, bl * .24, 4, '#2f3a35', '#1d2420', .5, 1.5);
+      s += rect(bx0 + bl * .76, cy - 2, bl * .24, 4, '#2f3a35', '#1d2420', .5, 1.5);
+      s += line(bx0 + bl * .74, cy - 9, bx0 + bl * .74, cy + 9, '#394640', 1.2);
+      s += rect(bx0 + bl * .28, cy - 4.2, bl * .34, 8.4, '#8d6f54', '#4d3a29', .6, 2);
+    }
+    return s;
+  }
+
   let s = rect(.4, .4, w - .8, h - .8, '#cbe0e4', '#4a6b73', .9, 1.5);
   const resH = h * .56;
   s += rect(2, 2, w - 4, resH - 3, '#b8d7df', '#587b83', .7, 1);
@@ -896,7 +946,7 @@ function groundFurnSvg(id, g) {
   const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
   const shortTag = {
     dining: 'Dining (6P)', diningBasin: 'Washbasin', kitchen: 'Counter', tvChair: 'Chair', tvChair2: 'Chair', tvTable: 'TV Table', tvFridge: 'Fridge', tvBed: 'Bed', tvAC: 'AC',
-    bed1: 'Bed 1', bed2: 'Bed 2', bed2AC: 'AC', washer: 'Washer', reservoir: 'Reservoir',
+    bed1: 'Bed 1', bed2: 'Bed 2', bed2AC: 'AC', washer: 'Washer', reservoir: 'Reservoir', bikeShed: 'Bike Garage',
     f1Lounge: 'Pantry / Desk', f1LivingSofa: 'Living Sofa', f1Bed3: 'Front Bed', f1Bed3Ward: 'Wardrobe'
   }[id];
   if (id === 'dining') {
@@ -917,6 +967,10 @@ function groundFurnSvg(id, g) {
     s += `<g transform="translate(${b.x + Math.min(5, b.w * .27)} ${cy}) rotate(-90)">${wording(0, 0, 'TV Table', 4.6, 'fill="#4e3f2d" font-weight="650"')}</g>`;
   } else if (id === 'tvFridge') {
     s += wording(cx - 1, cy, 'Fridge', 5.2, 'fill="#334a54" font-weight="650"');
+  } else if (id === 'bikeShed') {
+    s += rect(cx - 32, b.y + 4, 64, 15, '#eef1ed', '#b4bfb7', .45, 1.5);
+    s += wording(cx, b.y + 9.5, 'Bike Garage (Tin)', 5.0, 'fill="#34463b" font-weight="700"');
+    s += wording(cx, b.y + 15.5, `${ft(o.w)} × ${ft(o.h)}`, 4.3, 'fill="#55665a"');
   } else if (id === 'f1Lounge') {
     s += wording(cx + 5, cy + 5, 'Study / Pantry', 4.8, 'fill="#384e3b" font-weight="650"');
   } else if (id === 'f1Bed3Ward') {
@@ -932,20 +986,30 @@ function groundFurnSvg(id, g) {
 function houseSvgParts(floor, printOnly = false) {
   const g = houseGeometry();
   const z = g.zones;
+  const st = g.site;
   const showDims = dimensions || printOnly;
+  const showSite = house.showSite !== false;
+  const siteX0 = showSite ? st.plotX0 : 0;
+  const siteY0 = showSite ? st.plotY0 : 0;
+  const siteX1 = showSite ? st.plotX1 : g.totalW;
+  const siteY1 = showSite ? st.plotY1 : g.totalH;
   const sideSwing = floor === 'ground' ? house.sideDoorW / 2 : 0;
   const mainSwing = floor === 'ground' ? house.mainDoorW / 2 : 0;
-  const topR1 = -(Math.max(18, sideSwing + 14));
-  const topR2 = topR1 - 16;
-  const rightC1 = g.totalW + Math.max(22, mainSwing + 16);
-  const rightC2 = rightC1 + 17;
-  const botR1 = g.totalH + 15;
-  const botR2 = g.totalH + 31;
+  const topR1 = siteY0 - (showSite ? 18 : Math.max(18, sideSwing + 14));
+  const topR2 = topR1 - 17;
+  const topR3 = showSite ? topR2 - 17 : topR2;
+  const rightC1 = siteX1 + (showSite ? 18 : Math.max(22, mainSwing + 16));
+  const rightC2 = rightC1 + 18;
+  const botR1 = siteY1 + 16;
+  const botR2 = botR1 + 17;
+  const botR3 = showSite ? botR2 + 17 : botR2;
+  const leftC1 = siteX0 - 18;
+  const leftC2 = siteX0 - 36;
   const margin = {
-    top: Math.max(58, -topR2 + 12),
-    right: Math.max(72, rightC2 - g.totalW + 14),
-    bottom: 62,
-    left: 52
+    top: Math.max(60, -topR3 + 14),
+    right: Math.max(76, rightC2 - g.totalW + 16),
+    bottom: Math.max(68, botR3 + 22 - g.totalH),
+    left: Math.max(56, -leftC2 + 16)
   };
   const vb = [-margin.left, -margin.top, g.totalW + margin.left + margin.right, g.totalH + margin.top + margin.bottom];
 
@@ -954,9 +1018,61 @@ function houseSvgParts(floor, printOnly = false) {
     <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#d1d4c6" stroke-width=".35"/></pattern>
     <pattern id="tinStripe" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#6c7872" stroke-width="1" stroke-opacity=".18"/></pattern>
     <pattern id="terraceTile" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#c5d1c2" stroke-width=".45"/></pattern>
+    <pattern id="gardenLeaf" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r=".7" fill="#7c9c69" fill-opacity=".28"/><circle cx="10" cy="11" r=".55" fill="#6b8a58" fill-opacity=".24"/></pattern>
   </defs>`;
 
   s += rect(vb[0] - 200, vb[1] - 200, vb[2] + 400, vb[3] + 400, 'url(#dots)');
+
+  // 0. Surrounding Plot Setbacks (Back Garden, Usable Side Lane, Drainage Pipe Lane, Front Bike Garage Yard)
+  if (showSite) {
+    if (floor === 'ground') {
+      if (g.northLaneW > 0) {
+        s += rect(0, siteY0, g.totalW + g.frontYardW, g.northLaneW, '#efeae0');
+        for (let px = 36; px < g.totalW + g.frontYardW; px += 36) s += line(px, siteY0, px, 0, '#ded7c8', .45);
+        s += wording(110, siteY0 + g.northLaneW / 2, `Usable Side Lane · ${ft(g.northLaneW)} wide`, 5.4, 'fill="#554d40" font-weight="650"');
+        s += wording(390, siteY0 + g.northLaneW / 2, `Regular side passage -> Side Entry & Garden`, 5.0, 'fill="#6b6254"');
+      }
+      if (g.southDrainW > 0) {
+        s += rect(0, g.totalH, g.totalW + g.frontYardW, g.southDrainW, '#e4e4df');
+        s += line(18, g.totalH + g.southDrainW * .36, g.totalW + g.frontYardW - 12, g.totalH + g.southDrainW * .36, '#5c879c', 1.1, 'stroke-dasharray="5 3"');
+        s += line(18, g.totalH + g.southDrainW * .66, g.totalW + g.frontYardW - 12, g.totalH + g.southDrainW * .66, '#67706a', 1.4);
+        for (const cxp of [g.utilityW + g.bath1W * .42, g.utilityW + g.bath1W + g.bath2W * .58]) {
+          s += rect(cxp - 6, g.totalH + g.southDrainW * .48 - 5, 12, 10, '#cfd4cf', '#5e6861', .7, 1);
+        }
+        s += wording(395, g.totalH + g.southDrainW * .52, `Side Service Lane · ${ft(g.southDrainW)} (Drainage & Water Pipes — Not Usable)`, 5.2, 'fill="#4e5650" font-weight="650" stroke="#e4e4df" stroke-width="1.6" paint-order="stroke"');
+      }
+      if (g.frontYardW > 0) {
+        s += rect(g.totalW, 0, g.frontYardW, g.totalH, '#f0ede3');
+        for (let py = 24; py < g.totalH; py += 24) s += line(g.totalW, py, g.totalW + g.frontYardW, py, '#e0dacd', .4);
+        s += wording(g.totalW + g.frontYardW * .54, 24, `Front Yard · ${ft(g.frontYardW)}`, 5.8, 'fill="#4b5a4e" font-weight="650"');
+        s += wording(g.totalW + g.frontYardW * .54, 34, 'Main Entry Path', 4.8, 'fill="#657367"');
+      }
+      if (g.backGardenW > 0) {
+        s += rect(siteX0, siteY0, g.backGardenW, st.plotH, '#e5eedb');
+        s += rect(siteX0, siteY0, g.backGardenW, st.plotH, 'url(#gardenLeaf)');
+        for (const [bx, by, br] of [[-95, -6, 13], [-102, 42, 15], [-92, 126, 14], [-98, 198, 16], [-72, 242, 13]]) {
+          if (bx >= siteX0 + 8 && by >= siteY0 + 8 && by <= siteY1 - 8) {
+            s += `<circle cx="${bx}" cy="${by}" r="${br}" fill="#b7cda1" fill-opacity=".55" stroke="#7f9c67" stroke-width=".7"/>`;
+          }
+        }
+        // Stepping-stone garden path connecting north side lane + utility back door
+        for (const [sx0, sy0] of [[-28, -22], [-28, 10], [-28, 42], [-28, 72], [-28, 96], [-56, 96]]) {
+          if (sx0 >= siteX0 + 8 && sy0 >= siteY0 + 6) s += rect(sx0, sy0, 14, 10, '#dfd8c7', '#9c9481', .6, 2);
+        }
+        s += wording(siteX0 + g.backGardenW * .44, 150, 'Back Garden', 7.4, 'fill="#355232" font-weight="700"');
+        s += wording(siteX0 + g.backGardenW * .44, 161, `${ft(g.backGardenW)} wide`, 5.6, 'fill="#4b6847"');
+      }
+      s += rect(siteX0, siteY0, st.plotW, st.plotH, 'none', '#566457', 1.6).replace('fill="none"', 'stroke-dasharray="7 3.5" fill="none"');
+    } else {
+      s += '<g opacity=".45" pointer-events="none">';
+      s += rect(siteX0, siteY0, st.plotW, st.plotH, '#f3f2eb', '#788479', 1.3).replace('stroke-width="1.3"', 'stroke-dasharray="6 3" stroke-width="1.3"');
+      if (g.backGardenW > 0) s += wording(siteX0 + g.backGardenW / 2, g.totalH / 2, `Back Garden Below (${ft(g.backGardenW)})`, 5.8, 'fill="#4d6249" font-weight="600"');
+      if (g.northLaneW > 0) s += wording(g.totalW / 2, siteY0 + g.northLaneW / 2, `Usable Side Lane Below (${ft(g.northLaneW)})`, 5.2, 'fill="#5a5346"');
+      if (g.southDrainW > 0) s += wording(g.totalW / 2, g.totalH + g.southDrainW / 2, `Drainage & Pipe Lane Below (${ft(g.southDrainW)} · Not Usable)`, 5.2, 'fill="#555c57"');
+      if (g.frontYardW > 0) s += wording(g.totalW + g.frontYardW / 2, g.totalH * .76, `Bike Shed / Front (${ft(g.frontYardW)})`, 5.2, 'fill="#4f5c51"');
+      s += '</g>';
+    }
+  }
 
   // 1. Far-left Tin-Shed Bay (Ground only)
   if (floor === 'ground') {
@@ -1203,10 +1319,11 @@ function houseSvgParts(floor, printOnly = false) {
     }
     s += houseDoubleDoor('mainDoor', g.totalW, my, mw, 1, 0, 0, 1, 'Main Entry', houseSelected === 'mainDoor');
 
-    for (const id of houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground')) {
+    const activeGround = houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (showSite && g.frontYardW >= 24)));
+    for (const id of activeGround) {
       if (id !== houseSelected) s += groundFurnSvg(id, g);
     }
-    if (houseFurnKeys.includes(houseSelected) && houseFurnFloor[houseSelected] === 'ground') s += groundFurnSvg(houseSelected, g);
+    if (activeGround.includes(houseSelected)) s += groundFurnSvg(houseSelected, g);
   } else {
     const rightIsBed3 = house.firstFloorRight !== 'terrace';
     const bathsBuilt = house.firstFloorBaths !== 'terrace';
@@ -1278,11 +1395,22 @@ function houseSvgParts(floor, printOnly = false) {
 
   // 9. Exterior Dimensions & Scale Bar
   if (showDims) {
-    const topXs = floor === 'ground'
+    const baseTopXs = floor === 'ground'
       ? [0, g.utilityW, g.blueX, g.leftW, g.leftW + HOUSE_RIGHT.kitchenW, g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW, g.totalW]
       : [0, g.utilityW, g.blueX, g.leftW, g.leftW + HOUSE_RIGHT.kitchenW, g.leftW + HOUSE_RIGHT.kitchenW + ROOM.w, g.totalW];
-    for (const x of topXs) s += line(x, -4, x, topR1 - 2, '#8f978a', .4);
+    const topXs = [
+      ...(showSite && g.backGardenW > 0 ? [siteX0] : []),
+      ...baseTopXs,
+      ...(showSite && g.frontYardW > 0 ? [siteX1] : [])
+    ];
+    for (const x of topXs) s += line(x, siteY0 - 4, x, topR1 - 2, '#8f978a', .4);
     for (const x of [0, g.leftW, g.totalW]) s += line(x, topR1 - 2, x, topR2 - 2, '#8f978a', .4);
+    if (showSite) {
+      for (const x of [siteX0, siteX1]) s += line(x, topR1 - 2, x, topR3 - 2, '#8f978a', .4);
+      if (g.backGardenW > 0) s += houseDim(siteX0, topR1, 0, topR1, `Garden ${ft(g.backGardenW)}`);
+      if (g.frontYardW > 0) s += houseDim(g.totalW, topR1, siteX1, topR1, `Front ${ft(g.frontYardW)}`);
+      s += houseDim(siteX0, topR3, siteX1, topR3, `Total Plot Length ${ft(st.plotW)}`);
+    }
 
     s += houseDim(0, topR1, g.utilityW, topR1, ft(g.utilityW));
     s += houseDim(g.utilityW, topR1, g.blueX, topR1, ft(g.stairW + g.diningW));
@@ -1297,13 +1425,22 @@ function houseSvgParts(floor, printOnly = false) {
       s += houseDim(g.leftW + HOUSE_RIGHT.kitchenW + ROOM.w, topR1, g.totalW, topR1, '3′ 0″');
     }
 
-    s += houseDim(0, topR2, g.leftW, topR2, `Left ${ft(g.leftW)}`);
-    s += houseDim(g.leftW, topR2, g.totalW, topR2, 'Right 26′ 0″');
+    s += houseDim(0, topR2, g.leftW, topR2, `House Left ${ft(g.leftW)}`);
+    s += houseDim(g.leftW, topR2, g.totalW, topR2, 'House Right 26′ 0″');
 
-    for (const x of [0, g.utilityW, g.utilityW + g.bath1W, g.leftW, g.leftW + HOUSE_RIGHT.bed1W, g.totalW]) {
-      s += line(x, g.totalH + 4, x, botR1 + 2, '#8f978a', .4);
-    }
+    const botXs = [
+      ...(showSite && g.backGardenW > 0 ? [siteX0] : []),
+      0, g.utilityW, g.utilityW + g.bath1W, g.leftW, g.leftW + HOUSE_RIGHT.bed1W, g.totalW,
+      ...(showSite && g.frontYardW > 0 ? [siteX1] : [])
+    ];
+    for (const x of botXs) s += line(x, siteY1 + 4, x, botR1 + 2, '#8f978a', .4);
     for (const x of [0, g.utilityW, g.totalW]) s += line(x, botR1 + 2, x, botR2 + 2, '#8f978a', .4);
+    if (showSite) {
+      for (const x of [siteX0, siteX1]) s += line(x, botR1 + 2, x, botR3 + 2, '#8f978a', .4);
+      if (g.backGardenW > 0) s += houseDim(siteX0, botR1, 0, botR1, `Garden ${ft(g.backGardenW)}`);
+      if (g.frontYardW > 0) s += houseDim(g.totalW, botR1, siteX1, botR1, `Front ${ft(g.frontYardW)}`);
+      s += houseDim(siteX0, botR3, siteX1, botR3, `Overall Plot ${ft(st.plotW)} × ${ft(st.plotH)}`);
+    }
     s += houseDim(0, botR1, g.utilityW, botR1, ft(g.utilityW));
     s += houseDim(g.utilityW, botR1, g.utilityW + g.bath1W, botR1, ft(g.bath1W));
     s += houseDim(g.utilityW + g.bath1W, botR1, g.leftW, botR1, ft(g.bath2W));
@@ -1313,28 +1450,45 @@ function houseSvgParts(floor, printOnly = false) {
     s += houseDim(0, botR2, g.utilityW, botR2, `Tin ${ft(g.utilityW)}`);
 
     const leftY = floor === 'ground' ? g.reservoirY : g.f1UpperLeftH;
-    for (const y of [0, leftY, g.totalH]) s += line(-4, y, -36, y, '#8f978a', .4);
-    s += houseDim(-16, 0, -16, leftY, ft(leftY), true);
-    s += houseDim(-16, leftY, -16, g.totalH, ft(g.totalH - leftY), true);
-    s += houseDim(-34, 0, -34, g.totalH, '19′ 6″', true);
+    const leftYs = [
+      ...(showSite && g.northLaneW > 0 ? [siteY0] : []),
+      0, leftY, g.totalH,
+      ...(showSite && g.southDrainW > 0 ? [siteY1] : [])
+    ];
+    for (const y of leftYs) s += line(siteX0 - 4, y, leftC2 - 2, y, '#8f978a', .4);
+    if (showSite && g.northLaneW > 0) s += houseDim(leftC1, siteY0, leftC1, 0, ft(g.northLaneW), true);
+    s += houseDim(leftC1, 0, leftC1, leftY, ft(leftY), true);
+    s += houseDim(leftC1, leftY, leftC1, g.totalH, ft(g.totalH - leftY), true);
+    if (showSite && g.southDrainW > 0) s += houseDim(leftC1, g.totalH, leftC1, siteY1, ft(g.southDrainW), true);
+    s += houseDim(leftC2, siteY0, leftC2, siteY1, showSite ? `${ft(st.plotH)} Plot` : '19′ 6″', true);
 
-    for (const y of [0, HOUSE_RIGHT.topH, g.totalH]) s += line(g.totalW + 4, y, rightC2 + 2, y, '#8f978a', .4);
+    const rightYs = [
+      ...(showSite && g.northLaneW > 0 ? [siteY0] : []),
+      0, HOUSE_RIGHT.topH, g.totalH,
+      ...(showSite && g.southDrainW > 0 ? [siteY1] : [])
+    ];
+    for (const y of rightYs) s += line(siteX1 + 4, y, rightC2 + 2, y, '#8f978a', .4);
+    if (showSite && g.northLaneW > 0) s += houseDim(rightC1, siteY0, rightC1, 0, ft(g.northLaneW), true);
     s += houseDim(rightC1, 0, rightC1, HOUSE_RIGHT.topH, '9′ 6″', true);
     s += houseDim(rightC1, HOUSE_RIGHT.topH, rightC1, g.totalH, '10′ 0″', true);
-    s += houseDim(rightC2, 0, rightC2, g.totalH, '19′ 6″', true);
+    if (showSite && g.southDrainW > 0) s += houseDim(rightC1, g.totalH, rightC1, siteY1, ft(g.southDrainW), true);
+    s += houseDim(rightC2, 0, rightC2, g.totalH, '19′ 6″ House', true);
 
-    s += `<g transform="translate(0 ${g.totalH + 45})" fill="#58695a">`;
+    s += `<g transform="translate(${siteX0} ${botR3 + 14})" fill="#58695a">`;
     for (let i = 0; i < 6; i++) {
       s += rect(i * 12, 0, 12, 2.2, i % 2 === 0 ? '#59695b' : '#f8f7f0', '#59695b', .4);
     }
     s += wording(0, 7.5, '0', 5.2) + wording(36, 7.5, '3 ft', 5.2) + wording(72, 7.5, '6 ft', 5.2);
-    s += wording(102, 1.4, `Overall ${ft(g.totalW)} × 19′ 6″`, 5.4, 'fill="#435445" font-weight="600"');
+    const scaleTxt = showSite
+      ? `Plot ${ft(st.plotW)} × ${ft(st.plotH)} (${Math.round(st.plotW * st.plotH / 144)} sq ft) · House ${ft(g.totalW)} × 19′ 6″`
+      : `Overall ${ft(g.totalW)} × 19′ 6″`;
+    s += wording(showSite ? 186 : 102, 1.4, scaleTxt, 5.4, 'fill="#435445" font-weight="600"');
     s += '</g>';
   }
 
   if (printOnly) {
     const prefix = floor + '-print-';
-    for (const pid of ['dots', 'grid', 'tinStripe', 'terraceTile']) {
+    for (const pid of ['dots', 'grid', 'tinStripe', 'terraceTile', 'gardenLeaf']) {
       s = s.replaceAll(`id="${pid}"`, `id="${prefix + pid}"`).replaceAll(`url(#${pid})`, `url(#${prefix + pid})`);
     }
   }
@@ -1389,6 +1543,14 @@ function houseInspector() {
       numeric('bath1W', 'Bathroom 1 width', house.bath1W, houseRanges.bath1W[0], maxBath1W) +
       numeric('floorH', 'Floor-to-slab height', house.floorH, houseRanges.floorH[0], houseRanges.floorH[1])
     );
+    const siteCheck = `<label style="display:flex;align-items:center;gap:7px;cursor:pointer;padding-top:16px"><input id="edit-showSite" data-key="showSite" type="checkbox" style="width:15px;height:15px;margin:0;flex:none;accent-color:#315940" ${house.showSite !== false ? 'checked' : ''}>Show plot, garden &amp; lanes</label>`;
+    content += section('Plot setbacks & bike garage', 'inches',
+      numeric('backGardenW', 'Back garden (west)', house.backGardenW, houseRanges.backGardenW[0], houseRanges.backGardenW[1]) +
+      numeric('frontYardW', 'Front yard / bikes (east)', house.frontYardW, houseRanges.frontYardW[0], houseRanges.frontYardW[1]) +
+      numeric('northLaneW', 'Usable side lane (top)', house.northLaneW, houseRanges.northLaneW[0], houseRanges.northLaneW[1]) +
+      numeric('southDrainW', 'Drain/pipe lane (bottom)', house.southDrainW, houseRanges.southDrainW[0], houseRanges.southDrainW[1]) +
+      siteCheck
+    );
     const roofCheck = `<label style="display:flex;align-items:center;gap:7px;cursor:pointer;padding-top:16px"><input id="edit-showRoofBelow" data-key="showRoofBelow" type="checkbox" style="width:15px;height:15px;margin:0;flex:none;accent-color:#315940" ${house.showRoofBelow ? 'checked' : ''}>Ground walls under terrace</label>`;
     content += section('1st floor layout options', '',
       dropdown('firstFloorLounge', 'Over kitchen (7′)', house.firstFloorLounge, [['lounge', 'Upper study / pantry'], ['passage', 'Open stair passage']]) +
@@ -1396,7 +1558,7 @@ function houseInspector() {
       dropdown('firstFloorBaths', 'Over baths (14′ × 6′)', house.firstFloorBaths, [['baths', 'Bath + utility store'], ['terrace', 'Open bath terrace']]) +
       roofCheck
     );
-    content += `<div class="item-hint"><strong>Measured right wing:</strong> 26′ × 19′ 6″ concrete rooms are locked to your measurements. Ground baths (5′), 3′ hanging stairs &amp; washbasin ceiling overhang are updated to your latest specs.</div>`;
+    content += `<div class="item-hint"><strong>Plot &amp; building:</strong> ${ft(g.site.plotW)} × ${ft(g.site.plotH)} plot (${Math.round(g.site.plotW * g.site.plotH / 144)} sq ft) around the ${ft(g.totalW)} × 19′ 6″ house (${ft(g.backGardenW)} garden, ${ft(g.frontYardW)} front, ${ft(g.northLaneW)} usable lane, ${ft(g.southDrainW)} pipe lane).</div>`;
   } else if (sel === 'sideDoor') {
     content += section('Side entrance (open hall)', 'inches',
       numeric('sideDoorX', 'From hall left (in)', house.sideDoorX, 2, Math.max(2, g.blueW - house.sideDoorW - 2)) +
@@ -1441,8 +1603,9 @@ function houseInspector() {
       bed1: '6′ × 7′ bed inside ground Bedroom 1 (13′ × 10′).',
       bed2: '5′ × 7′ bed inside ground Bedroom 2 (13′ × 10′).',
       bed2AC: 'Overhead split AC mounted high on the south side outer wall of Bedroom 2.',
-      washer: 'Located in the ground-only far-left tin-shed utility bay (no concrete slab above).',
+      washer: 'Located in the ground-only far-left tin-shed utility bay (no concrete slab above), with back access to the 10′ garden.',
       reservoir: 'Water reservoir and twin utensils wash area inside the tin-shed reservoir bay, accessed directly from under the stairs beside the fridge.',
+      bikeShed: 'Proposed corrugated tin-shed garage for bikes inside the 8′ front open space, positioned clear of the Main Entry swing and 3′ north side lane.',
       f1Lounge: 'Study desk and pantry nook in the 7′ × 9′ 6″ space above the ground kitchen, connecting Open Hall to the Master Bedroom.',
       f1LivingSofa: 'Sofa in the 1st-floor 13′ × 10′ Family Living Lounge above ground Bedroom 1.',
       f1Bed3: 'Bed in the 1st-floor 13′ × 10′ Front Bedroom above ground Bedroom 2 (no balcony).',
@@ -1457,8 +1620,9 @@ function houseAlerts(floor, g) {
   const sm = g.stairMetrics;
   const issues = [];
   if (floor === 'ground') {
+    issues.push(`Plot & setbacks: ${ft(g.site.plotW)} × ${ft(g.site.plotH)} (${Math.round(g.site.plotW * g.site.plotH / 144)} sq ft) — ${ft(g.backGardenW)} back garden, ${ft(g.northLaneW)} usable side-entry lane, ${ft(g.southDrainW)} drainage/pipe lane (not usable), and ${ft(g.frontYardW)} front yard.`);
+    issues.push(`Keep the proposed tin-shed bike garage in the ${ft(g.frontYardW)} front space low (~7′–8′) or gapped so it clears the Bedroom 2 east window and Main Entry (${ft(house.mainDoorW)}).`);
     issues.push(`Ground baths are ${ft(g.bath1W)} & ${ft(g.bath2W)} × ${ft(g.bathH)} with 3′ hanging stairs shifted inside so flat ceiling sits directly over the washbasin.`);
-    issues.push(`Verify side double-door (${ft(house.sideDoorW)}), veranda main double-door (${ft(house.mainDoorW)}), and under-stair reservoir door clearances on site.`);
     const tvKeys = ['tvBed', 'tvChair', 'tvChair2', 'tvTable'];
     for (let i = 0; i < tvKeys.length; i++) {
       for (let j = i + 1; j < tvKeys.length; j++) {
@@ -1515,9 +1679,9 @@ function houseMetrics(floor) {
 
   const cells = floor === 'ground'
     ? [
-        ['Overall footprint', `${ft(g.totalW)} × ${ft(g.totalH)}`, `${fmt(Math.round((g.totalW * g.totalH) / 144))} sq ft total`],
-        ['Ground concrete area', `${fmt(concreteGroundSqFt)} sq ft`, `${ft(g.coreW + HOUSE_RIGHT.totalW)} × ${ft(g.totalH)}`],
-        ['Ground tin-shed area', `${fmt(tinSqFt)} sq ft`, `${ft(g.utilityW)} × ${ft(g.totalH)} · no slab`],
+        ['Total plot & garden', `${ft(g.site.plotW)} × ${ft(g.site.plotH)}`, `${fmt(Math.round((g.site.plotW * g.site.plotH) / 144))} sq ft · ${ft(g.backGardenW)} garden, ${ft(g.frontYardW)} front`],
+        ['House footprint', `${ft(g.totalW)} × ${ft(g.totalH)}`, `${fmt(Math.round((g.totalW * g.totalH) / 144))} sq ft (${fmt(concreteGroundSqFt)} concrete + ${fmt(tinSqFt)} tin)`],
+        ['Side lanes (N / S)', `${ft(g.northLaneW)} / ${ft(g.southDrainW)}`, 'N usable passage · S pipes/drain (unused)'],
         ['Dining + Open hall', `${ft(g.diningW + g.blueW)} × ${ft(g.diningH)}`, `Passage ${ft(g.blueW)} × ${ft(g.upperLeftH)}`],
         ['Stair riser / tread', `${fmt(sm.riserIn)}″ / ${fmt(sm.treadIn)}″`, `${sm.risers} risers · ${ft(g.stairW)} wide`],
         ['Ground baths', `${ft(g.bath1W)} / ${ft(g.bath2W)} × ${ft(g.bathH)}`, `Washbasin ceiling overhang ${ft(g.stairInset)}`]
@@ -1915,8 +2079,8 @@ function preparePrint(){
   const houseSheet=(title,sub,svg,content,foot)=>`<section class="print-sheet"><header><h1>${title}</h1><p>${sub}</p></header><div class="print-grid">${svg}<aside>${content}</aside></div><footer>${foot}</footer></section>`;
   const sheet=(title,ceiling,content,foot)=>`<section class="print-sheet"><header><h1>${title}</h1><p>First floor · 16′ × 9′ 6″ bedroom</p></header><div class="print-grid">${renderDrawing(a,ceiling,true,true)}<aside>${content}</aside></div><footer>${foot}</footer></section>`;
 
-  const groundNotes=`<h2>Measured right wing</h2><p>Kitchen · 7′ × 9′ 6″<br>TV room + bedroom · 13′ × 9′ 6″<br>Veranda (main entry) · 6′ × 9′ 6″<br>Bedroom 1 · 13′ × 10′<br>Bedroom 2 · 13′ × 10′</p>`
-    +`<h2>Left wing &amp; utilities</h2><p>Tin shed utility &amp; reservoir · ${ft(hg.utilityW)} × 19′ 6″ (ground only)<br>Stair flight · ${ft(hg.stairW)} wide (${hg.stairMetrics.risers} risers)<br>Dining + open passage · ${ft(hg.diningW+hg.blueW)} × ${ft(hg.upperLeftH)}<br>Ground bathrooms · ${ft(hg.bath1W)} &amp; ${ft(hg.bath2W)} × ${ft(hg.bathH)}</p>`;
+  const groundNotes=`<h2>Plot &amp; measured right wing</h2><p>Plot · ${ft(hg.site.plotW)} × ${ft(hg.site.plotH)} (${ft(hg.backGardenW)} back garden, ${ft(hg.frontYardW)} front bike yard, ${ft(hg.northLaneW)} usable N lane, ${ft(hg.southDrainW)} S drainage lane)<br>Kitchen · 7′ × 9′ 6″<br>TV / Living + 4×7 bed + 2 chairs · 13′ × 9′ 6″<br>Veranda (main entry) · 6′ × 9′ 6″<br>Bedroom 1 · 13′ × 10′<br>Bedroom 2 · 13′ × 10′</p>`
+    +`<h2>Left wing &amp; utilities</h2><p>Tin shed utility &amp; reservoir · ${ft(hg.utilityW)} × 19′ 6″ (ground only)<br>Stair flight · ${ft(hg.stairW)} wide hanging (${hg.stairMetrics.risers} risers)<br>Dining + open passage · ${ft(hg.diningW+hg.blueW)} × ${ft(hg.upperLeftH)}<br>Ground bathrooms · ${ft(hg.bath1W)} &amp; ${ft(hg.bath2W)} × ${ft(hg.bathH)} (washbasin ceiling overhang ${ft(hg.stairInset)})</p>`;
   const firstNotes=`<h2>1st-floor build</h2><p>Master bedroom · 16′ × 9′ 6″ (over TV room + 3′ veranda)<br>Front balcony · 3′ × 9′ 6″<br>${house.firstFloorLounge==='lounge'?'Upper study / pantry':'Open stair passage'} · 7′ × 9′ 6″<br>Family living lounge · 13′ × 10′ (over Bed 1)<br>${house.firstFloorRight!=='terrace'?'Front bedroom (no balcony) · 13′ × 10′':'Open front terrace · 13′ × 10′'}<br>${house.firstFloorBaths!=='terrace'?`1st-floor bath + utility · ${ft(hg.coreW)} × ${ft(hg.f1BathH)}`:`Terrace over baths · ${ft(hg.coreW)} × ${ft(hg.f1BathH)}`}</p>`
     +`<h2>Stairs &amp; open hall</h2><p>Open landing hall (${ft(hg.blueW)} × ${ft(hg.f1UpperLeftH)}) stays wall-free and connected to the U-wrap stairs. Far-left tin shed has no 1st-floor slab.</p>`;
 
@@ -1945,7 +2109,7 @@ let view3dOpts = {
   cutWalls: true,
   yaw: -0.58,
   pitch: 0.74,
-  zoom: 1.05,
+  zoom: 0.86,
   panX: 0,
   panY: 0,
   panZ: 0
@@ -2201,6 +2365,30 @@ function addFurn3D(b, x, y, w, h, zBase, id, fullObj) {
     b.addBox(x, y + h * 0.58, zBase, w, h * 0.40, 28, '#dce9ec', '#eef6f8');
     return;
   }
+  if (id === 'bikeShed') {
+    const postH = cut ? 44 : 84;
+    b.addBox(x, y, zBase, w, h, 1.5, '#cfd4cf', '#e1e5e0');
+    for (const [px, py] of [[x + 1, y + 1], [x + w - 4, y + 1], [x + 1, y + h - 4], [x + w - 4, y + h - 4]]) {
+      b.addBox(px, py, zBase + 1.5, 3, 3, postH, '#4c5b50', '#607264');
+    }
+    const nBikes = h >= 68 ? 2 : 1;
+    const ys = nBikes === 2 ? [y + h * 0.34, y + h * 0.72] : [y + h * 0.54];
+    const bl = Math.min(54, w * 0.68), bx0 = x + (w - bl) / 2;
+    for (const cy of ys) {
+      b.addBox(bx0, cy - 2, zBase + 1.5, 13, 4, 13, '#2b3430', '#3d4a44');
+      b.addBox(bx0 + bl - 13, cy - 2, zBase + 1.5, 13, 4, 13, '#2b3430', '#3d4a44');
+      b.addBox(bx0 + 10, cy - 3.5, zBase + 9, bl - 20, 7, 13, '#4c6257', '#617a6e');
+      b.addBox(bx0 + 14, cy - 4, zBase + 22, bl * 0.38, 8, 4, '#7d5f46', '#947357');
+      b.addBox(bx0 + bl - 16, cy - 9, zBase + 25, 2.5, 18, 3, '#333f39');
+    }
+    if (!cut) {
+      const zHigh = zBase + 92, zLow = zBase + 80;
+      const p00 = b.pt(x - 2, y - 2, zHigh), p10 = b.pt(x + w + 2, y - 2, zLow);
+      const p11 = b.pt(x + w + 2, y + h + 2, zLow), p01 = b.pt(x - 2, y + h + 2, zHigh);
+      b.addQuad(p00, p01, p11, p10, hexRgb('#8ea0a6'), true);
+    }
+    return;
+  }
   if (id === 'f1LivingSofa') {
     b.addBox(x, y, zBase, w, h, 16, '#9eb39e', '#c6d5c5');
     b.addBox(x, y + h - 7, zBase + 16, w, 7, 16, '#849b85');
@@ -2229,6 +2417,40 @@ function buildHouse3DScene(opts = view3dOpts) {
 
   if (showG) {
     const resDoorY = Math.min(g.upperLeftH - 28, Math.max(g.reservoirY + 2, g.upperLeftH - 28));
+    if (house.showSite !== false) {
+      const stp = g.site;
+      const bwH = opts.cutWalls ? 18 : 30;
+      b.setGroup('Surrounding_Plot_Garden_And_Lanes');
+      if (g.backGardenW > 0) {
+        b.addBox(stp.plotX0, stp.plotY0, -5.5, g.backGardenW, stp.plotH, 5.5, '#bdd3a2', '#d7e7c4');
+        for (const [sx0, sy0] of [[-28, -20], [-28, 12], [-28, 44], [-28, 74], [-28, 96], [-54, 96]]) {
+          if (sx0 >= stp.plotX0 + 8 && sy0 >= stp.plotY0 + 6) b.addBox(sx0, sy0, 0, 14, 10, 1, '#cfc8b6', '#e0dac9');
+        }
+        for (const [bx, by, br] of [[-98, -6, 14], [-104, 48, 16], [-94, 128, 15], [-100, 198, 16], [-72, 240, 13]]) {
+          if (bx >= stp.plotX0 + 10 && by >= stp.plotY0 + 10 && by <= stp.plotY1 - 10) {
+            b.addBox(bx - br * 0.65, by - br * 0.65, 0, br * 1.3, br * 1.3, 18, '#71915d', '#8fb178');
+          }
+        }
+      }
+      if (g.northLaneW > 0) {
+        b.addBox(0, stp.plotY0, -5.5, g.totalW + g.frontYardW, g.northLaneW, 5.5, '#ddd7c9', '#ece8dc');
+      }
+      if (g.southDrainW > 0) {
+        b.addBox(0, g.totalH, -6.5, g.totalW + g.frontYardW, g.southDrainW, 5.5, '#cdd0c9', '#dbddd7');
+        b.addBox(18, g.totalH + g.southDrainW * 0.34, -1.0, g.totalW + g.frontYardW - 24, 2.2, 2.0, '#5a889e', '#6f9eb5');
+        b.addBox(18, g.totalH + g.southDrainW * 0.64, -1.0, g.totalW + g.frontYardW - 24, 3.2, 2.2, '#626a65', '#78807a');
+        for (const cxp of [g.utilityW + g.bath1W * 0.42, g.utilityW + g.bath1W + g.bath2W * 0.58]) {
+          b.addBox(cxp - 6, g.totalH + g.southDrainW * 0.48 - 5, -0.5, 12, 10, 2.5, '#a6ada7', '#c5cbc5');
+        }
+      }
+      if (g.frontYardW > 0) {
+        b.addBox(g.totalW, 0, -5.5, g.frontYardW, g.totalH, 5.5, '#e2dfd4', '#efece2');
+      }
+      // Low perimeter compound wall along back, north & south boundaries (open at east front gate)
+      b.addBox(stp.plotX0, stp.plotY0, -5, 4, stp.plotH, bwH, '#d8d4c8', '#566457');
+      b.addBox(stp.plotX0, stp.plotY0, -5, stp.plotW, 4, bwH, '#d8d4c8', '#566457');
+      b.addBox(stp.plotX0, stp.plotY1 - 4, -5, stp.plotW, 4, bwH, '#d8d4c8', '#566457');
+    }
     b.setGroup('Ground_Slab_And_Floors');
     b.addBox(g.utilityW, 0, -6, g.coreW + HOUSE_RIGHT.totalW, g.totalH, 6, '#dcd9cd', '#efece2');
     b.addBox(0, 0, -5, g.utilityW, g.totalH, 5, '#d5dad6', '#e6eae6');
@@ -2307,7 +2529,7 @@ function buildHouse3DScene(opts = view3dOpts) {
     }
 
     b.setGroup('Ground_Furniture_And_AC');
-    for (const fid of houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground')) {
+    for (const fid of houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (house.showSite !== false && g.frontYardW >= 24)))) {
       const bf = groundFurnBounds(fid, g);
       addFurn3D(b, bf.x, bf.y, bf.w, bf.h, 0, fid, house.furn[fid]);
     }
@@ -2668,7 +2890,7 @@ function view3dInspector() {
     ${section('Export 3D CAD', 'Wavefront OBJ', `
       <button type="button" id="exportObjBtn" class="primary" style="grid-column:1/-1;width:100%">${svgIcon('download')}Download .OBJ 3D Model</button>
     `)}
-    <div class="item-hint"><strong>Controls:</strong> Drag canvas to orbit, scroll to zoom, Shift+drag to pan. Reflects your ground-floor beds, ACs, TV/fridge, Veranda front window, U-wrap stairs, tin shed, and Option 1 master bedroom in real time.</div>
+    <div class="item-hint"><strong>Controls:</strong> Drag canvas to orbit, scroll to zoom, Shift+drag to pan. Reflects your plot garden/lanes, proposed front tin-shed bike garage, ground-floor beds/ACs/chairs/fridge, hanging U-wrap stairs, and Option 1 master bedroom in real time.</div>
   `;
 }
 
@@ -2677,10 +2899,10 @@ function view3dMetrics() {
   const objCount = view3dBuffers ? Object.keys(view3dBuffers.scene.objGroups).length : 0;
   const triCount = view3dBuffers ? Math.round(view3dBuffers.triCount) : 0;
   const cells = [
-    ['Overall footprint', `${ft(g.totalW)} × ${ft(g.totalH)}`, '897 sq ft ground'],
+    ['Plot & building', `${ft(g.site.plotW)} × ${ft(g.site.plotH)}`, `House ${ft(g.totalW)} × 19′ 6″ · 1,632 sq ft plot`],
     ['Clear slab height', ft(house.floorH), 'Ground & 1st floor'],
-    ['Tin shed bay', `${ft(g.utilityW)} × 19′ 6″`, 'Sloped tin roof only'],
-    ['U-wrap stairs', `${g.stairMetrics.risers} risers`, `${ft(g.stairW)} flight width`],
+    ['Tin shed + Bike shed', `${ft(g.utilityW)} + ${ft(house.furn.bikeShed.w)}`, 'Utility bay + front bike shed'],
+    ['U-wrap stairs', `${g.stairMetrics.risers} risers`, `${ft(g.stairW)} hanging flights`],
     ['Master bedroom', '16′ × 9′ 6″ + 3′', 'Option 1 synced'],
     ['3D mesh output', `${triCount} tris`, `${objCount} named groups`]
   ];
@@ -2705,8 +2927,8 @@ function setup3DEvents() {
     if (!view3dDrag) return;
     const dx = e.clientX - view3dDrag.x, dy = e.clientY - view3dDrag.y;
     if (view3dDrag.pan) {
-      view3dOpts.panX = clamp(view3dDrag.panX - dx * 0.45, -240, 240);
-      view3dOpts.panY = clamp(view3dDrag.panY + dy * 0.45, -160, 200);
+      view3dOpts.panX = clamp(view3dDrag.panX - dx * 0.45, -340, 340);
+      view3dOpts.panY = clamp(view3dDrag.panY + dy * 0.45, -200, 240);
     } else {
       view3dOpts.yaw = view3dDrag.yaw - dx * 0.008;
       view3dOpts.pitch = clamp(view3dDrag.pitch + dy * 0.008, 0.08, 1.48);
@@ -2879,7 +3101,7 @@ function costMetrics() {
   $('status').className = 'status-line warn';
   $('status').innerHTML = svgIcon('warn') + 'Confirm ground brick-pillar footings & transfer beam with a structural engineer';
   $('alerts').hidden = false;
-  $('alerts').innerHTML = '<ul><li><strong>Structural check:</strong> Ground floor uses load-bearing 10″ walls + brick pillars; 125 mm AAC light walls + transfer beam at the 16′ line + Seismic Zone III/IV lintel bands keep added weight safe.</li><li><strong>Municipal sanction:</strong> Includes ₹55k allowance for Kamarhati Municipality G+1 plan fees &amp; LBS structural sign-off.</li></ul>';
+  $('alerts').innerHTML = '<ul><li><strong>Structural check:</strong> Ground floor uses load-bearing 10″ walls + brick pillars; 125 mm AAC light walls + transfer beam at the 16′ line + Seismic Zone III/IV lintel bands keep added weight safe.</li><li><strong>Municipal sanction &amp; separate bike shed:</strong> Includes ₹55k allowance for Kamarhati Municipality G+1 plan fees &amp; LBS structural sign-off. The proposed ground-front tin-shed bike garage (~56–65 sq ft in the 8′ front space) is outside this 1st-floor BOQ (typically ₹35k–₹55k locally for MS frame + corrugated sheet + PCC apron).</li></ul>';
 }
 
 function buildCostCsvString() {
@@ -2961,12 +3183,14 @@ function updateIntro(){
     $('introNote').textContent='3-phase INR BOQ';
     $('introNote').title='All rates reflect Greater Kolkata mid-range market pricing; verify brick-pillar footings on site.';
   }else if(isHouseView()){
-    const g=houseGeometry(),tinSqFt=Math.round((g.utilityW*g.totalH)/144),concSqFt=Math.round(((g.coreW+HOUSE_RIGHT.totalW)*g.totalH)/144);
-    $('introEyebrow').textContent=view==='ground'?'Existing home · ground level':'1st floor expansion · concrete slab';
-    $('introTitle').textContent=view==='ground'?'Ground floor plan':'First floor plan';
-    $('introMeta').innerHTML=`<b>${ft(g.totalW)} × ${ft(g.totalH)}</b><span class="dot">/</span><span>${concSqFt} sq ft concrete + ${tinSqFt} sq ft tin shed</span><span class="dot">/</span><span>Right wing 26′ × 19′ 6″ measured</span>`;
-    $('introNote').textContent='Provisional left wing & tin shed';
-    $('introNote').title='Edit left-wing and entrance dimensions in the inspector once measured on site.';
+    const g=houseGeometry(),tinSqFt=Math.round((g.utilityW*g.totalH)/144),concSqFt=Math.round(((g.coreW+HOUSE_RIGHT.totalW)*g.totalH)/144),plotSqFt=Math.round((g.site.plotW*g.site.plotH)/144);
+    $('introEyebrow').textContent=view==='ground'?'Existing home & site plot · ground level':'1st floor expansion · concrete slab';
+    $('introTitle').textContent=view==='ground'?'Ground floor & plot plan':'First floor plan';
+    $('introMeta').innerHTML=house.showSite!==false
+      ?`<b>${ft(g.site.plotW)} × ${ft(g.site.plotH)} plot (${plotSqFt} sq ft)</b><span class="dot">/</span><span>House ${ft(g.totalW)} × ${ft(g.totalH)} (${concSqFt} concrete + ${tinSqFt} tin)</span><span class="dot">/</span><span>${ft(g.backGardenW)} garden · ${ft(g.frontYardW)} front bike yard</span>`
+      :`<b>${ft(g.totalW)} × ${ft(g.totalH)}</b><span class="dot">/</span><span>${concSqFt} sq ft concrete + ${tinSqFt} sq ft tin shed</span><span class="dot">/</span><span>Right wing 26′ × 19′ 6″ measured</span>`;
+    $('introNote').textContent='Site setbacks & bike garage synced';
+    $('introNote').title='Edit plot setbacks, bike garage, and house dimensions in the inspector.';
   }else{
     $('introEyebrow').textContent='First floor · above TV room & veranda';
     $('introTitle').textContent='Bedroom & balcony';
@@ -3089,10 +3313,10 @@ $('inspector').addEventListener('click',e=>{
     const camBtn=e.target.closest('[data-cam]');
     if(camBtn){
       const cams={
-        iso:{yaw:-0.58,pitch:0.74,zoom:1.05,panX:0,panY:0,panZ:0},
-        front:{yaw:1.45,pitch:0.52,zoom:1.12,panX:20,panY:0,panZ:0},
+        iso:{yaw:-0.58,pitch:0.74,zoom:0.86,panX:0,panY:0,panZ:0},
+        front:{yaw:1.45,pitch:0.52,zoom:1.0,panX:60,panY:0,panZ:0},
         suite:{floors:'first',yaw:0.55,pitch:0.78,zoom:2.1,panX:115,panY:0,panZ:-56},
-        top:{yaw:0,pitch:1.48,zoom:0.95,panX:0,panY:0,panZ:0}
+        top:{yaw:0,pitch:1.48,zoom:0.78,panX:0,panY:0,panZ:0}
       };
       Object.assign(view3dOpts,cams[camBtn.dataset.cam]||{});
       if(camBtn.dataset.cam==='suite')$('v3dFloors').value='first';

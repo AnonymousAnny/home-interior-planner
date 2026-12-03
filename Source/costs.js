@@ -156,7 +156,7 @@ function costMetrics() {
   $('status').className = 'status-line warn';
   $('status').innerHTML = svgIcon('warn') + 'Confirm ground brick-pillar footings & transfer beam with a structural engineer';
   $('alerts').hidden = false;
-  $('alerts').innerHTML = '<ul><li><strong>Structural check:</strong> Ground floor uses load-bearing 10″ walls + brick pillars; 125 mm AAC light walls + transfer beam at the 16′ line + Seismic Zone III/IV lintel bands keep added weight safe.</li><li><strong>Municipal sanction:</strong> Includes ₹55k allowance for Kamarhati Municipality G+1 plan fees &amp; LBS structural sign-off.</li></ul>';
+  $('alerts').innerHTML = '<ul><li><strong>Structural check:</strong> Ground floor uses load-bearing 10″ walls + brick pillars; 125 mm AAC light walls + transfer beam at the 16′ line + Seismic Zone III/IV lintel bands keep added weight safe.</li><li><strong>Municipal sanction &amp; separate bike shed:</strong> Includes ₹55k allowance for Kamarhati Municipality G+1 plan fees &amp; LBS structural sign-off. The proposed ground-front tin-shed bike garage (~56–65 sq ft in the 8′ front space) is outside this 1st-floor BOQ (typically ₹35k–₹55k locally for MS frame + corrugated sheet + PCC apron).</li></ul>';
 }
 
 function buildCostCsvString() {

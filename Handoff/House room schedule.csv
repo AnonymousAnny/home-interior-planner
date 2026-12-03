@@ -1,5 +1,9 @@
 ﻿Floor,Zone,Roof or Slab,Width (ft),Depth (ft),Area (sq ft),Status,Notes
-Ground,Utility / Washing (tinWasher),Tin shed (ground only; no concrete ceiling),6,12,72,Provisional,"Far-left tin-shed utility bay at x=0 in, y=0 in (72 in x 144 in); houses washing machine; no slab above"
+Ground (Site),Back Garden (backGarden),Open to sky (lawn & garden),10,25.5,255,Measured/Reported,"West area behind house x=-120..0 in, y=-36..270 in; stepping path connects Utility back door & 3 ft usable side lane"
+Ground (Site),Usable Side Lane - North (northLane),Open paved setback passage,54,3,162,Measured/Reported,"North setback along Side Entry y=-36..0 in (from x=0..648 in); regular walking passage connecting Front Yard, Side Entry & Back Garden"
+Ground (Site),Drainage & Water-Pipe Lane - South (southDrain),Open setback (drain & pipes - NOT usable),54,3,162,Measured/Reported,"South setback behind Bath 1, Bath 2, Bed 1 & Bed 2 at y=234..270 in; carries water supply pipes, drain channel & inspection pits; NOT usable for walking"
+Ground (Site),Front Yard & Bike Garage Zone (frontYard),Open front court + proposed tin-shed bike garage,8,19.5,156,Measured/Reported,"East front space x=552..648 in, y=0..234 in; keeps Main Entry clear at north half; hosts proposed 7 x 8 ft 2 in Tin-Shed Bike Garage at y=128..226 in"
+Ground,Utility / Washing (tinWasher),Tin shed (ground only; no concrete ceiling),6,12,72,Provisional,"Far-left tin-shed utility bay at x=0 in, y=0 in (72 in x 144 in); houses washing machine; back door opens to 10 ft garden; no slab above"
 Ground,Water Reservoir & Wash (tinReservoir),Tin shed (ground only; no concrete ceiling),6,7.5,45,Provisional,"Far-left tin-shed bay at x=0 in, y=144 in (72 in x 90 in); direct 26 in entry door beside under-stair fridge at x=72 in, y=146..172 in; water reservoir & wash sinks"
 Ground,Stair Top Landing (landingTop),Concrete slab,3,3,9,Measured/Updated,"Top-left landing of U-wrap hanging stairs at x=72 in, y=0 in (36 in x 36 in)"
 Ground,Stair Top Flight (stairTop),Concrete slab,6.5,3,19.5,Measured/Updated,"Upper hanging stair flight climbing left (<-) at x=108 in, y=0 in (78 in x 36 in); UP entry"

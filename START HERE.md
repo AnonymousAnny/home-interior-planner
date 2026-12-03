@@ -4,9 +4,14 @@ Open **[index.html](index.html)** or **[Bedroom and Balcony Planner.html](Bedroo
 
 ---
 
-## Complete house plan (`46′ × 19′ 6″` footprint)
+## Complete site plot & house plan (`64′ × 25′ 6″` plot · `46′ × 19′ 6″` house)
 
-- **Overall ground footprint:** **`46′ × 19′ 6″`** (`552″ × 234″`, **`897 sq ft`**).
+- **Total site plot boundary:** **`64′ 0″ × 25′ 6″`** (`768″ × 306″`, **`1,632 sq ft`**):
+  - **Back Garden (`10′ 0″` wide west rear):** Full rear garden behind the tin shed (`x = -120″ .. 0″`), linked by stepping pavers from the Utility back door and the usable `3′` north lane.
+  - **Usable Side Lane (`3′ 0″` wide north side):** Regularly used walking passage along the **Side Entry** (`y = -36″ .. 0″`) linking front yard, Side Entry, and Back Garden.
+  - **Side Service / Drainage Lane (`3′ 0″` wide south opposite side):** Carries drainage gully, water supply pipes, and bathroom inspection pits (`y = 234″ .. 270″`) — **not usable** for circulation.
+  - **Front Open Space & Proposed Tin-Shed Bike Garage (`8′ 0″` wide east front):** Front yard (`x = 552″ .. 648″`) keeps Main Entry access clear at the top and accommodates a proposed **`7′ × 8′ 2″` corrugated tin-shed bike garage** along the lower front edge (`maintain low height / gap near Bedroom 2 east window`).
+- **Overall house ground footprint:** **`46′ × 19′ 6″`** (`552″ × 234″`, **`897 sq ft`**).
 - **Concrete slab footprint:** **`40′ × 19′ 6″`** (`480″ × 234″`, **`780 sq ft`**) starting at `x = 6′` (`72″`).
 - **Far-left tin-shed bay:** **`6′ × 19′ 6″`** (`72″ × 234″`, **`117 sq ft`**) — ground level only, **NO concrete ceiling / NO 1st-floor slab**.
 - **First-floor concrete slab (default built):** **`751.5 sq ft`** built indoor and stair-core area + **`28.5 sq ft`** front balcony = **`780 sq ft`** total concrete slab.
@@ -74,8 +79,8 @@ Use smoked oak, warm ivory plaster, sage linen, brushed/aged bronze, and pale-oa
   - **[Handoff/Lighting fixture schedule.csv](Handoff/Lighting%20fixture%20schedule.csv)** — `L1–L9` fixture quantities, color temperature/CRI, and placement specifications.
   - **[Handoff/Lighting scene presets.csv](Handoff/Lighting%20scene%20presets.csv)** — starting dimmer percentages for all six lighting scenes.
 - **CAD & vector exports (`Handoff/` and `Handoff/Vector drawings/`):**
-  - **[Handoff/House ground and first floor - 3D.obj](Handoff/House%20ground%20and%20first%20floor%20-%203D.obj)** — Wavefront 3D architectural mesh in metres (`1 in = 0.0254 m`) of both Ground & 1st floors, sloped tin-shed roof, U-wrap stairs, ACs, furniture, and Option 1 Master Suite (`1,837` quads, `7,348` vertices).
-  - **[Handoff/House ground and first floor - millimetres.dxf](Handoff/House%20ground%20and%20first%20floor%20-%20millimetres.dxf)** — complete Ground & First Floor CAD drawing in millimetres (`AC1024`, layers `A-WALL`, `A-TIN-SHED`, `A-STAIR`, `A-OPEN-HALL`, `A-DOOR`, `A-OPEN`, `A-BALCONY`, `A-FURN`, `A-TEXT`, `A-DIM`).
+  - **[Handoff/House ground and first floor - 3D.obj](Handoff/House%20ground%20and%20first%20floor%20-%203D.obj)** — Wavefront 3D architectural mesh in metres (`1 in = 0.0254 m`) of both Ground & 1st floors, surrounding `64′ × 25′ 6″` site plot (garden, side lanes, drainage/pipes, bike garage), sloped tin-shed roof, U-wrap stairs, ACs, furniture, and Option 1 Master Suite (`2,059` quads, `8,236` vertices).
+  - **[Handoff/House ground and first floor - millimetres.dxf](Handoff/House%20ground%20and%20first%20floor%20-%20millimetres.dxf)** — complete Ground & First Floor CAD drawing in millimetres (`AC1024`, layers `A-WALL`, `A-TIN-SHED`, `A-SITE`, `A-STAIR`, `A-OPEN-HALL`, `A-DOOR`, `A-OPEN`, `A-BALCONY`, `A-FURN`, `A-TEXT`, `A-DIM`).
   - **[Handoff/Bedroom floor and ceiling - millimetres.dxf](Handoff/Bedroom%20floor%20and%20ceiling%20-%20millimetres.dxf)** — layered bedroom CAD drawing in millimetres (origin at lower-left finished inside corner; +Y toward top wall; layers `A-WALL`, `A-OPEN`, `A-DOOR`, `A-FURN`, `A-BALCONY`, `A-CEILING`, `E-FAN`, `E-LIGHTS`, `M-AC`, `A-TEXT`, `E-TEXT`).
   - **[Handoff/Vector drawings/Ground floor plan.svg](Handoff/Vector%20drawings/Ground%20floor%20plan.svg)** — complete ground floor vector plan (`46′ × 19′ 6″`).
   - **[Handoff/Vector drawings/First floor plan.svg](Handoff/Vector%20drawings/First%20floor%20plan.svg)** — complete 1st-floor concrete plan (`Open Hall`, `16′ × 9′ 6″` master suite + `3′` balcony, and `13′ × 10′` front bedroom with no balcony).

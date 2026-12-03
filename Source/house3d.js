@@ -7,7 +7,7 @@ let view3dOpts = {
   cutWalls: true,
   yaw: -0.58,
   pitch: 0.74,
-  zoom: 1.05,
+  zoom: 0.86,
   panX: 0,
   panY: 0,
   panZ: 0
@@ -263,6 +263,30 @@ function addFurn3D(b, x, y, w, h, zBase, id, fullObj) {
     b.addBox(x, y + h * 0.58, zBase, w, h * 0.40, 28, '#dce9ec', '#eef6f8');
     return;
   }
+  if (id === 'bikeShed') {
+    const postH = cut ? 44 : 84;
+    b.addBox(x, y, zBase, w, h, 1.5, '#cfd4cf', '#e1e5e0');
+    for (const [px, py] of [[x + 1, y + 1], [x + w - 4, y + 1], [x + 1, y + h - 4], [x + w - 4, y + h - 4]]) {
+      b.addBox(px, py, zBase + 1.5, 3, 3, postH, '#4c5b50', '#607264');
+    }
+    const nBikes = h >= 68 ? 2 : 1;
+    const ys = nBikes === 2 ? [y + h * 0.34, y + h * 0.72] : [y + h * 0.54];
+    const bl = Math.min(54, w * 0.68), bx0 = x + (w - bl) / 2;
+    for (const cy of ys) {
+      b.addBox(bx0, cy - 2, zBase + 1.5, 13, 4, 13, '#2b3430', '#3d4a44');
+      b.addBox(bx0 + bl - 13, cy - 2, zBase + 1.5, 13, 4, 13, '#2b3430', '#3d4a44');
+      b.addBox(bx0 + 10, cy - 3.5, zBase + 9, bl - 20, 7, 13, '#4c6257', '#617a6e');
+      b.addBox(bx0 + 14, cy - 4, zBase + 22, bl * 0.38, 8, 4, '#7d5f46', '#947357');
+      b.addBox(bx0 + bl - 16, cy - 9, zBase + 25, 2.5, 18, 3, '#333f39');
+    }
+    if (!cut) {
+      const zHigh = zBase + 92, zLow = zBase + 80;
+      const p00 = b.pt(x - 2, y - 2, zHigh), p10 = b.pt(x + w + 2, y - 2, zLow);
+      const p11 = b.pt(x + w + 2, y + h + 2, zLow), p01 = b.pt(x - 2, y + h + 2, zHigh);
+      b.addQuad(p00, p01, p11, p10, hexRgb('#8ea0a6'), true);
+    }
+    return;
+  }
   if (id === 'f1LivingSofa') {
     b.addBox(x, y, zBase, w, h, 16, '#9eb39e', '#c6d5c5');
     b.addBox(x, y + h - 7, zBase + 16, w, 7, 16, '#849b85');
@@ -291,6 +315,40 @@ function buildHouse3DScene(opts = view3dOpts) {
 
   if (showG) {
     const resDoorY = Math.min(g.upperLeftH - 28, Math.max(g.reservoirY + 2, g.upperLeftH - 28));
+    if (house.showSite !== false) {
+      const stp = g.site;
+      const bwH = opts.cutWalls ? 18 : 30;
+      b.setGroup('Surrounding_Plot_Garden_And_Lanes');
+      if (g.backGardenW > 0) {
+        b.addBox(stp.plotX0, stp.plotY0, -5.5, g.backGardenW, stp.plotH, 5.5, '#bdd3a2', '#d7e7c4');
+        for (const [sx0, sy0] of [[-28, -20], [-28, 12], [-28, 44], [-28, 74], [-28, 96], [-54, 96]]) {
+          if (sx0 >= stp.plotX0 + 8 && sy0 >= stp.plotY0 + 6) b.addBox(sx0, sy0, 0, 14, 10, 1, '#cfc8b6', '#e0dac9');
+        }
+        for (const [bx, by, br] of [[-98, -6, 14], [-104, 48, 16], [-94, 128, 15], [-100, 198, 16], [-72, 240, 13]]) {
+          if (bx >= stp.plotX0 + 10 && by >= stp.plotY0 + 10 && by <= stp.plotY1 - 10) {
+            b.addBox(bx - br * 0.65, by - br * 0.65, 0, br * 1.3, br * 1.3, 18, '#71915d', '#8fb178');
+          }
+        }
+      }
+      if (g.northLaneW > 0) {
+        b.addBox(0, stp.plotY0, -5.5, g.totalW + g.frontYardW, g.northLaneW, 5.5, '#ddd7c9', '#ece8dc');
+      }
+      if (g.southDrainW > 0) {
+        b.addBox(0, g.totalH, -6.5, g.totalW + g.frontYardW, g.southDrainW, 5.5, '#cdd0c9', '#dbddd7');
+        b.addBox(18, g.totalH + g.southDrainW * 0.34, -1.0, g.totalW + g.frontYardW - 24, 2.2, 2.0, '#5a889e', '#6f9eb5');
+        b.addBox(18, g.totalH + g.southDrainW * 0.64, -1.0, g.totalW + g.frontYardW - 24, 3.2, 2.2, '#626a65', '#78807a');
+        for (const cxp of [g.utilityW + g.bath1W * 0.42, g.utilityW + g.bath1W + g.bath2W * 0.58]) {
+          b.addBox(cxp - 6, g.totalH + g.southDrainW * 0.48 - 5, -0.5, 12, 10, 2.5, '#a6ada7', '#c5cbc5');
+        }
+      }
+      if (g.frontYardW > 0) {
+        b.addBox(g.totalW, 0, -5.5, g.frontYardW, g.totalH, 5.5, '#e2dfd4', '#efece2');
+      }
+      // Low perimeter compound wall along back, north & south boundaries (open at east front gate)
+      b.addBox(stp.plotX0, stp.plotY0, -5, 4, stp.plotH, bwH, '#d8d4c8', '#566457');
+      b.addBox(stp.plotX0, stp.plotY0, -5, stp.plotW, 4, bwH, '#d8d4c8', '#566457');
+      b.addBox(stp.plotX0, stp.plotY1 - 4, -5, stp.plotW, 4, bwH, '#d8d4c8', '#566457');
+    }
     b.setGroup('Ground_Slab_And_Floors');
     b.addBox(g.utilityW, 0, -6, g.coreW + HOUSE_RIGHT.totalW, g.totalH, 6, '#dcd9cd', '#efece2');
     b.addBox(0, 0, -5, g.utilityW, g.totalH, 5, '#d5dad6', '#e6eae6');
@@ -369,7 +427,7 @@ function buildHouse3DScene(opts = view3dOpts) {
     }
 
     b.setGroup('Ground_Furniture_And_AC');
-    for (const fid of houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground')) {
+    for (const fid of houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (house.showSite !== false && g.frontYardW >= 24)))) {
       const bf = groundFurnBounds(fid, g);
       addFurn3D(b, bf.x, bf.y, bf.w, bf.h, 0, fid, house.furn[fid]);
     }
@@ -730,7 +788,7 @@ function view3dInspector() {
     ${section('Export 3D CAD', 'Wavefront OBJ', `
       <button type="button" id="exportObjBtn" class="primary" style="grid-column:1/-1;width:100%">${svgIcon('download')}Download .OBJ 3D Model</button>
     `)}
-    <div class="item-hint"><strong>Controls:</strong> Drag canvas to orbit, scroll to zoom, Shift+drag to pan. Reflects your ground-floor beds, ACs, TV/fridge, Veranda front window, U-wrap stairs, tin shed, and Option 1 master bedroom in real time.</div>
+    <div class="item-hint"><strong>Controls:</strong> Drag canvas to orbit, scroll to zoom, Shift+drag to pan. Reflects your plot garden/lanes, proposed front tin-shed bike garage, ground-floor beds/ACs/chairs/fridge, hanging U-wrap stairs, and Option 1 master bedroom in real time.</div>
   `;
 }
 
@@ -739,10 +797,10 @@ function view3dMetrics() {
   const objCount = view3dBuffers ? Object.keys(view3dBuffers.scene.objGroups).length : 0;
   const triCount = view3dBuffers ? Math.round(view3dBuffers.triCount) : 0;
   const cells = [
-    ['Overall footprint', `${ft(g.totalW)} × ${ft(g.totalH)}`, '897 sq ft ground'],
+    ['Plot & building', `${ft(g.site.plotW)} × ${ft(g.site.plotH)}`, `House ${ft(g.totalW)} × 19′ 6″ · 1,632 sq ft plot`],
     ['Clear slab height', ft(house.floorH), 'Ground & 1st floor'],
-    ['Tin shed bay', `${ft(g.utilityW)} × 19′ 6″`, 'Sloped tin roof only'],
-    ['U-wrap stairs', `${g.stairMetrics.risers} risers`, `${ft(g.stairW)} flight width`],
+    ['Tin shed + Bike shed', `${ft(g.utilityW)} + ${ft(house.furn.bikeShed.w)}`, 'Utility bay + front bike shed'],
+    ['U-wrap stairs', `${g.stairMetrics.risers} risers`, `${ft(g.stairW)} hanging flights`],
     ['Master bedroom', '16′ × 9′ 6″ + 3′', 'Option 1 synced'],
     ['3D mesh output', `${triCount} tris`, `${objCount} named groups`]
   ];
@@ -767,8 +825,8 @@ function setup3DEvents() {
     if (!view3dDrag) return;
     const dx = e.clientX - view3dDrag.x, dy = e.clientY - view3dDrag.y;
     if (view3dDrag.pan) {
-      view3dOpts.panX = clamp(view3dDrag.panX - dx * 0.45, -240, 240);
-      view3dOpts.panY = clamp(view3dDrag.panY + dy * 0.45, -160, 200);
+      view3dOpts.panX = clamp(view3dDrag.panX - dx * 0.45, -340, 340);
+      view3dOpts.panY = clamp(view3dDrag.panY + dy * 0.45, -200, 240);
     } else {
       view3dOpts.yaw = view3dDrag.yaw - dx * 0.008;
       view3dOpts.pitch = clamp(view3dDrag.pitch + dy * 0.008, 0.08, 1.48);

@@ -168,13 +168,33 @@
       "h": 234
     },
     "area_summary_sq_ft": {
+      "total_plot_area": 1632,
       "overall_ground_footprint": 897,
       "ground_concrete_slab": 780,
       "ground_tin_shed": 117,
+      "back_garden_setback": 255,
+      "front_yard_setback": 156,
+      "north_usable_lane_strip": 162,
+      "south_drainage_lane_strip": 162,
       "measured_right_wing": 507,
       "first_floor_built_default": 751.5,
       "first_floor_balcony": 28.5,
       "first_floor_total_concrete_slab": 780
+    },
+    "site_setbacks_and_plot_in": {
+      "plotW": 768,
+      "plotH": 306,
+      "backGardenW": 120,
+      "northLaneW": 36,
+      "southDrainW": 36,
+      "frontYardW": 96,
+      "origin_relative_to_house": "plotX0=-120 (back garden west edge), plotY0=-36 (usable north lane edge), plotX1=648 (front street edge), plotY1=270 (drainage south edge)",
+      "notes": {
+        "backGarden": "10 ft wide garden area behind the house (accessible via Tin Shed back door and 3 ft usable north lane)",
+        "northLane": "3 ft wide regularly used side passage along the Side Entry",
+        "southDrain": "3 ft wide opposite side setback carrying drainage channel and water pipes (not usable)",
+        "frontYard": "8 ft wide front space housing proposed corrugated tin-shed bike garage clear of Main Entry"
+      }
     },
     "ground_floor_zones": {
       "tinWasher": {
@@ -500,7 +520,8 @@
       "bed1": {"dx_in": 82, "dy_in": 36, "w_in": 72, "h_in": 84, "r_deg": 180, "size": "6x7 ft", "headboard": "south wall"},
       "bed2": {"dx_in": 72, "dy_in": 60, "w_in": 60, "h_in": 84, "r_deg": 90, "size": "5x7 ft", "headboard": "east front wall"},
       "bed2AC": {"dx_in": 14, "dy_in": 112, "w_in": 34, "h_in": 8, "r_deg": 180, "wall": "south outer wall"},
-      "reservoir": {"dx_in": 8, "dy_in": 32, "w_in": 48, "h_in": 52, "r_deg": 0}
+      "reservoir": {"dx_in": 8, "dy_in": 32, "w_in": 48, "h_in": 52, "r_deg": 0},
+      "bikeShed": {"dx_in": 6, "dy_in": 128, "w_in": 84, "h_in": 98, "r_deg": 0, "zone": "8 ft front yard", "type": "Proposed tin-shed bike garage (2 bikes)"}
     }
   }
 }

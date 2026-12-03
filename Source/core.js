@@ -80,10 +80,15 @@ const houseDefaults={
   mainDoorW:44,
   sideDoorX:6,
   sideDoorW:42,
+  backGardenW:120,
+  northLaneW:36,
+  southDrainW:36,
+  frontYardW:96,
   firstFloorLounge:'lounge',
   firstFloorRight:'bedroom3',
   firstFloorBaths:'baths',
   showRoofBelow:true,
+  showSite:true,
   furn:{
     dining:{dx:10,dy:16,w:60,h:38,r:0},
     diningBasin:{dx:31,dy:120,w:34,h:18,r:0},
@@ -99,6 +104,7 @@ const houseDefaults={
     bed2AC:{dx:14,dy:112,w:34,h:8,r:180},
     washer:{dx:12,dy:16,w:28,h:28,r:0},
     reservoir:{dx:8,dy:32,w:48,h:52,r:0},
+    bikeShed:{dx:6,dy:128,w:84,h:98,r:0},
     f1Lounge:{dx:12,dy:6,w:60,h:24,r:0},
     f1LivingSofa:{dx:39,dy:82,w:78,h:32,r:0},
     f1Bed3:{dx:54,dy:0,w:72,h:84,r:0},
@@ -116,7 +122,11 @@ const houseRanges={
   mainDoorY:[4,HOUSE_RIGHT.topH-4],
   mainDoorW:[30,72],
   sideDoorX:[2,92],
-  sideDoorW:[28,72]
+  sideDoorW:[28,72],
+  backGardenW:[0,240],
+  northLaneW:[0,120],
+  southDrainW:[0,120],
+  frontYardW:[0,240]
 };
 const houseFurnMeta={
   dining:['Dining table (6-person)','desk','#ead9bc'],
@@ -133,13 +143,14 @@ const houseFurnMeta={
   bed2AC:['Bedroom 2 AC (overhead)','ac','#c9dee0'],
   washer:['Washing machine (utility)','ac','#dce5e7'],
   reservoir:['Water reservoir & wash','window','#cbe0e4'],
+  bikeShed:['Bike garage (tin shed)','plan','#dfe4df'],
   f1Lounge:['1st floor study / pantry','desk','#d2dfd0'],
   f1LivingSofa:['1st floor living sofa','chair','#d4dcd4'],
   f1Bed3:['1st floor front bedroom bed','bed','#e9c6ad'],
   f1Bed3Ward:['1st floor front wardrobe','wardrobe','#ead7b2']
 };
 const houseFurnFloor={
-  dining:'ground',diningBasin:'ground',kitchen:'ground',tvChair:'ground',tvChair2:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',washer:'ground',reservoir:'ground',
+  dining:'ground',diningBasin:'ground',kitchen:'ground',tvChair:'ground',tvChair2:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',washer:'ground',reservoir:'ground',bikeShed:'ground',
   f1Lounge:'first',f1LivingSofa:'first',f1Bed3:'first',f1Bed3Ward:'first'
 };
 const houseFurnKeys=Object.keys(houseFurnMeta);
@@ -189,13 +200,15 @@ function valid(items){
     return [o.x,o.y,o.w,o.h].every(Number.isFinite)&&[0,90,180,270].includes(o.r)&&o.x>=0&&o.y>=0&&o.w>=1&&o.h>=1&&b.x+b.w<=ROOM.w+.0001&&b.y+b.h<=ROOM.h+.0001;
   });
 }
+const siteKeys=['backGardenW','northLaneW','southDrainW','frontYardW'];
 function validHouse(h){
   if(!h||typeof h!=='object'||Array.isArray(h))return false;
-  if(!Object.entries(houseRanges).every(([k,[mn,mx]])=>Number.isFinite(h[k])&&h[k]>=mn&&h[k]<=mx))return false;
+  if(!Object.entries(houseRanges).every(([k,[mn,mx]])=>(siteKeys.includes(k)&&h[k]===undefined)||(Number.isFinite(h[k])&&h[k]>=mn&&h[k]<=mx)))return false;
   if(h.firstFloorLounge!==undefined&&h.firstFloorLounge!=='lounge'&&h.firstFloorLounge!=='passage')return false;
   if(h.firstFloorRight!==undefined&&h.firstFloorRight!=='bedroom3'&&h.firstFloorRight!=='terrace')return false;
   if(h.firstFloorBaths!==undefined&&h.firstFloorBaths!=='baths'&&h.firstFloorBaths!=='terrace')return false;
   if(h.showRoofBelow!==undefined&&typeof h.showRoofBelow!=='boolean')return false;
+  if(h.showSite!==undefined&&typeof h.showSite!=='boolean')return false;
   if(h.furn!==undefined){
     if(!h.furn||typeof h.furn!=='object'||Array.isArray(h.furn))return false;
     for(const id of houseFurnKeys){
@@ -224,6 +237,7 @@ function fitHouse(h){
   if(h.firstFloorRight!=='bedroom3'&&h.firstFloorRight!=='terrace')h.firstFloorRight=houseDefaults.firstFloorRight;
   if(h.firstFloorBaths!=='baths'&&h.firstFloorBaths!=='terrace')h.firstFloorBaths=houseDefaults.firstFloorBaths;
   if(typeof h.showRoofBelow!=='boolean')h.showRoofBelow=houseDefaults.showRoofBelow;
+  if(typeof h.showSite!=='boolean')h.showSite=houseDefaults.showSite;
   if(!h.furn||typeof h.furn!=='object'||Array.isArray(h.furn))h.furn={};
   for(const [id,def] of Object.entries(houseDefaults.furn)){
     const cur=h.furn[id];
