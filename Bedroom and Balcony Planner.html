@@ -73,7 +73,7 @@ html{scroll-behavior:smooth}.intro-actions{display:flex;align-items:center;gap:1
 <main>
 <div class="intro"><div><div class="eyebrow" id="introEyebrow">First floor</div><h1 id="introTitle">Bedroom &amp; balcony</h1><div class="meta" id="introMeta"><b>16′ × 9′ 6″</b><span class="dot">/</span><span>152 sq ft indoors</span><span class="dot">/</span><span>28.5 sq ft balcony</span></div></div><div class="intro-actions"><a class="jump" href="#interiorScheme">Interiors &amp; lighting ↓</a><span class="opening-note" id="introNote" title="Confirm door and window locations on site.">Provisional openings</span></div></div>
 <div class="workspace"><section class="panel board" aria-label="Interactive floor plan">
-<div class="panel-bar"><div class="view-tabs" role="group" aria-label="Plan view"><button id="groundTab" aria-pressed="false">Ground floor</button><button id="firstTab" aria-pressed="false">1st floor</button><button id="floorTab" aria-pressed="true">Bedroom floor</button><button id="ceilingTab" aria-pressed="false">Bedroom ceiling</button><button id="view3dTab" aria-pressed="false">3D Model</button><button id="costTab" aria-pressed="false">1st-Fl Cost (₹)</button></div><div class="toolset" id="boardTools"><button class="toggle" id="gridToggle" aria-pressed="true"><i data-icon="grid"></i>Grid</button><button class="toggle" id="dimToggle" aria-pressed="true"><i data-icon="ruler"></i><span id="dimsLabel">Clearances</span></button></div></div>
+<div class="panel-bar"><div class="view-tabs" role="group" aria-label="Plan view"><button id="groundTab" aria-pressed="false">Ground floor</button><button id="firstTab" aria-pressed="false">1st floor</button><button id="floorTab" aria-pressed="true">Bedroom floor</button><button id="ceilingTab" aria-pressed="false">Bedroom ceiling</button><button id="view3dTab" aria-pressed="false">3D Model</button><button id="costTab" aria-pressed="false">1st-Fl Cost (₹)</button></div><div class="toolset" id="boardTools"><button class="toggle" id="gridToggle" aria-pressed="true"><i data-icon="grid"></i>Grid</button><button class="toggle" id="dimToggle" aria-pressed="true"><i data-icon="ruler"></i><span id="dimsLabel">Clearances</span></button><button class="toggle" id="muniToggle" aria-pressed="false" title="Hide movable interiors &amp; furniture for Municipality / LBS submission"><i data-icon="plan"></i>No Interiors</button><button class="toggle" id="downloadMuniSvg" title="Download clean SVG plan without interiors for Municipality / CAD submission"><i data-icon="download"></i>Muni SVG</button></div></div>
 <div class="sheet"><svg id="drawing" viewBox="-21 -24 262 163" xmlns="http://www.w3.org/2000/svg" role="group" tabindex="0" aria-label="Editable bedroom floor plan. Select an item and use arrow keys to move it. All items can also be selected in the inspector."></svg><div id="view3dHost" hidden><canvas id="view3dCanvas" aria-label="Interactive 3D architectural model of complete ground and first floor house"></canvas></div><div id="costSheet" hidden></div></div>
 <div class="board-footer"><span class="footnote" id="boardFootnote"><i data-icon="move"></i>Drag to move · Select to edit</span><div class="plan-legend" id="houseLegend" hidden><span><i class="legend-stair"></i>Hanging stairs</span><span><i class="legend-tin"></i>Tin shed (ground only)</span><span><i class="legend-swing"></i>Door swing</span></div><div class="plan-legend" id="ceilingLegend" hidden><span><i class="cove-key"></i>Cove</span><span><i class="light-key"></i>Downlight</span></div><div class="plan-legend" id="floorLegend"><span><i class="legend-swing"></i>Door swing</span><span><i class="legend-glass"></i>Window</span></div></div>
 </section>
@@ -86,7 +86,7 @@ html{scroll-behavior:smooth}.intro-actions{display:flex;align-items:center;gap:1
 <details class="interior-detail"><summary>Fixture schedule &amp; sources</summary><p class="detail-intro">L1–L9 correspond to the ceiling drawing. Output ranges are design starting points. Use compatible dimmable drivers, accessible service points and 90+ CRI throughout the interior. Tune the task lights after dark with a meter at the worktop.</p><div id="fixtureList"></div>
 <p class="reference-line">Design references · <a href="https://www.energystar.gov/products/ceiling_fans/ceiling_fan_basics">ENERGY STAR fan sizing</a> · <a href="https://www.osha.gov/etools/computer-workstations/workstation-environment">OSHA workstation glare guidance</a> · <a href="https://www.av.se/en/indoor-environment/light-and-lighting/office-lighting/">Office task illuminance</a></p></details>
 <details class="interior-detail"><summary>Finishes, joinery &amp; controls</summary><div id="finishNotes" class="finish-grid"></div></details></section>
-<div class="bottomline"><details><summary>Measurements &amp; controls</summary><p>Room dimensions are measured between finished inside wall faces. Furniture sizes are editable footprints in inches. Top, bottom, left and right refer to the drawing. The top 16 ft wall is exterior and the opposite wall is interior. The front balcony spans the right 9 ft 6 in wall and projects 3 ft. Opening widths and offsets are provisional. The ceiling plan shares the floor plan’s orientation and uses the indoor dimensions. The proposed 16 in perimeter band is measured horizontally. Confirm the ceiling height and drop on site before choosing the fan mount.</p><p>Each clearance is the shortest plan-view gap across the named edge to a wall or another item, including the TV projection. Behind chairs uses the tighter of the two chair gaps. Both door swings are checked separately. The high-mounted AC is excluded from floor clearances. The dressing table includes a tucked stool. Select an item to see its measurements on the plan.</p><p>Drag furniture in 1-inch steps. Drag each window, the AC and the balcony door along its assigned wall. The entry and TV can move between walls. Use the arrow keys on the plan for 1-inch moves, or hold Shift for 6 inches. The grid is spaced at 1 foot. Chairs move independently of the desk.</p><p>Edits are saved in this browser when local storage is available. Save a copy downloads a self-contained HTML file with the current layout.</p></details><div class="utility-buttons"><button class="plain" id="print">Print design set</button><button class="plain" id="reset"><i data-icon="reset"></i>Reset layout</button></div></div>
+<div class="bottomline"><details><summary>Measurements &amp; controls</summary><p>Room dimensions are measured between finished inside wall faces. Furniture sizes are editable footprints in inches. Top, bottom, left and right refer to the drawing. The top 16 ft wall is exterior and the opposite wall is interior. The front balcony spans the right 9 ft 6 in wall and projects 3 ft. Opening widths and offsets are provisional. The ceiling plan shares the floor plan’s orientation and uses the indoor dimensions. The proposed 16 in perimeter band is measured horizontally. Confirm the ceiling height and drop on site before choosing the fan mount.</p><p>Each clearance is the shortest plan-view gap across the named edge to a wall or another item, including the TV projection. Behind chairs uses the tighter of the two chair gaps. Both door swings are checked separately. The high-mounted AC is excluded from floor clearances. The dressing table includes a tucked stool. Select an item to see its measurements on the plan.</p><p>Drag furniture in 1-inch steps. Drag each window, the AC and the balcony door along its assigned wall. The entry and TV can move between walls. Use the arrow keys on the plan for 1-inch moves, or hold Shift for 6 inches. The grid is spaced at 1 foot. Chairs move independently of the desk.</p><p>Edits are saved in this browser when local storage is available. Save a copy downloads a self-contained HTML file with the current layout.</p></details><div class="utility-buttons"><button class="plain" id="printMuni">Print municipality plan</button><button class="plain" id="print">Print design set</button><button class="plain" id="reset"><i data-icon="reset"></i>Reset layout</button></div></div>
 </main><div id="printPlans"></div>
 <dialog id="resetDialog"><h2>Reset this layout?</h2><p>Restore the starting furniture sizes and positions, including the provisional openings. You can undo this change.</p><footer><button id="cancelReset">Cancel</button><button id="confirmReset" class="primary">Reset layout</button></footer></dialog>
 <div id="announcement" class="sr-only" aria-live="polite"></div>
@@ -367,7 +367,7 @@ let view=views.includes(embed?.view)?embed.view:(embed?.ceilingView===true?'ceil
 let ceilingView=view==='ceiling';
 let selected=keys.includes(embed?.selected)?embed.selected:'bed';
 let houseSelected=houseKeys.includes(embed?.houseSelected)?embed.houseSelected:'structure';
-let grid=embed?.grid!==false,dimensions=embed?.dimensions!==false;
+let grid=embed?.grid!==false,dimensions=embed?.dimensions!==false,municipalityMode=embed?.municipalityMode===true;
 const past=[],future=[];
 try{
   const cache=JSON.parse(localStorage.getItem(storageKey));
@@ -401,7 +401,7 @@ try{
       view=views.includes(cache.view)?cache.view:(cache.ceilingView===true?'ceiling':view);
       ceilingView=view==='ceiling';
       selected=keys.includes(cache.selected)?cache.selected:selected;
-      grid=cache.grid!==false;dimensions=cache.dimensions!==false;
+      grid=cache.grid!==false;dimensions=cache.dimensions!==false;municipalityMode=cache.municipalityMode===true;
     }
   }
 }catch{}
@@ -409,7 +409,7 @@ let lastFloor=selected;
 if(ceilingView)selected='fan';
 function snapshot(){return {items:clone(state),house:clone(house)};}
 function save(){
-  try{localStorage.setItem(storageKey,JSON.stringify({items:state,house,selected:ceilingView?lastFloor:selected,houseSelected,grid,dimensions,ceilingView,view,scene:typeof activeScene!=='undefined'?activeScene:(embed?.scene||'Evening')}));const el=$('saveState');if(el)el.textContent='Saved locally';}
+  try{localStorage.setItem(storageKey,JSON.stringify({items:state,house,selected:ceilingView?lastFloor:selected,houseSelected,grid,dimensions,municipalityMode,ceilingView,view,scene:typeof activeScene!=='undefined'?activeScene:(embed?.scene||'Evening')}));const el=$('saveState');if(el)el.textContent='Saved locally';}
   catch{const el=$('saveState');if(el)el.textContent='Use Save a copy';}
 }
 function record(before){
@@ -918,23 +918,23 @@ function groundFurnArt(id, w, h) {
   }
 
   let s = rect(.4, .4, w - .8, h - .8, '#cbe0e4', '#4a6b73', .9, 1.5);
-  const resH = h * .56;
-  s += rect(2, 2, w - 4, resH - 3, '#b8d7df', '#587b83', .7, 1);
+  const sy = 2.5, sh = h * .40 - 2, bw = (w - 8) / 2;
+  for (const bx of [3, 5 + bw]) {
+    s += rect(bx, sy, bw, sh, '#eff6f7', '#56767e', .65, 1.5);
+    s += `<circle cx="${bx + bw / 2}" cy="${sy + sh * .46}" r="1.8" fill="#63838b"/>`;
+    s += line(bx + bw / 2, sy + sh - 1, bx + bw / 2, sy + sh - 4.5, '#466269', .95);
+  }
+  const resY = sy + sh + 2, resH = h - resY - 2;
+  s += rect(2, resY, w - 4, resH, '#b8d7df', '#587b83', .7, 1);
   for (let d = 6; d < w + resH; d += 7) {
-    const x1 = Math.max(2, d - resH + 3), y1 = Math.min(resH - 1, d);
-    const x2 = Math.min(w - 2, d), y2 = Math.max(2, d - w + 2);
+    const x1 = Math.max(2, d - resH), y1 = Math.min(resY + resH, resY + d);
+    const x2 = Math.min(w - 2, d), y2 = Math.max(resY, resY + d - w + 2);
     if (x2 > x1 && y1 > y2) s += line(x1, y1, x2, y2, '#88b2bd', .45);
   }
   const hs = Math.min(14, w * .34, resH * .55);
-  s += rect((w - hs) / 2, (resH - hs) / 2 + .5, hs, hs, '#e4f0f2', '#4c6d75', .7, 1);
-  s += line((w - hs) / 2, (resH - hs) / 2 + .5, (w + hs) / 2, (resH + hs) / 2 + .5, '#7e9ea6', .45);
-  s += line((w + hs) / 2, (resH - hs) / 2 + .5, (w - hs) / 2, (resH + hs) / 2 + .5, '#7e9ea6', .45);
-  const sy = resH + 1.5, sh = h - sy - 2.5, bw = (w - 8) / 2;
-  for (const bx of [3, 5 + bw]) {
-    s += rect(bx, sy, bw, sh, '#eff6f7', '#56767e', .65, 1.5);
-    s += `<circle cx="${bx + bw / 2}" cy="${sy + sh * .55}" r="1.8" fill="#63838b"/>`;
-    s += line(bx + bw / 2, sy + 1, bx + bw / 2, sy + 4.5, '#466269', .95);
-  }
+  s += rect((w - hs) / 2, resY + (resH - hs) / 2, hs, hs, '#e4f0f2', '#4c6d75', .7, 1);
+  s += line((w - hs) / 2, resY + (resH - hs) / 2, (w + hs) / 2, resY + (resH + hs) / 2, '#7e9ea6', .45);
+  s += line((w + hs) / 2, resY + (resH - hs) / 2, (w - hs) / 2, resY + (resH + hs) / 2, '#7e9ea6', .45);
   return s;
 }
 
@@ -976,14 +976,14 @@ function groundFurnSvg(id, g) {
   } else if (id === 'f1Bed3Ward') {
     s += `<g transform="translate(${cx} ${cy}) rotate(${o.r % 180 ? -90 : 0})">${wording(0, 0, 'Wardrobe', 5.2, 'fill="#5b4d37" font-weight="650"')}</g>`;
   } else if (id === 'reservoir') {
-    s += wording(cx, b.y + b.h * .28, 'Reservoir', 5.5, 'fill="#304e56" font-weight="650" stroke="#e1eff2" stroke-width="1.8" paint-order="stroke"');
-    s += wording(cx, b.y + b.h * .76, 'Wash', 5.2, 'fill="#38575f" font-weight="600"');
+    s += wording(cx, b.y + b.h * .22, 'Wash', 5.2, 'fill="#38575f" font-weight="600"');
+    s += wording(cx, b.y + b.h * .72, 'Reservoir', 5.5, 'fill="#304e56" font-weight="650" stroke="#e1eff2" stroke-width="1.8" paint-order="stroke"');
   }
   if (isSel) s += houseSelectBox(b.x, b.y, b.w, b.h);
   return s + '</g>';
 }
 
-function houseSvgParts(floor, printOnly = false) {
+function houseSvgParts(floor, printOnly = false, noInteriors = typeof municipalityMode !== 'undefined' && municipalityMode) {
   const g = houseGeometry();
   const z = g.zones;
   const st = g.site;
@@ -1149,36 +1149,68 @@ function houseSvgParts(floor, printOnly = false) {
   // 5. Room Floor Labels (under furniture)
   s += '<g pointer-events="none">';
   if (floor === 'ground') {
-    s += rect(4, 3, g.utilityW - 8, 10, '#f1f4f3', '#8c9ea1', .4, 1.5);
-    s += wording(g.utilityW / 2, 8, 'TIN SHED · GROUND ONLY', 4.7, 'fill="#42585c" font-weight="700"');
-    s += wording(g.utilityW / 2, g.reservoirY * .62, 'Utility /', 7.4, 'fill="#374d50" font-weight="650"');
-    s += wording(g.utilityW / 2, g.reservoirY * .62 + 9.5, 'Washing', 7.4, 'fill="#374d50" font-weight="650"');
-    s += wording(g.utilityW / 2, g.reservoirY * .62 + 18.5, `${ft(g.utilityW)} × ${ft(g.reservoirY)}`, 5.6, 'fill="#556b6e"');
-    s += wording(g.utilityW / 2, g.totalH - 5, 'NO CONCRETE CEILING', 4.3, 'fill="#4d6366" font-weight="650"');
+    if (noInteriors) {
+      s += rect(4, 3, g.utilityW - 8, 10, '#f1f4f3', '#8c9ea1', .4, 1.5);
+      s += wording(g.utilityW / 2, 8, 'TIN SHED · GROUND ONLY', 4.7, 'fill="#42585c" font-weight="700"');
+      s += wording(g.utilityW / 2, g.reservoirY * .48 - 4, 'Utility / Wash Area', 6.8, 'fill="#374d50" font-weight="650"');
+      s += wording(g.utilityW / 2, g.reservoirY * .48 + 5.5, `${ft(g.utilityW)} × ${ft(g.reservoirY)} · ${Math.round(g.utilityW * g.reservoirY / 144)} sq ft`, 5.2, 'fill="#556b6e"');
+      const resH = g.totalH - g.reservoirY;
+      s += wording(g.utilityW / 2, g.reservoirY + resH * .44 - 4, 'Reservoir & Wash', 6.4, 'fill="#374d50" font-weight="650"');
+      s += wording(g.utilityW / 2, g.reservoirY + resH * .44 + 5.5, `${ft(g.utilityW)} × ${ft(resH)} · ${Math.round(g.utilityW * resH / 144)} sq ft`, 5.1, 'fill="#556b6e"');
+      s += wording(g.utilityW / 2, g.totalH - 5, 'NO CONCRETE CEILING', 4.3, 'fill="#4d6366" font-weight="650"');
 
-    s += wording(g.diningX + g.diningW / 2, g.stairW + 8, 'Dining Pocket', 6.4, 'fill="#5b6658" font-weight="650"');
-    if (g.stairInset >= 6) {
-      s += wording(g.diningX + 17, g.slabEdgeY + 8.5, 'CEILING OVER', 3.7, 'fill="#586459" font-weight="650"');
-      s += wording(g.diningX + 17, g.slabEdgeY + 13.5, 'WASHBASIN', 3.7, 'fill="#586459" font-weight="650"');
+      s += wording(g.diningX + g.diningW / 2, g.stairW + 10, 'Stair Landing', 6.0, 'fill="#5b6658" font-weight="650"');
+      s += wording(g.blueX + g.blueW / 2, g.upperLeftH * .43 - 6, 'Open Dining', 6.6, 'fill="#30483b" font-weight="650"');
+      s += wording(g.blueX + g.blueW / 2, g.upperLeftH * .43 + 3, '& Passage', 6.6, 'fill="#30483b" font-weight="650"');
+      s += wording(g.blueX + g.blueW / 2, g.upperLeftH * .43 + 12, `${ft(g.blueW)} × ${ft(g.upperLeftH)} · ${Math.round(g.blueW * g.upperLeftH / 144)} sq ft`, 5.1, 'fill="#586a5c"');
+
+      s += wording(g.utilityW + g.bath1W / 2, g.upperLeftH + g.bathH * .48 - 3, 'Bath 1', 7.2, 'fill="#364f54" font-weight="650"');
+      s += wording(g.utilityW + g.bath1W / 2, g.upperLeftH + g.bathH * .48 + 6.5, `${ft(g.bath1W)} × ${ft(g.bathH)} · ${Math.round(g.bath1W * g.bathH / 144)} sq ft`, 5.0, 'fill="#526a6f"');
+      s += wording(g.utilityW + g.bath1W + g.bath2W / 2, g.upperLeftH + g.bathH * .48 - 3, 'Bath 2', 7.2, 'fill="#364f54" font-weight="650"');
+      s += wording(g.utilityW + g.bath1W + g.bath2W / 2, g.upperLeftH + g.bathH * .48 + 6.5, `${ft(g.bath2W)} × ${ft(g.bathH)} · ${Math.round(g.bath2W * g.bathH / 144)} sq ft`, 5.0, 'fill="#526a6f"');
+
+      s += wording(g.leftW + HOUSE_RIGHT.kitchenW / 2, HOUSE_RIGHT.topH * .5 - 4, 'Kitchen', 8.4, 'fill="#30483b" font-weight="650"');
+      s += wording(g.leftW + HOUSE_RIGHT.kitchenW / 2, HOUSE_RIGHT.topH * .5 + 7, '7′ × 9′ 6″ · 67 sq ft', 5.6, 'fill="#586a5c"');
+      s += wording(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW / 2, HOUSE_RIGHT.topH * .5 - 4, 'TV / Living Room', 8.2, 'fill="#30483b" font-weight="650"');
+      s += wording(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW / 2, HOUSE_RIGHT.topH * .5 + 7, '13′ × 9′ 6″ · 124 sq ft', 5.8, 'fill="#586a5c"');
+      s += wording(z.veranda.x + z.veranda.w / 2, HOUSE_RIGHT.topH * .5 - 4, 'Veranda', 8.0, 'fill="#334c3d" font-weight="650"');
+      s += wording(z.veranda.x + z.veranda.w / 2, HOUSE_RIGHT.topH * .5 + 7, '6′ × 9′ 6″ · 57 sq ft', 5.4, 'fill="#556b5c"');
+      s += wording(z.bed1.x + z.bed1.w / 2, z.bed1.y + z.bed1.h * .5 - 4, 'Bedroom 1', 8.6, 'fill="#30483b" font-weight="650"');
+      s += wording(z.bed1.x + z.bed1.w / 2, z.bed1.y + z.bed1.h * .5 + 7, '13′ × 10′ · 130 sq ft', 6.0, 'fill="#586a5c"');
+      s += wording(z.bed2.x + z.bed2.w / 2, z.bed2.y + z.bed2.h * .5 - 4, 'Bedroom 2', 8.6, 'fill="#30483b" font-weight="650"');
+      s += wording(z.bed2.x + z.bed2.w / 2, z.bed2.y + z.bed2.h * .5 + 7, '13′ × 10′ · 130 sq ft', 6.0, 'fill="#586a5c"');
+    } else {
+      s += rect(4, 3, g.utilityW - 8, 10, '#f1f4f3', '#8c9ea1', .4, 1.5);
+      s += wording(g.utilityW / 2, 8, 'TIN SHED · GROUND ONLY', 4.7, 'fill="#42585c" font-weight="700"');
+      s += wording(g.utilityW / 2, g.reservoirY * .62, 'Utility /', 7.4, 'fill="#374d50" font-weight="650"');
+      s += wording(g.utilityW / 2, g.reservoirY * .62 + 9.5, 'Washing', 7.4, 'fill="#374d50" font-weight="650"');
+      s += wording(g.utilityW / 2, g.reservoirY * .62 + 18.5, `${ft(g.utilityW)} × ${ft(g.reservoirY)}`, 5.6, 'fill="#556b6e"');
+      s += wording(g.utilityW / 2, g.totalH - 5, 'NO CONCRETE CEILING', 4.3, 'fill="#4d6366" font-weight="650"');
+
+      s += wording(g.diningX + g.diningW / 2, g.stairW + 8, 'Dining Pocket', 6.4, 'fill="#5b6658" font-weight="650"');
+      if (g.stairInset >= 6) {
+        s += wording(g.diningX + 17, g.slabEdgeY + 8.5, 'CEILING OVER', 3.7, 'fill="#586459" font-weight="650"');
+        s += wording(g.diningX + 17, g.slabEdgeY + 13.5, 'WASHBASIN', 3.7, 'fill="#586459" font-weight="650"');
+      }
+      s += wording(g.blueX + g.blueW / 2, 16, 'Open Dining', 6.4, 'fill="#30483b" font-weight="650"');
+      s += wording(g.blueX + g.blueW / 2, 24.5, '& Passage', 6.4, 'fill="#30483b" font-weight="650"');
+      s += wording(g.blueX + g.blueW / 2, 33, `${ft(g.blueW)} × ${ft(g.upperLeftH)}`, 5.4, 'fill="#586a5c"');
+
+      s += wording(g.utilityW + g.bath1W * .38, g.upperLeftH + g.bathH * .58, 'Bath 1', 7.0, 'fill="#364f54" font-weight="650"');
+      s += wording(g.utilityW + g.bath1W * .38, g.upperLeftH + g.bathH * .58 + 8.2, `${ft(g.bath1W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
+      s += wording(g.utilityW + g.bath1W + g.bath2W * .62, g.upperLeftH + g.bathH * .58, 'Bath 2', 7.0, 'fill="#364f54" font-weight="650"');
+      s += wording(g.utilityW + g.bath1W + g.bath2W * .62, g.upperLeftH + g.bathH * .58 + 8.2, `${ft(g.bath2W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
+
+      s += wording(g.leftW + 29, 52, 'Kitchen', 8.2, 'fill="#30483b" font-weight="650"');
+      s += wording(g.leftW + 29, 62, '7′ × 9′ 6″', 6.2, 'fill="#586a5c"');
+      s += wording(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW * .43, 102, 'TV / Living Room · 13′ × 9′ 6″', 6.4, 'fill="#30483b" font-weight="650"');
+      s += wording(z.veranda.x + z.veranda.w / 2, 34, 'Veranda', 8, 'fill="#334c3d" font-weight="650"');
+      s += wording(z.veranda.x + z.veranda.w / 2, 44, '6′ × 9′ 6″', 6, 'fill="#556b5c"');
+      s += wording(z.bed1.x + 41, z.bed1.y + 62, 'Bedroom 1', 8, 'fill="#30483b" font-weight="650"');
+      s += wording(z.bed1.x + 41, z.bed1.y + 72.5, '13′ × 10′', 6.2, 'fill="#586a5c"');
+      s += wording(z.bed2.x + 36, z.bed2.y + 62, 'Bedroom 2', 8, 'fill="#30483b" font-weight="650"');
+      s += wording(z.bed2.x + 36, z.bed2.y + 72.5, '13′ × 10′', 6.2, 'fill="#586a5c"');
     }
-    s += wording(g.blueX + g.blueW / 2, 16, 'Open Dining', 6.4, 'fill="#30483b" font-weight="650"');
-    s += wording(g.blueX + g.blueW / 2, 24.5, '& Passage', 6.4, 'fill="#30483b" font-weight="650"');
-    s += wording(g.blueX + g.blueW / 2, 33, `${ft(g.blueW)} × ${ft(g.upperLeftH)}`, 5.4, 'fill="#586a5c"');
-
-    s += wording(g.utilityW + g.bath1W * .38, g.upperLeftH + g.bathH * .58, 'Bath 1', 7.0, 'fill="#364f54" font-weight="650"');
-    s += wording(g.utilityW + g.bath1W * .38, g.upperLeftH + g.bathH * .58 + 8.2, `${ft(g.bath1W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
-    s += wording(g.utilityW + g.bath1W + g.bath2W * .62, g.upperLeftH + g.bathH * .58, 'Bath 2', 7.0, 'fill="#364f54" font-weight="650"');
-    s += wording(g.utilityW + g.bath1W + g.bath2W * .62, g.upperLeftH + g.bathH * .58 + 8.2, `${ft(g.bath2W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
-
-    s += wording(g.leftW + 29, 52, 'Kitchen', 8.2, 'fill="#30483b" font-weight="650"');
-    s += wording(g.leftW + 29, 62, '7′ × 9′ 6″', 6.2, 'fill="#586a5c"');
-    s += wording(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW * .43, 102, 'TV / Living Room · 13′ × 9′ 6″', 6.4, 'fill="#30483b" font-weight="650"');
-    s += wording(z.veranda.x + z.veranda.w / 2, 34, 'Veranda', 8, 'fill="#334c3d" font-weight="650"');
-    s += wording(z.veranda.x + z.veranda.w / 2, 44, '6′ × 9′ 6″', 6, 'fill="#556b5c"');
-    s += wording(z.bed1.x + 41, z.bed1.y + 62, 'Bedroom 1', 8, 'fill="#30483b" font-weight="650"');
-    s += wording(z.bed1.x + 41, z.bed1.y + 72.5, '13′ × 10′', 6.2, 'fill="#586a5c"');
-    s += wording(z.bed2.x + 36, z.bed2.y + 62, 'Bedroom 2', 8, 'fill="#30483b" font-weight="650"');
-    s += wording(z.bed2.x + 36, z.bed2.y + 72.5, '13′ × 10′', 6.2, 'fill="#586a5c"');
   } else {
     s += wording(g.utilityW / 2, g.totalH / 2 - 12, 'TIN SHED BELOW', 6.8, 'fill="#526466" font-weight="700"');
     s += wording(g.utilityW / 2, g.totalH / 2, 'Ground tin shed below', 5.4, 'fill="#657678"');
@@ -1193,16 +1225,27 @@ function houseSvgParts(floor, printOnly = false) {
 
     const loungeTitle = house.firstFloorLounge === 'lounge' ? 'Upper Study / Pantry' : 'Open Stair Passage';
     const loungeNote = house.firstFloorLounge === 'lounge' ? 'Over ground kitchen' : 'To bedroom entry';
-    s += wording(z.upperLounge.x + z.upperLounge.w / 2, 56, loungeTitle, 6.8, 'fill="#30483b" font-weight="650"');
-    s += wording(z.upperLounge.x + z.upperLounge.w / 2, 66, '7′ × 9′ 6″', 5.8, 'fill="#586a5c"');
-    s += wording(z.upperLounge.x + z.upperLounge.w / 2, 75, loungeNote, 5.2, 'fill="#667668"');
+    s += wording(z.upperLounge.x + z.upperLounge.w / 2, noInteriors ? 48 : 56, loungeTitle, 6.8, 'fill="#30483b" font-weight="650"');
+    s += wording(z.upperLounge.x + z.upperLounge.w / 2, noInteriors ? 58 : 66, '7′ × 9′ 6″', 5.8, 'fill="#586a5c"');
+    s += wording(z.upperLounge.x + z.upperLounge.w / 2, noInteriors ? 67 : 75, loungeNote, 5.2, 'fill="#667668"');
 
-    s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + 54, 'Family Living Lounge', 8.4, 'fill="#30483b" font-weight="650"');
-    s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + 65, '13′ × 10′ · Over Bed 1', 6.2, 'fill="#586a5c"');
+    if (noInteriors) {
+      s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + z.f1Living.h * .5 - 4, 'Family Living Lounge', 8.4, 'fill="#30483b" font-weight="650"');
+      s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + z.f1Living.h * .5 + 7, '13′ × 10′ · 130 sq ft', 6.0, 'fill="#586a5c"');
+    } else {
+      s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + 54, 'Family Living Lounge', 8.4, 'fill="#30483b" font-weight="650"');
+      s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + 65, '13′ × 10′ · Over Bed 1', 6.2, 'fill="#586a5c"');
+    }
 
     if (house.firstFloorRight !== 'terrace') {
-      s += wording(z.f1Bed3.x + z.f1Bed3.w * .58, z.f1Bed3.y + 98, 'Front Bedroom · 13′ × 10′', 6.4, 'fill="#30483b" font-weight="650"');
-      s += wording(z.f1Bed3.x + z.f1Bed3.w * .58, z.f1Bed3.y + 107.5, '(No Balcony)', 5.4, 'fill="#586a5c"');
+      if (noInteriors) {
+        s += wording(z.f1Bed3.x + z.f1Bed3.w / 2, z.f1Bed3.y + z.f1Bed3.h * .5 - 5, 'Front Bedroom', 8.4, 'fill="#30483b" font-weight="650"');
+        s += wording(z.f1Bed3.x + z.f1Bed3.w / 2, z.f1Bed3.y + z.f1Bed3.h * .5 + 6, '13′ × 10′ · 130 sq ft', 6.0, 'fill="#586a5c"');
+        s += wording(z.f1Bed3.x + z.f1Bed3.w / 2, z.f1Bed3.y + z.f1Bed3.h * .5 + 15.5, '(No Balcony)', 5.2, 'fill="#586a5c"');
+      } else {
+        s += wording(z.f1Bed3.x + z.f1Bed3.w * .58, z.f1Bed3.y + 98, 'Front Bedroom · 13′ × 10′', 6.4, 'fill="#30483b" font-weight="650"');
+        s += wording(z.f1Bed3.x + z.f1Bed3.w * .58, z.f1Bed3.y + 107.5, '(No Balcony)', 5.4, 'fill="#586a5c"');
+      }
     } else {
       s += wording(z.f1Bed3.x + z.f1Bed3.w / 2, z.f1Bed3.y + 52, 'Open Front Terrace', 8.8, 'fill="#334d3e" font-weight="650"');
       s += wording(z.f1Bed3.x + z.f1Bed3.w / 2, z.f1Bed3.y + 64, '13′ × 10′ · Over Bed 2', 6.2, 'fill="#52685a"');
@@ -1270,7 +1313,7 @@ function houseSvgParts(floor, printOnly = false) {
   // 8. Openings, Doors, Windows & Interactive Items
   if (floor === 'ground') {
     const resDoorY = Math.min(g.upperLeftH - 28, Math.max(g.reservoirY + 2, g.upperLeftH - 28));
-    s += houseBathArt(z.bath1, false) + houseBathArt(z.bath2, true);
+    if (!noInteriors) s += houseBathArt(z.bath1, false) + houseBathArt(z.bath2, true);
     s += houseSwingDoor(0, Math.min(82, g.reservoirY - 34), 26, 0, 1, 1, 0);
     s += houseSwingDoor(36, g.reservoirY, 22, -1, 0, 0, -1);
     s += houseSwingDoor(g.utilityW, resDoorY, 26, 0, 1, -1, 0);
@@ -1319,11 +1362,13 @@ function houseSvgParts(floor, printOnly = false) {
     }
     s += houseDoubleDoor('mainDoor', g.totalW, my, mw, 1, 0, 0, 1, 'Main Entry', houseSelected === 'mainDoor');
 
-    const activeGround = houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (showSite && g.frontYardW >= 24)));
-    for (const id of activeGround) {
-      if (id !== houseSelected) s += groundFurnSvg(id, g);
+    if (!noInteriors) {
+      const activeGround = houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (showSite && g.frontYardW >= 24)));
+      for (const id of activeGround) {
+        if (id !== houseSelected) s += groundFurnSvg(id, g);
+      }
+      if (activeGround.includes(houseSelected)) s += groundFurnSvg(houseSelected, g);
     }
-    if (activeGround.includes(houseSelected)) s += groundFurnSvg(houseSelected, g);
   } else {
     const rightIsBed3 = house.firstFloorRight !== 'terrace';
     const bathsBuilt = house.firstFloorBaths !== 'terrace';
@@ -1336,7 +1381,7 @@ function houseSvgParts(floor, printOnly = false) {
     // Family Living door from Open Hall + TV console on north wall + bottom window
     const livDoorY = HOUSE_RIGHT.topH + Math.min(28, Math.max(6, (g.f1UpperLeftH - HOUSE_RIGHT.topH - 30) / 2));
     s += houseSwingDoor(g.leftW, livDoorY, 30, 0, 1, 1, 0);
-    s += rect(z.f1Living.x + 48, z.f1Living.y + 1, 52, 4, '#51635c', '#2c413a', .6, .8);
+    if (!noInteriors) s += rect(z.f1Living.x + 48, z.f1Living.y + 1, 52, 4, '#51635c', '#2c413a', .6, .8);
     s += houseWin(z.f1Living.x + 46, g.totalH, z.f1Living.x + 108, g.totalH, 0, -1);
 
     // 1st-floor Front Bedroom (no balcony) or Terrace doors/windows
@@ -1350,10 +1395,12 @@ function houseSvgParts(floor, printOnly = false) {
 
     // 1st-floor Bathrooms or Terrace access
     if (bathsBuilt) {
-      s += houseBathArt(z.f1Bath2, true);
-      // Linen / utility shelves inside f1Bath1
-      s += rect(z.f1Bath1.x + 4, z.f1Bath1.y + 4, 14, z.f1Bath1.h - 8, '#ded4be', '#7b6e56', .65, 1);
-      s += rect(z.f1Bath1.x + 22, z.f1Bath1.y + z.f1Bath1.h - 16, Math.max(18, z.f1Bath1.w - 38), 12, '#e8e0cc', '#7b6e56', .6, 1);
+      if (!noInteriors) {
+        s += houseBathArt(z.f1Bath2, true);
+        // Linen / utility shelves inside f1Bath1
+        s += rect(z.f1Bath1.x + 4, z.f1Bath1.y + 4, 14, z.f1Bath1.h - 8, '#ded4be', '#7b6e56', .65, 1);
+        s += rect(z.f1Bath1.x + 22, z.f1Bath1.y + z.f1Bath1.h - 16, Math.max(18, z.f1Bath1.w - 38), 12, '#e8e0cc', '#7b6e56', .6, 1);
+      }
       const b2Start = Math.max(g.blueX, g.utilityW + g.bath1W);
       if (g.leftW - b2Start >= 24) {
         const b2Span = Math.min(28, g.leftW - b2Start - 4);
@@ -1376,7 +1423,7 @@ function houseSvgParts(floor, printOnly = false) {
     s += rect(-1.9, -1.9, ROOM.w + 3.8, ROOM.h + 3.8, '#35483e', 'none', 0, .2);
     s += rect(0, 0, ROOM.w, ROOM.h, '#f5f3e9');
     if (grid) s += rect(0, 0, ROOM.w, ROOM.h, 'url(#grid)');
-    s += bedroomInteriorLayers(false, false, false);
+    s += bedroomInteriorLayers(false, false, false, noInteriors);
     s += balconySvg();
     s += '</g></g>';
     if (houseSelected === 'newBedroom') {
@@ -1384,13 +1431,15 @@ function houseSvgParts(floor, printOnly = false) {
     }
     s += '</g>';
 
-    const f1ActiveKeys = ['f1LivingSofa'];
-    if (house.firstFloorLounge === 'lounge') f1ActiveKeys.push('f1Lounge');
-    if (rightIsBed3) f1ActiveKeys.push('f1Bed3', 'f1Bed3Ward');
-    for (const id of f1ActiveKeys) {
-      if (id !== houseSelected) s += groundFurnSvg(id, g);
+    if (!noInteriors) {
+      const f1ActiveKeys = ['f1LivingSofa'];
+      if (house.firstFloorLounge === 'lounge') f1ActiveKeys.push('f1Lounge');
+      if (rightIsBed3) f1ActiveKeys.push('f1Bed3', 'f1Bed3Ward');
+      for (const id of f1ActiveKeys) {
+        if (id !== houseSelected) s += groundFurnSvg(id, g);
+      }
+      if (f1ActiveKeys.includes(houseSelected)) s += groundFurnSvg(houseSelected, g);
     }
-    if (f1ActiveKeys.includes(houseSelected)) s += groundFurnSvg(houseSelected, g);
   }
 
   // 9. Exterior Dimensions & Scale Bar
@@ -1495,8 +1544,8 @@ function houseSvgParts(floor, printOnly = false) {
   return { vb, inner: s };
 }
 
-function houseSvgString(floor, printOnly = false) {
-  const { vb, inner } = houseSvgParts(floor, printOnly);
+function houseSvgString(floor, printOnly = false, noInteriors = typeof municipalityMode !== 'undefined' && municipalityMode) {
+  const { vb, inner } = houseSvgParts(floor, printOnly, noInteriors);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}">${inner}</svg>`;
 }
 
@@ -1829,8 +1878,13 @@ function balconySvg(){
   s+=wording(cx,77.5,'3′ × 9′ 6″',2.95,'fill="#566e5c"');
   return s+'</g>';
 }
-function bedroomInteriorLayers(ceiling=false,showDims=false,interactive=true){
+function bedroomInteriorLayers(ceiling=false,showDims=false,interactive=true,noInteriors=typeof municipalityMode!=='undefined'&&municipalityMode){
   let s='';
+  if(noInteriors&&!ceiling){
+    s+=[...windows,...doors].map(id=>openingSvg(id,interactive)).join('');
+    s+='<g pointer-events="none">'+wording(ROOM.w/2,ROOM.h*.42,'Master Bedroom',7.4,'fill="#30483b" font-weight="650"')+wording(ROOM.w/2,ROOM.h*.42+10.5,'16′ × 9′ 6″ · 152 sq ft',5.6,'fill="#586a5c"')+'</g>';
+    return s;
+  }
   if(ceiling)s+='<g pointer-events="none" opacity=".48">';
   s+=[...windows,...doors].map(id=>openingSvg(id,interactive)).join('');
   if(ceiling)s+='</g><g opacity=".15" pointer-events="none">';
@@ -1843,7 +1897,7 @@ function bedroomInteriorLayers(ceiling=false,showDims=false,interactive=true){
   if(ceiling)s+='</g>'+ceilingSvg(showDims);
   return s;
 }
-function renderDrawing(a,ceiling=ceilingView,printOnly=false,showDims=dimensions){
+function renderDrawing(a,ceiling=ceilingView,printOnly=false,showDims=dimensions,noInteriors=typeof municipalityMode!=='undefined'&&municipalityMode){
   if(!printOnly&&(view==='ground'||view==='first')){renderHouse(view);return;}
   const margin={top:25,right:BALCONY.depth+13,bottom:23,left:20};
   for(const id of doors){const o=state[id];if(o.swing==='out')margin[o.wall]=Math.max(margin[o.wall],o.span+5);}
@@ -1858,8 +1912,8 @@ function renderDrawing(a,ceiling=ceilingView,printOnly=false,showDims=dimensions
   s+=dimensionLine(0,-8,W,-8,'16′ 0″')+dimensionLine(bx,-8,edge,-8,'3′ 0″')+dimensionLine(-9,0,-9,H,'9′ 6″',true);
   s+=wording(W/2,-16,'EXTERIOR WALL',2.65,'fill="#546e5c" letter-spacing=".55" font-weight="650"');
   s+=wording(W/2,H+8,'INTERIOR WALL',2.65,'fill="#546e5c" letter-spacing=".55" font-weight="650"');
-  s+=bedroomInteriorLayers(ceiling,showDims,true);
-  if(showDims&&!ceiling){
+  s+=bedroomInteriorLayers(ceiling,showDims,!noInteriors,noInteriors);
+  if(showDims&&!ceiling&&!noInteriors){
     const gs=printOnly||selected==='bed'?a.bed:selected==='wardrobe'?[a.closet]:selected==='vanity'?[a.vanity]:selected==='desk'?a.chairs:selected.startsWith('chair')?[a.chairs[selected==='chair1'?0:1]]:[];
     s+='<g pointer-events="none">'+gs.map(gapSvg).join('')+'</g>';
   }
@@ -2072,17 +2126,32 @@ function ceilingMetrics(){
   $('alerts').hidden=!g.issues.length;
   $('alerts').innerHTML=g.issues.length?'<ul>'+g.issues.map(s=>'<li>'+s+'</li>').join('')+'</ul>':'';
 }
-function preparePrint(){
+function preparePrint(mode='full'){
   const a=analyze(),f=state.fan,g=fanGeometry(),hg=houseGeometry();
+  const isMuni=mode==='muni';
+  const noInt=isMuni||municipalityMode;
   const wallsAt=id=>`${label(id)} · ${ft(state[id].span)} wide, ${ft(state[id].offset)} from ${tangent(state[id].wall)[0]?'left':'top'} on ${state[id].wall} wall.`;
   const size=id=>`${ft(state[id].w)} × ${ft(state[id].h)}`;
   const houseSheet=(title,sub,svg,content,foot)=>`<section class="print-sheet"><header><h1>${title}</h1><p>${sub}</p></header><div class="print-grid">${svg}<aside>${content}</aside></div><footer>${foot}</footer></section>`;
   const sheet=(title,ceiling,content,foot)=>`<section class="print-sheet"><header><h1>${title}</h1><p>First floor · 16′ × 9′ 6″ bedroom</p></header><div class="print-grid">${renderDrawing(a,ceiling,true,true)}<aside>${content}</aside></div><footer>${foot}</footer></section>`;
 
-  const groundNotes=`<h2>Plot &amp; measured right wing</h2><p>Plot · ${ft(hg.site.plotW)} × ${ft(hg.site.plotH)} (${ft(hg.backGardenW)} back garden, ${ft(hg.frontYardW)} front bike yard, ${ft(hg.northLaneW)} usable N lane, ${ft(hg.southDrainW)} S drainage lane)<br>Kitchen · 7′ × 9′ 6″<br>TV / Living + 4×7 bed + 2 chairs · 13′ × 9′ 6″<br>Veranda (main entry) · 6′ × 9′ 6″<br>Bedroom 1 · 13′ × 10′<br>Bedroom 2 · 13′ × 10′</p>`
-    +`<h2>Left wing &amp; utilities</h2><p>Tin shed utility &amp; reservoir · ${ft(hg.utilityW)} × 19′ 6″ (ground only)<br>Stair flight · ${ft(hg.stairW)} wide hanging (${hg.stairMetrics.risers} risers)<br>Dining + open passage · ${ft(hg.diningW+hg.blueW)} × ${ft(hg.upperLeftH)}<br>Ground bathrooms · ${ft(hg.bath1W)} &amp; ${ft(hg.bath2W)} × ${ft(hg.bathH)} (washbasin ceiling overhang ${ft(hg.stairInset)})</p>`;
-  const firstNotes=`<h2>1st-floor build</h2><p>Master bedroom · 16′ × 9′ 6″ (over TV room + 3′ veranda)<br>Front balcony · 3′ × 9′ 6″<br>${house.firstFloorLounge==='lounge'?'Upper study / pantry':'Open stair passage'} · 7′ × 9′ 6″<br>Family living lounge · 13′ × 10′ (over Bed 1)<br>${house.firstFloorRight!=='terrace'?'Front bedroom (no balcony) · 13′ × 10′':'Open front terrace · 13′ × 10′'}<br>${house.firstFloorBaths!=='terrace'?`1st-floor bath + utility · ${ft(hg.coreW)} × ${ft(hg.f1BathH)}`:`Terrace over baths · ${ft(hg.coreW)} × ${ft(hg.f1BathH)}`}</p>`
+  const groundNotes=`<h2>Plot &amp; measured right wing</h2><p>Plot · ${ft(hg.site.plotW)} × ${ft(hg.site.plotH)} (${ft(hg.backGardenW)} back garden, ${ft(hg.frontYardW)} front yard, ${ft(hg.northLaneW)} usable N lane, ${ft(hg.southDrainW)} S drainage lane)<br>Kitchen · 7′ × 9′ 6″ (66.5 sq ft)<br>TV / Living Room · 13′ × 9′ 6″ (123.5 sq ft)<br>Veranda (main entry) · 6′ × 9′ 6″ (57 sq ft)<br>Bedroom 1 · 13′ × 10′ (130 sq ft)<br>Bedroom 2 · 13′ × 10′ (130 sq ft)</p>`
+    +`<h2>Left wing &amp; utilities</h2><p>Tin shed utility &amp; reservoir · ${ft(hg.utilityW)} × 19′ 6″ (117 sq ft, ground only)<br>Stair flight · ${ft(hg.stairW)} wide hanging (${hg.stairMetrics.risers} risers)<br>Dining + open passage · ${ft(hg.diningW+hg.blueW)} × ${ft(hg.upperLeftH)}<br>Ground bathrooms · ${ft(hg.bath1W)} &amp; ${ft(hg.bath2W)} × ${ft(hg.bathH)} (35 sq ft each)</p>`;
+  const firstNotes=`<h2>1st-floor build</h2><p>Master bedroom · 16′ × 9′ 6″ (152 sq ft)<br>Front balcony · 3′ × 9′ 6″ (28.5 sq ft)<br>${house.firstFloorLounge==='lounge'?'Upper study / pantry':'Open stair passage'} · 7′ × 9′ 6″ (66.5 sq ft)<br>Family living lounge · 13′ × 10′ (130 sq ft)<br>${house.firstFloorRight!=='terrace'?'Front bedroom (no balcony) · 13′ × 10′ (130 sq ft)':'Open front terrace · 13′ × 10′'}<br>${house.firstFloorBaths!=='terrace'?`1st-floor bath + utility · ${ft(hg.coreW)} × ${ft(hg.f1BathH)} (84 sq ft)`:`Terrace over baths · ${ft(hg.coreW)} × ${ft(hg.f1BathH)}`}</p>`
     +`<h2>Stairs &amp; open hall</h2><p>Open landing hall (${ft(hg.blueW)} × ${ft(hg.f1UpperLeftH)}) stays wall-free and connected to the U-wrap stairs. Far-left tin shed has no 1st-floor slab.</p>`;
+
+  const plotSqFt=Math.round((hg.site.plotW*hg.site.plotH)/144),groundCov=Math.round((hg.totalW*hg.totalH)/144);
+  const f1Built=+(ROOM.w*ROOM.h/144+84*114/144+hg.coreW*hg.f1UpperLeftH/144+156*120/144+(house.firstFloorRight!=='terrace'?130:0)+(house.firstFloorBaths!=='terrace'?hg.coreW*hg.f1BathH/144:0)).toFixed(1);
+  const f1Balc=+(BALCONY.depth*ROOM.h/144).toFixed(1),f1Slab=+(f1Built+f1Balc).toFixed(1);
+  const muniAreaBlock=`<h2>Area Statement (Kamarhati Municipality)</h2><p>Plot Area · ${ft(hg.site.plotW)} × ${ft(hg.site.plotH)} = <strong>${plotSqFt} sq ft</strong><br>Ground Coverage (incl. Tin Shed) · <strong>${groundCov} sq ft</strong> (${(groundCov*100/plotSqFt).toFixed(1)}%)<br>Ground Concrete Slab · 40′ × 19′ 6″ = <strong>780 sq ft</strong><br>Ground Tin Shed (No Slab) · 6′ × 19′ 6″ = <strong>117 sq ft</strong><br>Proposed 1st-Floor Indoor/Stairs · <strong>${f1Built} sq ft</strong><br>Proposed 1st-Floor Front Balcony · <strong>${f1Balc} sq ft</strong><br>Total Proposed 1st-Floor Slab · <strong>${f1Slab} sq ft</strong><br>Total G+1 Built-Up (incl. Tin) · <strong>${+(groundCov+f1Slab).toFixed(1)} sq ft</strong> (FAR ${((groundCov+f1Slab)/plotSqFt).toFixed(2)})</p>`
+    +`<h2>Site Setbacks</h2><p>Front (East) · ${ft(hg.frontYardW)} | Rear (West) · ${ft(hg.backGardenW)}<br>North Side Lane · ${ft(hg.northLaneW)} | South Drain/Pipe · ${ft(hg.southDrainW)}</p>`;
+
+  if(isMuni){
+    $('printPlans').innerHTML=
+      houseSheet('Ground Floor Plan — Municipal Sanction (No Interiors)',`Plot ${ft(hg.site.plotW)} × ${ft(hg.site.plotH)} · Existing Ground Building ${ft(hg.totalW)} × 19′ 6″`,houseSvgString('ground',true,true),groundNotes+muniAreaBlock,'Architectural submission sheet without movable interiors. Verify plinth height, site boundaries, drainage slopes & ground 10″ brick pillars with Licensed Building Surveyor (LBS).')+
+      houseSheet('First Floor Proposed Plan — Municipal Sanction (No Interiors)',`Proposed 1st Floor ${f1Slab} sq ft Concrete Slab over Existing 40′ × 19′ 6″ Core`,houseSvgString('first',true,true),firstNotes+muniAreaBlock,'Proposed G+1 expansion over ground 10″ load-bearing walls/pillars using light 5″ / 125 mm AAC walls. Verify transfer beam & Seismic Zone III/IV bands.');
+    return;
+  }
 
   let notes='<h2>Furniture</h2><p>'+['bed','desk','wardrobe','vanity'].map(id=>`${label(id)} · ${size(id)}`).join('<br>')+`<br>TV · ${fmt(state.tv.span)}″ cabinet width</p>`;
   notes+='<h2>Openings</h2><p>'+[...doors,...windows].map(wallsAt).join('<br>')+'</p>';
@@ -2091,14 +2160,15 @@ function preparePrint(){
   const ceilNotes=`<h2>Fan location</h2><p>One ${fmt(f.span)}″ fan. Center ${ft(f.x)} from the left wall and ${ft(f.y)} from the top exterior wall. Both dimensions use the finished inside faces.</p><h2>False ceiling &amp; lighting</h2><p>16″ perimeter band, concealed cove lighting and four proposed recessed lights. The center field spans 13′ 4″ × 6′ 10″.</p><h2>Blade clearance</h2><p>${ft(g.nearest)} to the nearest wall. ${g.coveGap>=0?ft(g.coveGap)+' to the inner edge of the cove.':'Blade sweep crosses the cove.'}</p>${g.issues.length?`<p>${g.issues.join(' ')}</p>`:''}`;
 
   $('printPlans').innerHTML=
-    houseSheet('Ground floor plan',`Overall ${ft(hg.totalW)} × 19′ 6″ · Existing home layout`,houseSvgString('ground',true),groundNotes,'Right wing (26′ × 19′ 6″) reflects user measurements. Stairs, dining, utility and entrance sizes are updated to latest site details.')+
-    houseSheet('First floor plan',`Concrete 1st-floor plan · Open hall & 16′ × 9′ 6″ suite`,houseSvgString('first',true),firstNotes,'New master bedroom (16′ × 9′ 6″) + 3′ balcony spans TV room + veranda. Verify cantilever/beam support and stair headroom on site.')+
+    houseSheet('Ground floor plan',`Overall ${ft(hg.totalW)} × 19′ 6″ · Existing home layout`,houseSvgString('ground',true,noInt),groundNotes,'Right wing (26′ × 19′ 6″) reflects user measurements. Stairs, dining, utility and entrance sizes are updated to latest site details.')+
+    houseSheet('First floor plan',`Concrete 1st-floor plan · Open hall & 16′ × 9′ 6″ suite`,houseSvgString('first',true,noInt),firstNotes,'New master bedroom (16′ × 9′ 6″) + 3′ balcony spans TV room + veranda. Verify cantilever/beam support and stair headroom on site.')+
     sheet('Bedroom & balcony',false,notes,'152 sq ft indoors · 28.5 sq ft balcony. Opening widths and offsets are provisional. Both sheets use the same plan orientation.')+
     sheet('Ceiling & lighting',true,ceilNotes,'Confirm slab height, ceiling drop, fan-rated support and the selected fan’s mounting clearances before installation.')+
     printInterior();
 }
-window.addEventListener('beforeprint',preparePrint);
-$('print').onclick=()=>{preparePrint();window.print();};
+window.addEventListener('beforeprint',()=>{if(!$('printPlans').innerHTML)preparePrint('full');});
+$('print').onclick=()=>{preparePrint('full');window.print();};
+$('printMuni').onclick=()=>{preparePrint('muni');window.print();};
 
 'use strict';
 
@@ -2361,8 +2431,8 @@ function addFurn3D(b, x, y, w, h, zBase, id, fullObj) {
     return;
   }
   if (id === 'reservoir') {
-    b.addBox(x, y, zBase, w, h * 0.55, 36, '#9ac1cc', '#cbe0e4');
-    b.addBox(x, y + h * 0.58, zBase, w, h * 0.40, 28, '#dce9ec', '#eef6f8');
+    b.addBox(x, y + 1, zBase, w, h * 0.40, 28, '#dce9ec', '#eef6f8');
+    b.addBox(x, y + h * 0.43, zBase, w, h * 0.56, 36, '#9ac1cc', '#cbe0e4');
     return;
   }
   if (id === 'bikeShed') {
@@ -2412,6 +2482,7 @@ function buildHouse3DScene(opts = view3dOpts) {
   const wh = opts.cutWalls ? 46 : fh;
   const showG = opts.floors === 'both' || opts.floors === 'ground';
   const show1 = opts.floors === 'both' || opts.floors === 'first';
+  const noInt = opts.noInteriors ?? (typeof municipalityMode !== 'undefined' && municipalityMode);
   const bedX0 = g.leftW + HOUSE_RIGHT.kitchenW;
   const bedRightX = bedX0 + ROOM.w;
 
@@ -2528,15 +2599,17 @@ function buildHouse3DScene(opts = view3dOpts) {
       b.addBox(g.utilityW, g.slabEdgeY, fh - 5, g.stairW + g.diningW, g.stairInset, 5, '#dcd9cd', '#efece2');
     }
 
-    b.setGroup('Ground_Furniture_And_AC');
-    for (const fid of houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (house.showSite !== false && g.frontYardW >= 24)))) {
-      const bf = groundFurnBounds(fid, g);
-      addFurn3D(b, bf.x, bf.y, bf.w, bf.h, 0, fid, house.furn[fid]);
+    if (!noInt) {
+      b.setGroup('Ground_Furniture_And_AC');
+      for (const fid of houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (house.showSite !== false && g.frontYardW >= 24)))) {
+        const bf = groundFurnBounds(fid, g);
+        addFurn3D(b, bf.x, bf.y, bf.w, bf.h, 0, fid, house.furn[fid]);
+      }
+      b.addBox(z.bath1.x + 4, z.bath1.y + 4, 0, 20, 20, 2, '#d5e6ea');
+      b.addBox(z.bath2.x + 4, z.bath2.y + 4, 0, 20, 20, 2, '#d5e6ea');
+      b.addBox(z.bath1.x + 4, z.bath1.y + z.bath1.h - 22, 0, 12, 16, 16, '#f6f9f9');
+      b.addBox(z.bath2.x + z.bath2.w - 16, z.bath2.y + z.bath2.h - 22, 0, 12, 16, 16, '#f6f9f9');
     }
-    b.addBox(z.bath1.x + 4, z.bath1.y + 4, 0, 20, 20, 2, '#d5e6ea');
-    b.addBox(z.bath2.x + 4, z.bath2.y + 4, 0, 20, 20, 2, '#d5e6ea');
-    b.addBox(z.bath1.x + 4, z.bath1.y + z.bath1.h - 22, 0, 12, 16, 16, '#f6f9f9');
-    b.addBox(z.bath2.x + z.bath2.w - 16, z.bath2.y + z.bath2.h - 22, 0, 12, 16, 16, '#f6f9f9');
 
     b.setGroup('Staircase_U_Wrap');
     const st = g.stairs, sm = g.stairMetrics;
@@ -2661,33 +2734,35 @@ function buildHouse3DScene(opts = view3dOpts) {
       b.addBox(g.utilityW, g.f1UpperLeftH - 2, z1, g.coreW, 2, 36, '#90a695', '#526b57');
     }
 
-    b.setGroup('First_Floor_Master_Suite');
-    for (const fid of ['bed', 'desk', 'chair1', 'chair2', 'wardrobe', 'vanity']) {
-      const it = state[fid], br = bounds(it);
-      addFurn3D(b, bedX0 + br.x, br.y, br.w, br.h, z1, fid, it);
-    }
-    const tv = state.tv;
-    b.addBox(bedX0 + tv.offset, ROOM.h - tv.depth - 2, z1 + (opts.cutWalls ? 20 : 38), tv.span, 2.5, opts.cutWalls ? 22 : 28, '#26342f', '#384b44');
-    const ac = state.ac;
-    b.addBox(bedX0 + ac.offset, 0, z1 + (opts.cutWalls ? 36 : 88), ac.span, ac.depth, 10, '#d7e6ea', '#eef5f7');
-    if (!opts.cutWalls) {
-      b.addBox(bedX0 + state.fan.x - 2.5, state.fan.y - 2.5, z1 + wh - 16, 5, 5, 16, '#365040');
-      b.addBox(bedX0 + state.fan.x - state.fan.span / 2, state.fan.y - 2.2, z1 + wh - 17, state.fan.span, 4.4, 1.2, '#69806c');
-    }
+    if (!noInt) {
+      b.setGroup('First_Floor_Master_Suite');
+      for (const fid of ['bed', 'desk', 'chair1', 'chair2', 'wardrobe', 'vanity']) {
+        const it = state[fid], br = bounds(it);
+        addFurn3D(b, bedX0 + br.x, br.y, br.w, br.h, z1, fid, it);
+      }
+      const tv = state.tv;
+      b.addBox(bedX0 + tv.offset, ROOM.h - tv.depth - 2, z1 + (opts.cutWalls ? 20 : 38), tv.span, 2.5, opts.cutWalls ? 22 : 28, '#26342f', '#384b44');
+      const ac = state.ac;
+      b.addBox(bedX0 + ac.offset, 0, z1 + (opts.cutWalls ? 36 : 88), ac.span, ac.depth, 10, '#d7e6ea', '#eef5f7');
+      if (!opts.cutWalls) {
+        b.addBox(bedX0 + state.fan.x - 2.5, state.fan.y - 2.5, z1 + wh - 16, 5, 5, 16, '#365040');
+        b.addBox(bedX0 + state.fan.x - state.fan.span / 2, state.fan.y - 2.2, z1 + wh - 17, state.fan.span, 4.4, 1.2, '#69806c');
+      }
 
-    b.setGroup('First_Floor_Other_Rooms');
-    const f1Keys = ['f1LivingSofa'];
-    if (house.firstFloorLounge === 'lounge') f1Keys.push('f1Lounge');
-    if (rightIsBed3) f1Keys.push('f1Bed3', 'f1Bed3Ward');
-    for (const fid of f1Keys) {
-      const bf = groundFurnBounds(fid, g);
-      addFurn3D(b, bf.x, bf.y, bf.w, bf.h, z1, fid, house.furn[fid]);
-    }
-    b.addBox(z.f1Living.x + 48, z.f1Living.y + 3, z1 + (opts.cutWalls ? 18 : 36), 52, 2.5, opts.cutWalls ? 22 : 28, '#283631');
-    if (bathsBuilt) {
-      b.addBox(z.f1Bath2.x + 4, z.f1Bath2.y + 4, z1, 20, 20, 2, '#d5e6ea');
-      b.addBox(z.f1Bath2.x + z.f1Bath2.w - 16, z.f1Bath2.y + z.f1Bath2.h - 22, z1, 12, 16, 16, '#f6f9f9');
-      b.addBox(z.f1Bath1.x + 4, z.f1Bath1.y + 4, z1, 14, z.f1Bath1.h - 8, opts.cutWalls ? 42 : 72, '#ded4be', '#e8e0cc');
+      b.setGroup('First_Floor_Other_Rooms');
+      const f1Keys = ['f1LivingSofa'];
+      if (house.firstFloorLounge === 'lounge') f1Keys.push('f1Lounge');
+      if (rightIsBed3) f1Keys.push('f1Bed3', 'f1Bed3Ward');
+      for (const fid of f1Keys) {
+        const bf = groundFurnBounds(fid, g);
+        addFurn3D(b, bf.x, bf.y, bf.w, bf.h, z1, fid, house.furn[fid]);
+      }
+      b.addBox(z.f1Living.x + 48, z.f1Living.y + 3, z1 + (opts.cutWalls ? 18 : 36), 52, 2.5, opts.cutWalls ? 22 : 28, '#283631');
+      if (bathsBuilt) {
+        b.addBox(z.f1Bath2.x + 4, z.f1Bath2.y + 4, z1, 20, 20, 2, '#d5e6ea');
+        b.addBox(z.f1Bath2.x + z.f1Bath2.w - 16, z.f1Bath2.y + z.f1Bath2.h - 22, z1, 12, 16, 16, '#f6f9f9');
+        b.addBox(z.f1Bath1.x + 4, z.f1Bath1.y + 4, z1, 14, z.f1Bath1.h - 8, opts.cutWalls ? 42 : 72, '#ded4be', '#e8e0cc');
+      }
     }
 
     if (opts.showRoof) {
@@ -2704,7 +2779,7 @@ function buildHouse3DScene(opts = view3dOpts) {
 }
 
 function buildHouseObj() {
-  const scene = buildHouse3DScene({ ...view3dOpts, floors: 'both', tinRoof: true, cutWalls: false });
+  const scene = buildHouse3DScene({ ...view3dOpts, floors: 'both', tinRoof: true, cutWalls: false, noInteriors: false });
   const SCALE_M = 0.0254;
   const cx = scene.cx, cy = scene.cy;
   const out = [
@@ -2800,7 +2875,7 @@ function renderHouse3D() {
   const ph = Math.max(240, Math.round(rectBox.height * dpr));
   if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
 
-  const cacheKey = JSON.stringify({ house, state, f: view3dOpts.floors, r: view3dOpts.showRoof, t: view3dOpts.tinRoof, c: view3dOpts.cutWalls });
+  const cacheKey = JSON.stringify({ house, state, f: view3dOpts.floors, r: view3dOpts.showRoof, t: view3dOpts.tinRoof, c: view3dOpts.cutWalls, ni: typeof municipalityMode !== 'undefined' && municipalityMode });
   if (!view3dBuffers || view3dLastKey !== cacheKey) {
     const scene = buildHouse3DScene(view3dOpts);
     view3dBuffers = {
@@ -3219,7 +3294,12 @@ function refresh(){
   $('ceilingTab').setAttribute('aria-pressed',view==='ceiling');
   $('view3dTab').setAttribute('aria-pressed',view==='view3d');
   $('costTab').setAttribute('aria-pressed',view==='costs');
-  $('boardTools').hidden=!is2D;
+  const showTools=is2D||view==='view3d';
+  $('boardTools').hidden=!showTools;
+  $('gridToggle').hidden=!is2D;
+  $('dimToggle').hidden=!is2D;
+  $('muniToggle').hidden=view==='ceiling'||view==='costs';
+  $('downloadMuniSvg').hidden=!is2D||ceilingView;
   $('boardFootnote').innerHTML=view==='view3d'?`${svgIcon('move')}Drag to orbit · Scroll to zoom · Shift+drag to pan`:view==='costs'?`${svgIcon('sliders')}Adjust scope, tier & wall type on the right`:`${svgIcon('move')}Drag to move · Select to edit`;
   $('metricsTitle').textContent=view==='view3d'?'3D model summary':view==='costs'?'1st-floor budget summary (INR)':isHouseView()?(view==='ground'?'Ground floor metrics':'1st floor metrics'):(ceilingView?'Ceiling dimensions':'Live clearances');
   $('dimsLabel').textContent=isHouseView()||ceilingView?'Dimensions':'Clearances';
@@ -3234,6 +3314,7 @@ function refresh(){
   $('undo').disabled=!past.length;$('redo').disabled=!future.length;
   $('gridToggle').setAttribute('aria-pressed',grid);
   $('dimToggle').setAttribute('aria-pressed',dimensions);
+  $('muniToggle').setAttribute('aria-pressed',municipalityMode);
 }
 function change(action){const before=snapshot();action();record(before);refresh();}
 function undoRedo(reverse){
@@ -3262,6 +3343,14 @@ function announce(text){$('announcement').textContent=text;}
 $('undo').onclick=()=>undoRedo(false);$('redo').onclick=()=>undoRedo(true);
 $('gridToggle').onclick=()=>{grid=!grid;save();refresh();};
 $('dimToggle').onclick=()=>{dimensions=!dimensions;save();refresh();};
+$('muniToggle').onclick=()=>{municipalityMode=!municipalityMode;save();refresh();announce(municipalityMode?'Municipality structural mode enabled: movable interiors hidden.':'Full interior layout restored.');};
+$('downloadMuniSvg').onclick=()=>{
+  const isHouse=isHouseView();
+  const svg=isHouse?houseSvgString(view,false,true):renderDrawing(analyze(),false,true,dimensions,true);
+  const name=view==='ground'?'Ground floor plan - Municipality (no interiors).svg':view==='first'?'First floor plan - Municipality (no interiors).svg':'Master bedroom - Municipality (no interiors).svg';
+  downloadBlob(name,svg,'image/svg+xml;charset=utf-8');
+  announce('Downloaded '+name+' without interiors.');
+};
 $('inspector').addEventListener('change',e=>{
   if(view==='view3d'){
     if(e.target.id==='v3dFloors')view3dOpts.floors=e.target.value;
@@ -3458,7 +3547,7 @@ window.addEventListener('keydown',e=>{
 });
 $('download').onclick=()=>{
   const doc=document.documentElement.cloneNode(true);
-  doc.querySelector('#embedded').textContent=JSON.stringify({edition:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),items:state,house,selected:ceilingView?lastFloor:selected,houseSelected,grid,dimensions,ceilingView,view,scene:activeScene});
+  doc.querySelector('#embedded').textContent=JSON.stringify({edition:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),items:state,house,selected:ceilingView?lastFloor:selected,houseSelected,grid,dimensions,municipalityMode,ceilingView,view,scene:activeScene});
   doc.querySelector('#printPlans').innerHTML='';
   doc.querySelector('#drawing').innerHTML='';
   doc.querySelector('#costSheet').innerHTML='';

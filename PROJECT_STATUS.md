@@ -31,6 +31,9 @@
    - Built zero-dependency offline WebGL 3D architectural viewer ([Source/house3d.js](Source/house3d.js)) synced live to all 2D plan edits, with cutaway dollhouse/full-height toggle, orbit/zoom/pan, camera presets, and `.obj` download matching [Handoff/House ground and first floor - 3D.obj](Handoff/House%20ground%20and%20first%20floor%20-%203D.obj).
    - Built live interactive INR BOQ tab ([Source/costs.js](Source/costs.js)) with Economy/Standard/Premium finish tiers, AAC vs Clay Brick toggle, staircase/appliances/starter-furniture switches, contingency %, and `.csv` export matching [Handoff/First floor cost estimate - INR.csv](Handoff/First%20floor%20cost%20estimate%20-%20INR.csv).
    - Stretched the webpage layout edge-to-edge (`width: 100%`) with larger default canvas heights (`62–65vh`, up to `780px`) so 2D plans, 3D model, cost sheet, and wall elevations fill wide screens generously.
+5. **Reversed Wash / Reservoir & Municipality Submission (No Interiors) Export:**
+   - Swapped **Wash** (`twin wash sinks`, inside at top) and **Reservoir** (`water reservoir tank + hatch`, bottom against south outer wall) across Ground Floor 2D SVG, 3D WebGL/OBJ model, and AC1024 DXF.
+   - Added interactive **`No Interiors`** toggle (hides movable interiors in Ground, 1st Floor, Bedroom, and 3D views while keeping walls, doors, windows, stairs, site setbacks, and centered room sq ft areas), **`Muni SVG`** download button, **`Print municipality plan`** (2-sheet Ground + 1st Floor PDF with Kamarhati Area Statement), plus pre-generated [Municipality Submission Plan (No Interiors).pdf](Municipality%20Submission%20Plan%20%28No%20Interiors%29.pdf), [Handoff/House ground and first floor - Municipality (no interiors).dxf](Handoff/House%20ground%20and%20first%20floor%20-%20Municipality%20%28no%20interiors%29.dxf), and Municipality SVGs.
 
 ---
 

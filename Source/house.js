@@ -430,23 +430,23 @@ function groundFurnArt(id, w, h) {
   }
 
   let s = rect(.4, .4, w - .8, h - .8, '#cbe0e4', '#4a6b73', .9, 1.5);
-  const resH = h * .56;
-  s += rect(2, 2, w - 4, resH - 3, '#b8d7df', '#587b83', .7, 1);
+  const sy = 2.5, sh = h * .40 - 2, bw = (w - 8) / 2;
+  for (const bx of [3, 5 + bw]) {
+    s += rect(bx, sy, bw, sh, '#eff6f7', '#56767e', .65, 1.5);
+    s += `<circle cx="${bx + bw / 2}" cy="${sy + sh * .46}" r="1.8" fill="#63838b"/>`;
+    s += line(bx + bw / 2, sy + sh - 1, bx + bw / 2, sy + sh - 4.5, '#466269', .95);
+  }
+  const resY = sy + sh + 2, resH = h - resY - 2;
+  s += rect(2, resY, w - 4, resH, '#b8d7df', '#587b83', .7, 1);
   for (let d = 6; d < w + resH; d += 7) {
-    const x1 = Math.max(2, d - resH + 3), y1 = Math.min(resH - 1, d);
-    const x2 = Math.min(w - 2, d), y2 = Math.max(2, d - w + 2);
+    const x1 = Math.max(2, d - resH), y1 = Math.min(resY + resH, resY + d);
+    const x2 = Math.min(w - 2, d), y2 = Math.max(resY, resY + d - w + 2);
     if (x2 > x1 && y1 > y2) s += line(x1, y1, x2, y2, '#88b2bd', .45);
   }
   const hs = Math.min(14, w * .34, resH * .55);
-  s += rect((w - hs) / 2, (resH - hs) / 2 + .5, hs, hs, '#e4f0f2', '#4c6d75', .7, 1);
-  s += line((w - hs) / 2, (resH - hs) / 2 + .5, (w + hs) / 2, (resH + hs) / 2 + .5, '#7e9ea6', .45);
-  s += line((w + hs) / 2, (resH - hs) / 2 + .5, (w - hs) / 2, (resH + hs) / 2 + .5, '#7e9ea6', .45);
-  const sy = resH + 1.5, sh = h - sy - 2.5, bw = (w - 8) / 2;
-  for (const bx of [3, 5 + bw]) {
-    s += rect(bx, sy, bw, sh, '#eff6f7', '#56767e', .65, 1.5);
-    s += `<circle cx="${bx + bw / 2}" cy="${sy + sh * .55}" r="1.8" fill="#63838b"/>`;
-    s += line(bx + bw / 2, sy + 1, bx + bw / 2, sy + 4.5, '#466269', .95);
-  }
+  s += rect((w - hs) / 2, resY + (resH - hs) / 2, hs, hs, '#e4f0f2', '#4c6d75', .7, 1);
+  s += line((w - hs) / 2, resY + (resH - hs) / 2, (w + hs) / 2, resY + (resH + hs) / 2, '#7e9ea6', .45);
+  s += line((w + hs) / 2, resY + (resH - hs) / 2, (w - hs) / 2, resY + (resH + hs) / 2, '#7e9ea6', .45);
   return s;
 }
 
@@ -488,14 +488,14 @@ function groundFurnSvg(id, g) {
   } else if (id === 'f1Bed3Ward') {
     s += `<g transform="translate(${cx} ${cy}) rotate(${o.r % 180 ? -90 : 0})">${wording(0, 0, 'Wardrobe', 5.2, 'fill="#5b4d37" font-weight="650"')}</g>`;
   } else if (id === 'reservoir') {
-    s += wording(cx, b.y + b.h * .28, 'Reservoir', 5.5, 'fill="#304e56" font-weight="650" stroke="#e1eff2" stroke-width="1.8" paint-order="stroke"');
-    s += wording(cx, b.y + b.h * .76, 'Wash', 5.2, 'fill="#38575f" font-weight="600"');
+    s += wording(cx, b.y + b.h * .22, 'Wash', 5.2, 'fill="#38575f" font-weight="600"');
+    s += wording(cx, b.y + b.h * .72, 'Reservoir', 5.5, 'fill="#304e56" font-weight="650" stroke="#e1eff2" stroke-width="1.8" paint-order="stroke"');
   }
   if (isSel) s += houseSelectBox(b.x, b.y, b.w, b.h);
   return s + '</g>';
 }
 
-function houseSvgParts(floor, printOnly = false) {
+function houseSvgParts(floor, printOnly = false, noInteriors = typeof municipalityMode !== 'undefined' && municipalityMode) {
   const g = houseGeometry();
   const z = g.zones;
   const st = g.site;
@@ -661,36 +661,68 @@ function houseSvgParts(floor, printOnly = false) {
   // 5. Room Floor Labels (under furniture)
   s += '<g pointer-events="none">';
   if (floor === 'ground') {
-    s += rect(4, 3, g.utilityW - 8, 10, '#f1f4f3', '#8c9ea1', .4, 1.5);
-    s += wording(g.utilityW / 2, 8, 'TIN SHED · GROUND ONLY', 4.7, 'fill="#42585c" font-weight="700"');
-    s += wording(g.utilityW / 2, g.reservoirY * .62, 'Utility /', 7.4, 'fill="#374d50" font-weight="650"');
-    s += wording(g.utilityW / 2, g.reservoirY * .62 + 9.5, 'Washing', 7.4, 'fill="#374d50" font-weight="650"');
-    s += wording(g.utilityW / 2, g.reservoirY * .62 + 18.5, `${ft(g.utilityW)} × ${ft(g.reservoirY)}`, 5.6, 'fill="#556b6e"');
-    s += wording(g.utilityW / 2, g.totalH - 5, 'NO CONCRETE CEILING', 4.3, 'fill="#4d6366" font-weight="650"');
+    if (noInteriors) {
+      s += rect(4, 3, g.utilityW - 8, 10, '#f1f4f3', '#8c9ea1', .4, 1.5);
+      s += wording(g.utilityW / 2, 8, 'TIN SHED · GROUND ONLY', 4.7, 'fill="#42585c" font-weight="700"');
+      s += wording(g.utilityW / 2, g.reservoirY * .48 - 4, 'Utility / Wash Area', 6.8, 'fill="#374d50" font-weight="650"');
+      s += wording(g.utilityW / 2, g.reservoirY * .48 + 5.5, `${ft(g.utilityW)} × ${ft(g.reservoirY)} · ${Math.round(g.utilityW * g.reservoirY / 144)} sq ft`, 5.2, 'fill="#556b6e"');
+      const resH = g.totalH - g.reservoirY;
+      s += wording(g.utilityW / 2, g.reservoirY + resH * .44 - 4, 'Reservoir & Wash', 6.4, 'fill="#374d50" font-weight="650"');
+      s += wording(g.utilityW / 2, g.reservoirY + resH * .44 + 5.5, `${ft(g.utilityW)} × ${ft(resH)} · ${Math.round(g.utilityW * resH / 144)} sq ft`, 5.1, 'fill="#556b6e"');
+      s += wording(g.utilityW / 2, g.totalH - 5, 'NO CONCRETE CEILING', 4.3, 'fill="#4d6366" font-weight="650"');
 
-    s += wording(g.diningX + g.diningW / 2, g.stairW + 8, 'Dining Pocket', 6.4, 'fill="#5b6658" font-weight="650"');
-    if (g.stairInset >= 6) {
-      s += wording(g.diningX + 17, g.slabEdgeY + 8.5, 'CEILING OVER', 3.7, 'fill="#586459" font-weight="650"');
-      s += wording(g.diningX + 17, g.slabEdgeY + 13.5, 'WASHBASIN', 3.7, 'fill="#586459" font-weight="650"');
+      s += wording(g.diningX + g.diningW / 2, g.stairW + 10, 'Stair Landing', 6.0, 'fill="#5b6658" font-weight="650"');
+      s += wording(g.blueX + g.blueW / 2, g.upperLeftH * .43 - 6, 'Open Dining', 6.6, 'fill="#30483b" font-weight="650"');
+      s += wording(g.blueX + g.blueW / 2, g.upperLeftH * .43 + 3, '& Passage', 6.6, 'fill="#30483b" font-weight="650"');
+      s += wording(g.blueX + g.blueW / 2, g.upperLeftH * .43 + 12, `${ft(g.blueW)} × ${ft(g.upperLeftH)} · ${Math.round(g.blueW * g.upperLeftH / 144)} sq ft`, 5.1, 'fill="#586a5c"');
+
+      s += wording(g.utilityW + g.bath1W / 2, g.upperLeftH + g.bathH * .48 - 3, 'Bath 1', 7.2, 'fill="#364f54" font-weight="650"');
+      s += wording(g.utilityW + g.bath1W / 2, g.upperLeftH + g.bathH * .48 + 6.5, `${ft(g.bath1W)} × ${ft(g.bathH)} · ${Math.round(g.bath1W * g.bathH / 144)} sq ft`, 5.0, 'fill="#526a6f"');
+      s += wording(g.utilityW + g.bath1W + g.bath2W / 2, g.upperLeftH + g.bathH * .48 - 3, 'Bath 2', 7.2, 'fill="#364f54" font-weight="650"');
+      s += wording(g.utilityW + g.bath1W + g.bath2W / 2, g.upperLeftH + g.bathH * .48 + 6.5, `${ft(g.bath2W)} × ${ft(g.bathH)} · ${Math.round(g.bath2W * g.bathH / 144)} sq ft`, 5.0, 'fill="#526a6f"');
+
+      s += wording(g.leftW + HOUSE_RIGHT.kitchenW / 2, HOUSE_RIGHT.topH * .5 - 4, 'Kitchen', 8.4, 'fill="#30483b" font-weight="650"');
+      s += wording(g.leftW + HOUSE_RIGHT.kitchenW / 2, HOUSE_RIGHT.topH * .5 + 7, '7′ × 9′ 6″ · 67 sq ft', 5.6, 'fill="#586a5c"');
+      s += wording(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW / 2, HOUSE_RIGHT.topH * .5 - 4, 'TV / Living Room', 8.2, 'fill="#30483b" font-weight="650"');
+      s += wording(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW / 2, HOUSE_RIGHT.topH * .5 + 7, '13′ × 9′ 6″ · 124 sq ft', 5.8, 'fill="#586a5c"');
+      s += wording(z.veranda.x + z.veranda.w / 2, HOUSE_RIGHT.topH * .5 - 4, 'Veranda', 8.0, 'fill="#334c3d" font-weight="650"');
+      s += wording(z.veranda.x + z.veranda.w / 2, HOUSE_RIGHT.topH * .5 + 7, '6′ × 9′ 6″ · 57 sq ft', 5.4, 'fill="#556b5c"');
+      s += wording(z.bed1.x + z.bed1.w / 2, z.bed1.y + z.bed1.h * .5 - 4, 'Bedroom 1', 8.6, 'fill="#30483b" font-weight="650"');
+      s += wording(z.bed1.x + z.bed1.w / 2, z.bed1.y + z.bed1.h * .5 + 7, '13′ × 10′ · 130 sq ft', 6.0, 'fill="#586a5c"');
+      s += wording(z.bed2.x + z.bed2.w / 2, z.bed2.y + z.bed2.h * .5 - 4, 'Bedroom 2', 8.6, 'fill="#30483b" font-weight="650"');
+      s += wording(z.bed2.x + z.bed2.w / 2, z.bed2.y + z.bed2.h * .5 + 7, '13′ × 10′ · 130 sq ft', 6.0, 'fill="#586a5c"');
+    } else {
+      s += rect(4, 3, g.utilityW - 8, 10, '#f1f4f3', '#8c9ea1', .4, 1.5);
+      s += wording(g.utilityW / 2, 8, 'TIN SHED · GROUND ONLY', 4.7, 'fill="#42585c" font-weight="700"');
+      s += wording(g.utilityW / 2, g.reservoirY * .62, 'Utility /', 7.4, 'fill="#374d50" font-weight="650"');
+      s += wording(g.utilityW / 2, g.reservoirY * .62 + 9.5, 'Washing', 7.4, 'fill="#374d50" font-weight="650"');
+      s += wording(g.utilityW / 2, g.reservoirY * .62 + 18.5, `${ft(g.utilityW)} × ${ft(g.reservoirY)}`, 5.6, 'fill="#556b6e"');
+      s += wording(g.utilityW / 2, g.totalH - 5, 'NO CONCRETE CEILING', 4.3, 'fill="#4d6366" font-weight="650"');
+
+      s += wording(g.diningX + g.diningW / 2, g.stairW + 8, 'Dining Pocket', 6.4, 'fill="#5b6658" font-weight="650"');
+      if (g.stairInset >= 6) {
+        s += wording(g.diningX + 17, g.slabEdgeY + 8.5, 'CEILING OVER', 3.7, 'fill="#586459" font-weight="650"');
+        s += wording(g.diningX + 17, g.slabEdgeY + 13.5, 'WASHBASIN', 3.7, 'fill="#586459" font-weight="650"');
+      }
+      s += wording(g.blueX + g.blueW / 2, 16, 'Open Dining', 6.4, 'fill="#30483b" font-weight="650"');
+      s += wording(g.blueX + g.blueW / 2, 24.5, '& Passage', 6.4, 'fill="#30483b" font-weight="650"');
+      s += wording(g.blueX + g.blueW / 2, 33, `${ft(g.blueW)} × ${ft(g.upperLeftH)}`, 5.4, 'fill="#586a5c"');
+
+      s += wording(g.utilityW + g.bath1W * .38, g.upperLeftH + g.bathH * .58, 'Bath 1', 7.0, 'fill="#364f54" font-weight="650"');
+      s += wording(g.utilityW + g.bath1W * .38, g.upperLeftH + g.bathH * .58 + 8.2, `${ft(g.bath1W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
+      s += wording(g.utilityW + g.bath1W + g.bath2W * .62, g.upperLeftH + g.bathH * .58, 'Bath 2', 7.0, 'fill="#364f54" font-weight="650"');
+      s += wording(g.utilityW + g.bath1W + g.bath2W * .62, g.upperLeftH + g.bathH * .58 + 8.2, `${ft(g.bath2W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
+
+      s += wording(g.leftW + 29, 52, 'Kitchen', 8.2, 'fill="#30483b" font-weight="650"');
+      s += wording(g.leftW + 29, 62, '7′ × 9′ 6″', 6.2, 'fill="#586a5c"');
+      s += wording(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW * .43, 102, 'TV / Living Room · 13′ × 9′ 6″', 6.4, 'fill="#30483b" font-weight="650"');
+      s += wording(z.veranda.x + z.veranda.w / 2, 34, 'Veranda', 8, 'fill="#334c3d" font-weight="650"');
+      s += wording(z.veranda.x + z.veranda.w / 2, 44, '6′ × 9′ 6″', 6, 'fill="#556b5c"');
+      s += wording(z.bed1.x + 41, z.bed1.y + 62, 'Bedroom 1', 8, 'fill="#30483b" font-weight="650"');
+      s += wording(z.bed1.x + 41, z.bed1.y + 72.5, '13′ × 10′', 6.2, 'fill="#586a5c"');
+      s += wording(z.bed2.x + 36, z.bed2.y + 62, 'Bedroom 2', 8, 'fill="#30483b" font-weight="650"');
+      s += wording(z.bed2.x + 36, z.bed2.y + 72.5, '13′ × 10′', 6.2, 'fill="#586a5c"');
     }
-    s += wording(g.blueX + g.blueW / 2, 16, 'Open Dining', 6.4, 'fill="#30483b" font-weight="650"');
-    s += wording(g.blueX + g.blueW / 2, 24.5, '& Passage', 6.4, 'fill="#30483b" font-weight="650"');
-    s += wording(g.blueX + g.blueW / 2, 33, `${ft(g.blueW)} × ${ft(g.upperLeftH)}`, 5.4, 'fill="#586a5c"');
-
-    s += wording(g.utilityW + g.bath1W * .38, g.upperLeftH + g.bathH * .58, 'Bath 1', 7.0, 'fill="#364f54" font-weight="650"');
-    s += wording(g.utilityW + g.bath1W * .38, g.upperLeftH + g.bathH * .58 + 8.2, `${ft(g.bath1W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
-    s += wording(g.utilityW + g.bath1W + g.bath2W * .62, g.upperLeftH + g.bathH * .58, 'Bath 2', 7.0, 'fill="#364f54" font-weight="650"');
-    s += wording(g.utilityW + g.bath1W + g.bath2W * .62, g.upperLeftH + g.bathH * .58 + 8.2, `${ft(g.bath2W)} × ${ft(g.bathH)}`, 5.4, 'fill="#526a6f"');
-
-    s += wording(g.leftW + 29, 52, 'Kitchen', 8.2, 'fill="#30483b" font-weight="650"');
-    s += wording(g.leftW + 29, 62, '7′ × 9′ 6″', 6.2, 'fill="#586a5c"');
-    s += wording(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW * .43, 102, 'TV / Living Room · 13′ × 9′ 6″', 6.4, 'fill="#30483b" font-weight="650"');
-    s += wording(z.veranda.x + z.veranda.w / 2, 34, 'Veranda', 8, 'fill="#334c3d" font-weight="650"');
-    s += wording(z.veranda.x + z.veranda.w / 2, 44, '6′ × 9′ 6″', 6, 'fill="#556b5c"');
-    s += wording(z.bed1.x + 41, z.bed1.y + 62, 'Bedroom 1', 8, 'fill="#30483b" font-weight="650"');
-    s += wording(z.bed1.x + 41, z.bed1.y + 72.5, '13′ × 10′', 6.2, 'fill="#586a5c"');
-    s += wording(z.bed2.x + 36, z.bed2.y + 62, 'Bedroom 2', 8, 'fill="#30483b" font-weight="650"');
-    s += wording(z.bed2.x + 36, z.bed2.y + 72.5, '13′ × 10′', 6.2, 'fill="#586a5c"');
   } else {
     s += wording(g.utilityW / 2, g.totalH / 2 - 12, 'TIN SHED BELOW', 6.8, 'fill="#526466" font-weight="700"');
     s += wording(g.utilityW / 2, g.totalH / 2, 'Ground tin shed below', 5.4, 'fill="#657678"');
@@ -705,16 +737,27 @@ function houseSvgParts(floor, printOnly = false) {
 
     const loungeTitle = house.firstFloorLounge === 'lounge' ? 'Upper Study / Pantry' : 'Open Stair Passage';
     const loungeNote = house.firstFloorLounge === 'lounge' ? 'Over ground kitchen' : 'To bedroom entry';
-    s += wording(z.upperLounge.x + z.upperLounge.w / 2, 56, loungeTitle, 6.8, 'fill="#30483b" font-weight="650"');
-    s += wording(z.upperLounge.x + z.upperLounge.w / 2, 66, '7′ × 9′ 6″', 5.8, 'fill="#586a5c"');
-    s += wording(z.upperLounge.x + z.upperLounge.w / 2, 75, loungeNote, 5.2, 'fill="#667668"');
+    s += wording(z.upperLounge.x + z.upperLounge.w / 2, noInteriors ? 48 : 56, loungeTitle, 6.8, 'fill="#30483b" font-weight="650"');
+    s += wording(z.upperLounge.x + z.upperLounge.w / 2, noInteriors ? 58 : 66, '7′ × 9′ 6″', 5.8, 'fill="#586a5c"');
+    s += wording(z.upperLounge.x + z.upperLounge.w / 2, noInteriors ? 67 : 75, loungeNote, 5.2, 'fill="#667668"');
 
-    s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + 54, 'Family Living Lounge', 8.4, 'fill="#30483b" font-weight="650"');
-    s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + 65, '13′ × 10′ · Over Bed 1', 6.2, 'fill="#586a5c"');
+    if (noInteriors) {
+      s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + z.f1Living.h * .5 - 4, 'Family Living Lounge', 8.4, 'fill="#30483b" font-weight="650"');
+      s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + z.f1Living.h * .5 + 7, '13′ × 10′ · 130 sq ft', 6.0, 'fill="#586a5c"');
+    } else {
+      s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + 54, 'Family Living Lounge', 8.4, 'fill="#30483b" font-weight="650"');
+      s += wording(z.f1Living.x + z.f1Living.w / 2, z.f1Living.y + 65, '13′ × 10′ · Over Bed 1', 6.2, 'fill="#586a5c"');
+    }
 
     if (house.firstFloorRight !== 'terrace') {
-      s += wording(z.f1Bed3.x + z.f1Bed3.w * .58, z.f1Bed3.y + 98, 'Front Bedroom · 13′ × 10′', 6.4, 'fill="#30483b" font-weight="650"');
-      s += wording(z.f1Bed3.x + z.f1Bed3.w * .58, z.f1Bed3.y + 107.5, '(No Balcony)', 5.4, 'fill="#586a5c"');
+      if (noInteriors) {
+        s += wording(z.f1Bed3.x + z.f1Bed3.w / 2, z.f1Bed3.y + z.f1Bed3.h * .5 - 5, 'Front Bedroom', 8.4, 'fill="#30483b" font-weight="650"');
+        s += wording(z.f1Bed3.x + z.f1Bed3.w / 2, z.f1Bed3.y + z.f1Bed3.h * .5 + 6, '13′ × 10′ · 130 sq ft', 6.0, 'fill="#586a5c"');
+        s += wording(z.f1Bed3.x + z.f1Bed3.w / 2, z.f1Bed3.y + z.f1Bed3.h * .5 + 15.5, '(No Balcony)', 5.2, 'fill="#586a5c"');
+      } else {
+        s += wording(z.f1Bed3.x + z.f1Bed3.w * .58, z.f1Bed3.y + 98, 'Front Bedroom · 13′ × 10′', 6.4, 'fill="#30483b" font-weight="650"');
+        s += wording(z.f1Bed3.x + z.f1Bed3.w * .58, z.f1Bed3.y + 107.5, '(No Balcony)', 5.4, 'fill="#586a5c"');
+      }
     } else {
       s += wording(z.f1Bed3.x + z.f1Bed3.w / 2, z.f1Bed3.y + 52, 'Open Front Terrace', 8.8, 'fill="#334d3e" font-weight="650"');
       s += wording(z.f1Bed3.x + z.f1Bed3.w / 2, z.f1Bed3.y + 64, '13′ × 10′ · Over Bed 2', 6.2, 'fill="#52685a"');
@@ -782,7 +825,7 @@ function houseSvgParts(floor, printOnly = false) {
   // 8. Openings, Doors, Windows & Interactive Items
   if (floor === 'ground') {
     const resDoorY = Math.min(g.upperLeftH - 28, Math.max(g.reservoirY + 2, g.upperLeftH - 28));
-    s += houseBathArt(z.bath1, false) + houseBathArt(z.bath2, true);
+    if (!noInteriors) s += houseBathArt(z.bath1, false) + houseBathArt(z.bath2, true);
     s += houseSwingDoor(0, Math.min(82, g.reservoirY - 34), 26, 0, 1, 1, 0);
     s += houseSwingDoor(36, g.reservoirY, 22, -1, 0, 0, -1);
     s += houseSwingDoor(g.utilityW, resDoorY, 26, 0, 1, -1, 0);
@@ -831,11 +874,13 @@ function houseSvgParts(floor, printOnly = false) {
     }
     s += houseDoubleDoor('mainDoor', g.totalW, my, mw, 1, 0, 0, 1, 'Main Entry', houseSelected === 'mainDoor');
 
-    const activeGround = houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (showSite && g.frontYardW >= 24)));
-    for (const id of activeGround) {
-      if (id !== houseSelected) s += groundFurnSvg(id, g);
+    if (!noInteriors) {
+      const activeGround = houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (showSite && g.frontYardW >= 24)));
+      for (const id of activeGround) {
+        if (id !== houseSelected) s += groundFurnSvg(id, g);
+      }
+      if (activeGround.includes(houseSelected)) s += groundFurnSvg(houseSelected, g);
     }
-    if (activeGround.includes(houseSelected)) s += groundFurnSvg(houseSelected, g);
   } else {
     const rightIsBed3 = house.firstFloorRight !== 'terrace';
     const bathsBuilt = house.firstFloorBaths !== 'terrace';
@@ -848,7 +893,7 @@ function houseSvgParts(floor, printOnly = false) {
     // Family Living door from Open Hall + TV console on north wall + bottom window
     const livDoorY = HOUSE_RIGHT.topH + Math.min(28, Math.max(6, (g.f1UpperLeftH - HOUSE_RIGHT.topH - 30) / 2));
     s += houseSwingDoor(g.leftW, livDoorY, 30, 0, 1, 1, 0);
-    s += rect(z.f1Living.x + 48, z.f1Living.y + 1, 52, 4, '#51635c', '#2c413a', .6, .8);
+    if (!noInteriors) s += rect(z.f1Living.x + 48, z.f1Living.y + 1, 52, 4, '#51635c', '#2c413a', .6, .8);
     s += houseWin(z.f1Living.x + 46, g.totalH, z.f1Living.x + 108, g.totalH, 0, -1);
 
     // 1st-floor Front Bedroom (no balcony) or Terrace doors/windows
@@ -862,10 +907,12 @@ function houseSvgParts(floor, printOnly = false) {
 
     // 1st-floor Bathrooms or Terrace access
     if (bathsBuilt) {
-      s += houseBathArt(z.f1Bath2, true);
-      // Linen / utility shelves inside f1Bath1
-      s += rect(z.f1Bath1.x + 4, z.f1Bath1.y + 4, 14, z.f1Bath1.h - 8, '#ded4be', '#7b6e56', .65, 1);
-      s += rect(z.f1Bath1.x + 22, z.f1Bath1.y + z.f1Bath1.h - 16, Math.max(18, z.f1Bath1.w - 38), 12, '#e8e0cc', '#7b6e56', .6, 1);
+      if (!noInteriors) {
+        s += houseBathArt(z.f1Bath2, true);
+        // Linen / utility shelves inside f1Bath1
+        s += rect(z.f1Bath1.x + 4, z.f1Bath1.y + 4, 14, z.f1Bath1.h - 8, '#ded4be', '#7b6e56', .65, 1);
+        s += rect(z.f1Bath1.x + 22, z.f1Bath1.y + z.f1Bath1.h - 16, Math.max(18, z.f1Bath1.w - 38), 12, '#e8e0cc', '#7b6e56', .6, 1);
+      }
       const b2Start = Math.max(g.blueX, g.utilityW + g.bath1W);
       if (g.leftW - b2Start >= 24) {
         const b2Span = Math.min(28, g.leftW - b2Start - 4);
@@ -888,7 +935,7 @@ function houseSvgParts(floor, printOnly = false) {
     s += rect(-1.9, -1.9, ROOM.w + 3.8, ROOM.h + 3.8, '#35483e', 'none', 0, .2);
     s += rect(0, 0, ROOM.w, ROOM.h, '#f5f3e9');
     if (grid) s += rect(0, 0, ROOM.w, ROOM.h, 'url(#grid)');
-    s += bedroomInteriorLayers(false, false, false);
+    s += bedroomInteriorLayers(false, false, false, noInteriors);
     s += balconySvg();
     s += '</g></g>';
     if (houseSelected === 'newBedroom') {
@@ -896,13 +943,15 @@ function houseSvgParts(floor, printOnly = false) {
     }
     s += '</g>';
 
-    const f1ActiveKeys = ['f1LivingSofa'];
-    if (house.firstFloorLounge === 'lounge') f1ActiveKeys.push('f1Lounge');
-    if (rightIsBed3) f1ActiveKeys.push('f1Bed3', 'f1Bed3Ward');
-    for (const id of f1ActiveKeys) {
-      if (id !== houseSelected) s += groundFurnSvg(id, g);
+    if (!noInteriors) {
+      const f1ActiveKeys = ['f1LivingSofa'];
+      if (house.firstFloorLounge === 'lounge') f1ActiveKeys.push('f1Lounge');
+      if (rightIsBed3) f1ActiveKeys.push('f1Bed3', 'f1Bed3Ward');
+      for (const id of f1ActiveKeys) {
+        if (id !== houseSelected) s += groundFurnSvg(id, g);
+      }
+      if (f1ActiveKeys.includes(houseSelected)) s += groundFurnSvg(houseSelected, g);
     }
-    if (f1ActiveKeys.includes(houseSelected)) s += groundFurnSvg(houseSelected, g);
   }
 
   // 9. Exterior Dimensions & Scale Bar
@@ -1007,8 +1056,8 @@ function houseSvgParts(floor, printOnly = false) {
   return { vb, inner: s };
 }
 
-function houseSvgString(floor, printOnly = false) {
-  const { vb, inner } = houseSvgParts(floor, printOnly);
+function houseSvgString(floor, printOnly = false, noInteriors = typeof municipalityMode !== 'undefined' && municipalityMode) {
+  const { vb, inner } = houseSvgParts(floor, printOnly, noInteriors);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}">${inner}</svg>`;
 }
 

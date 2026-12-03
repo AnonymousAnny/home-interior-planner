@@ -273,7 +273,7 @@ let view=views.includes(embed?.view)?embed.view:(embed?.ceilingView===true?'ceil
 let ceilingView=view==='ceiling';
 let selected=keys.includes(embed?.selected)?embed.selected:'bed';
 let houseSelected=houseKeys.includes(embed?.houseSelected)?embed.houseSelected:'structure';
-let grid=embed?.grid!==false,dimensions=embed?.dimensions!==false;
+let grid=embed?.grid!==false,dimensions=embed?.dimensions!==false,municipalityMode=embed?.municipalityMode===true;
 const past=[],future=[];
 try{
   const cache=JSON.parse(localStorage.getItem(storageKey));
@@ -307,7 +307,7 @@ try{
       view=views.includes(cache.view)?cache.view:(cache.ceilingView===true?'ceiling':view);
       ceilingView=view==='ceiling';
       selected=keys.includes(cache.selected)?cache.selected:selected;
-      grid=cache.grid!==false;dimensions=cache.dimensions!==false;
+      grid=cache.grid!==false;dimensions=cache.dimensions!==false;municipalityMode=cache.municipalityMode===true;
     }
   }
 }catch{}
@@ -315,7 +315,7 @@ let lastFloor=selected;
 if(ceilingView)selected='fan';
 function snapshot(){return {items:clone(state),house:clone(house)};}
 function save(){
-  try{localStorage.setItem(storageKey,JSON.stringify({items:state,house,selected:ceilingView?lastFloor:selected,houseSelected,grid,dimensions,ceilingView,view,scene:typeof activeScene!=='undefined'?activeScene:(embed?.scene||'Evening')}));const el=$('saveState');if(el)el.textContent='Saved locally';}
+  try{localStorage.setItem(storageKey,JSON.stringify({items:state,house,selected:ceilingView?lastFloor:selected,houseSelected,grid,dimensions,municipalityMode,ceilingView,view,scene:typeof activeScene!=='undefined'?activeScene:(embed?.scene||'Evening')}));const el=$('saveState');if(el)el.textContent='Saved locally';}
   catch{const el=$('saveState');if(el)el.textContent='Use Save a copy';}
 }
 function record(before){

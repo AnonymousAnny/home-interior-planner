@@ -121,8 +121,13 @@ function balconySvg(){
   s+=wording(cx,77.5,'3′ × 9′ 6″',2.95,'fill="#566e5c"');
   return s+'</g>';
 }
-function bedroomInteriorLayers(ceiling=false,showDims=false,interactive=true){
+function bedroomInteriorLayers(ceiling=false,showDims=false,interactive=true,noInteriors=typeof municipalityMode!=='undefined'&&municipalityMode){
   let s='';
+  if(noInteriors&&!ceiling){
+    s+=[...windows,...doors].map(id=>openingSvg(id,interactive)).join('');
+    s+='<g pointer-events="none">'+wording(ROOM.w/2,ROOM.h*.42,'Master Bedroom',7.4,'fill="#30483b" font-weight="650"')+wording(ROOM.w/2,ROOM.h*.42+10.5,'16′ × 9′ 6″ · 152 sq ft',5.6,'fill="#586a5c"')+'</g>';
+    return s;
+  }
   if(ceiling)s+='<g pointer-events="none" opacity=".48">';
   s+=[...windows,...doors].map(id=>openingSvg(id,interactive)).join('');
   if(ceiling)s+='</g><g opacity=".15" pointer-events="none">';
@@ -135,7 +140,7 @@ function bedroomInteriorLayers(ceiling=false,showDims=false,interactive=true){
   if(ceiling)s+='</g>'+ceilingSvg(showDims);
   return s;
 }
-function renderDrawing(a,ceiling=ceilingView,printOnly=false,showDims=dimensions){
+function renderDrawing(a,ceiling=ceilingView,printOnly=false,showDims=dimensions,noInteriors=typeof municipalityMode!=='undefined'&&municipalityMode){
   if(!printOnly&&(view==='ground'||view==='first')){renderHouse(view);return;}
   const margin={top:25,right:BALCONY.depth+13,bottom:23,left:20};
   for(const id of doors){const o=state[id];if(o.swing==='out')margin[o.wall]=Math.max(margin[o.wall],o.span+5);}
@@ -150,8 +155,8 @@ function renderDrawing(a,ceiling=ceilingView,printOnly=false,showDims=dimensions
   s+=dimensionLine(0,-8,W,-8,'16′ 0″')+dimensionLine(bx,-8,edge,-8,'3′ 0″')+dimensionLine(-9,0,-9,H,'9′ 6″',true);
   s+=wording(W/2,-16,'EXTERIOR WALL',2.65,'fill="#546e5c" letter-spacing=".55" font-weight="650"');
   s+=wording(W/2,H+8,'INTERIOR WALL',2.65,'fill="#546e5c" letter-spacing=".55" font-weight="650"');
-  s+=bedroomInteriorLayers(ceiling,showDims,true);
-  if(showDims&&!ceiling){
+  s+=bedroomInteriorLayers(ceiling,showDims,!noInteriors,noInteriors);
+  if(showDims&&!ceiling&&!noInteriors){
     const gs=printOnly||selected==='bed'?a.bed:selected==='wardrobe'?[a.closet]:selected==='vanity'?[a.vanity]:selected==='desk'?a.chairs:selected.startsWith('chair')?[a.chairs[selected==='chair1'?0:1]]:[];
     s+='<g pointer-events="none">'+gs.map(gapSvg).join('')+'</g>';
   }

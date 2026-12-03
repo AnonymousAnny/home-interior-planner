@@ -99,7 +99,12 @@ function refresh(){
   $('ceilingTab').setAttribute('aria-pressed',view==='ceiling');
   $('view3dTab').setAttribute('aria-pressed',view==='view3d');
   $('costTab').setAttribute('aria-pressed',view==='costs');
-  $('boardTools').hidden=!is2D;
+  const showTools=is2D||view==='view3d';
+  $('boardTools').hidden=!showTools;
+  $('gridToggle').hidden=!is2D;
+  $('dimToggle').hidden=!is2D;
+  $('muniToggle').hidden=view==='ceiling'||view==='costs';
+  $('downloadMuniSvg').hidden=!is2D||ceilingView;
   $('boardFootnote').innerHTML=view==='view3d'?`${svgIcon('move')}Drag to orbit · Scroll to zoom · Shift+drag to pan`:view==='costs'?`${svgIcon('sliders')}Adjust scope, tier & wall type on the right`:`${svgIcon('move')}Drag to move · Select to edit`;
   $('metricsTitle').textContent=view==='view3d'?'3D model summary':view==='costs'?'1st-floor budget summary (INR)':isHouseView()?(view==='ground'?'Ground floor metrics':'1st floor metrics'):(ceilingView?'Ceiling dimensions':'Live clearances');
   $('dimsLabel').textContent=isHouseView()||ceilingView?'Dimensions':'Clearances';
@@ -114,6 +119,7 @@ function refresh(){
   $('undo').disabled=!past.length;$('redo').disabled=!future.length;
   $('gridToggle').setAttribute('aria-pressed',grid);
   $('dimToggle').setAttribute('aria-pressed',dimensions);
+  $('muniToggle').setAttribute('aria-pressed',municipalityMode);
 }
 function change(action){const before=snapshot();action();record(before);refresh();}
 function undoRedo(reverse){
@@ -142,6 +148,14 @@ function announce(text){$('announcement').textContent=text;}
 $('undo').onclick=()=>undoRedo(false);$('redo').onclick=()=>undoRedo(true);
 $('gridToggle').onclick=()=>{grid=!grid;save();refresh();};
 $('dimToggle').onclick=()=>{dimensions=!dimensions;save();refresh();};
+$('muniToggle').onclick=()=>{municipalityMode=!municipalityMode;save();refresh();announce(municipalityMode?'Municipality structural mode enabled: movable interiors hidden.':'Full interior layout restored.');};
+$('downloadMuniSvg').onclick=()=>{
+  const isHouse=isHouseView();
+  const svg=isHouse?houseSvgString(view,false,true):renderDrawing(analyze(),false,true,dimensions,true);
+  const name=view==='ground'?'Ground floor plan - Municipality (no interiors).svg':view==='first'?'First floor plan - Municipality (no interiors).svg':'Master bedroom - Municipality (no interiors).svg';
+  downloadBlob(name,svg,'image/svg+xml;charset=utf-8');
+  announce('Downloaded '+name+' without interiors.');
+};
 $('inspector').addEventListener('change',e=>{
   if(view==='view3d'){
     if(e.target.id==='v3dFloors')view3dOpts.floors=e.target.value;
@@ -338,7 +352,7 @@ window.addEventListener('keydown',e=>{
 });
 $('download').onclick=()=>{
   const doc=document.documentElement.cloneNode(true);
-  doc.querySelector('#embedded').textContent=JSON.stringify({edition:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),items:state,house,selected:ceilingView?lastFloor:selected,houseSelected,grid,dimensions,ceilingView,view,scene:activeScene});
+  doc.querySelector('#embedded').textContent=JSON.stringify({edition:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),items:state,house,selected:ceilingView?lastFloor:selected,houseSelected,grid,dimensions,municipalityMode,ceilingView,view,scene:activeScene});
   doc.querySelector('#printPlans').innerHTML='';
   doc.querySelector('#drawing').innerHTML='';
   doc.querySelector('#costSheet').innerHTML='';

@@ -520,7 +520,7 @@
       "bed1": {"dx_in": 82, "dy_in": 36, "w_in": 72, "h_in": 84, "r_deg": 180, "size": "6x7 ft", "headboard": "south wall"},
       "bed2": {"dx_in": 72, "dy_in": 60, "w_in": 60, "h_in": 84, "r_deg": 90, "size": "5x7 ft", "headboard": "east front wall"},
       "bed2AC": {"dx_in": 14, "dy_in": 112, "w_in": 34, "h_in": 8, "r_deg": 180, "wall": "south outer wall"},
-      "reservoir": {"dx_in": 8, "dy_in": 32, "w_in": 48, "h_in": 52, "r_deg": 0},
+      "reservoir": {"dx_in": 8, "dy_in": 32, "w_in": 48, "h_in": 52, "r_deg": 0, "layout": "Wash sinks on top (inside); water reservoir tank on bottom against south outer wall"},
       "bikeShed": {"dx_in": 6, "dy_in": 128, "w_in": 84, "h_in": 98, "r_deg": 0, "zone": "8 ft front yard", "type": "Proposed tin-shed bike garage (2 bikes)"}
     }
   }

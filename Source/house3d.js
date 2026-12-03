@@ -259,8 +259,8 @@ function addFurn3D(b, x, y, w, h, zBase, id, fullObj) {
     return;
   }
   if (id === 'reservoir') {
-    b.addBox(x, y, zBase, w, h * 0.55, 36, '#9ac1cc', '#cbe0e4');
-    b.addBox(x, y + h * 0.58, zBase, w, h * 0.40, 28, '#dce9ec', '#eef6f8');
+    b.addBox(x, y + 1, zBase, w, h * 0.40, 28, '#dce9ec', '#eef6f8');
+    b.addBox(x, y + h * 0.43, zBase, w, h * 0.56, 36, '#9ac1cc', '#cbe0e4');
     return;
   }
   if (id === 'bikeShed') {
@@ -310,6 +310,7 @@ function buildHouse3DScene(opts = view3dOpts) {
   const wh = opts.cutWalls ? 46 : fh;
   const showG = opts.floors === 'both' || opts.floors === 'ground';
   const show1 = opts.floors === 'both' || opts.floors === 'first';
+  const noInt = opts.noInteriors ?? (typeof municipalityMode !== 'undefined' && municipalityMode);
   const bedX0 = g.leftW + HOUSE_RIGHT.kitchenW;
   const bedRightX = bedX0 + ROOM.w;
 
@@ -426,15 +427,17 @@ function buildHouse3DScene(opts = view3dOpts) {
       b.addBox(g.utilityW, g.slabEdgeY, fh - 5, g.stairW + g.diningW, g.stairInset, 5, '#dcd9cd', '#efece2');
     }
 
-    b.setGroup('Ground_Furniture_And_AC');
-    for (const fid of houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (house.showSite !== false && g.frontYardW >= 24)))) {
-      const bf = groundFurnBounds(fid, g);
-      addFurn3D(b, bf.x, bf.y, bf.w, bf.h, 0, fid, house.furn[fid]);
+    if (!noInt) {
+      b.setGroup('Ground_Furniture_And_AC');
+      for (const fid of houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (house.showSite !== false && g.frontYardW >= 24)))) {
+        const bf = groundFurnBounds(fid, g);
+        addFurn3D(b, bf.x, bf.y, bf.w, bf.h, 0, fid, house.furn[fid]);
+      }
+      b.addBox(z.bath1.x + 4, z.bath1.y + 4, 0, 20, 20, 2, '#d5e6ea');
+      b.addBox(z.bath2.x + 4, z.bath2.y + 4, 0, 20, 20, 2, '#d5e6ea');
+      b.addBox(z.bath1.x + 4, z.bath1.y + z.bath1.h - 22, 0, 12, 16, 16, '#f6f9f9');
+      b.addBox(z.bath2.x + z.bath2.w - 16, z.bath2.y + z.bath2.h - 22, 0, 12, 16, 16, '#f6f9f9');
     }
-    b.addBox(z.bath1.x + 4, z.bath1.y + 4, 0, 20, 20, 2, '#d5e6ea');
-    b.addBox(z.bath2.x + 4, z.bath2.y + 4, 0, 20, 20, 2, '#d5e6ea');
-    b.addBox(z.bath1.x + 4, z.bath1.y + z.bath1.h - 22, 0, 12, 16, 16, '#f6f9f9');
-    b.addBox(z.bath2.x + z.bath2.w - 16, z.bath2.y + z.bath2.h - 22, 0, 12, 16, 16, '#f6f9f9');
 
     b.setGroup('Staircase_U_Wrap');
     const st = g.stairs, sm = g.stairMetrics;
@@ -559,33 +562,35 @@ function buildHouse3DScene(opts = view3dOpts) {
       b.addBox(g.utilityW, g.f1UpperLeftH - 2, z1, g.coreW, 2, 36, '#90a695', '#526b57');
     }
 
-    b.setGroup('First_Floor_Master_Suite');
-    for (const fid of ['bed', 'desk', 'chair1', 'chair2', 'wardrobe', 'vanity']) {
-      const it = state[fid], br = bounds(it);
-      addFurn3D(b, bedX0 + br.x, br.y, br.w, br.h, z1, fid, it);
-    }
-    const tv = state.tv;
-    b.addBox(bedX0 + tv.offset, ROOM.h - tv.depth - 2, z1 + (opts.cutWalls ? 20 : 38), tv.span, 2.5, opts.cutWalls ? 22 : 28, '#26342f', '#384b44');
-    const ac = state.ac;
-    b.addBox(bedX0 + ac.offset, 0, z1 + (opts.cutWalls ? 36 : 88), ac.span, ac.depth, 10, '#d7e6ea', '#eef5f7');
-    if (!opts.cutWalls) {
-      b.addBox(bedX0 + state.fan.x - 2.5, state.fan.y - 2.5, z1 + wh - 16, 5, 5, 16, '#365040');
-      b.addBox(bedX0 + state.fan.x - state.fan.span / 2, state.fan.y - 2.2, z1 + wh - 17, state.fan.span, 4.4, 1.2, '#69806c');
-    }
+    if (!noInt) {
+      b.setGroup('First_Floor_Master_Suite');
+      for (const fid of ['bed', 'desk', 'chair1', 'chair2', 'wardrobe', 'vanity']) {
+        const it = state[fid], br = bounds(it);
+        addFurn3D(b, bedX0 + br.x, br.y, br.w, br.h, z1, fid, it);
+      }
+      const tv = state.tv;
+      b.addBox(bedX0 + tv.offset, ROOM.h - tv.depth - 2, z1 + (opts.cutWalls ? 20 : 38), tv.span, 2.5, opts.cutWalls ? 22 : 28, '#26342f', '#384b44');
+      const ac = state.ac;
+      b.addBox(bedX0 + ac.offset, 0, z1 + (opts.cutWalls ? 36 : 88), ac.span, ac.depth, 10, '#d7e6ea', '#eef5f7');
+      if (!opts.cutWalls) {
+        b.addBox(bedX0 + state.fan.x - 2.5, state.fan.y - 2.5, z1 + wh - 16, 5, 5, 16, '#365040');
+        b.addBox(bedX0 + state.fan.x - state.fan.span / 2, state.fan.y - 2.2, z1 + wh - 17, state.fan.span, 4.4, 1.2, '#69806c');
+      }
 
-    b.setGroup('First_Floor_Other_Rooms');
-    const f1Keys = ['f1LivingSofa'];
-    if (house.firstFloorLounge === 'lounge') f1Keys.push('f1Lounge');
-    if (rightIsBed3) f1Keys.push('f1Bed3', 'f1Bed3Ward');
-    for (const fid of f1Keys) {
-      const bf = groundFurnBounds(fid, g);
-      addFurn3D(b, bf.x, bf.y, bf.w, bf.h, z1, fid, house.furn[fid]);
-    }
-    b.addBox(z.f1Living.x + 48, z.f1Living.y + 3, z1 + (opts.cutWalls ? 18 : 36), 52, 2.5, opts.cutWalls ? 22 : 28, '#283631');
-    if (bathsBuilt) {
-      b.addBox(z.f1Bath2.x + 4, z.f1Bath2.y + 4, z1, 20, 20, 2, '#d5e6ea');
-      b.addBox(z.f1Bath2.x + z.f1Bath2.w - 16, z.f1Bath2.y + z.f1Bath2.h - 22, z1, 12, 16, 16, '#f6f9f9');
-      b.addBox(z.f1Bath1.x + 4, z.f1Bath1.y + 4, z1, 14, z.f1Bath1.h - 8, opts.cutWalls ? 42 : 72, '#ded4be', '#e8e0cc');
+      b.setGroup('First_Floor_Other_Rooms');
+      const f1Keys = ['f1LivingSofa'];
+      if (house.firstFloorLounge === 'lounge') f1Keys.push('f1Lounge');
+      if (rightIsBed3) f1Keys.push('f1Bed3', 'f1Bed3Ward');
+      for (const fid of f1Keys) {
+        const bf = groundFurnBounds(fid, g);
+        addFurn3D(b, bf.x, bf.y, bf.w, bf.h, z1, fid, house.furn[fid]);
+      }
+      b.addBox(z.f1Living.x + 48, z.f1Living.y + 3, z1 + (opts.cutWalls ? 18 : 36), 52, 2.5, opts.cutWalls ? 22 : 28, '#283631');
+      if (bathsBuilt) {
+        b.addBox(z.f1Bath2.x + 4, z.f1Bath2.y + 4, z1, 20, 20, 2, '#d5e6ea');
+        b.addBox(z.f1Bath2.x + z.f1Bath2.w - 16, z.f1Bath2.y + z.f1Bath2.h - 22, z1, 12, 16, 16, '#f6f9f9');
+        b.addBox(z.f1Bath1.x + 4, z.f1Bath1.y + 4, z1, 14, z.f1Bath1.h - 8, opts.cutWalls ? 42 : 72, '#ded4be', '#e8e0cc');
+      }
     }
 
     if (opts.showRoof) {
@@ -602,7 +607,7 @@ function buildHouse3DScene(opts = view3dOpts) {
 }
 
 function buildHouseObj() {
-  const scene = buildHouse3DScene({ ...view3dOpts, floors: 'both', tinRoof: true, cutWalls: false });
+  const scene = buildHouse3DScene({ ...view3dOpts, floors: 'both', tinRoof: true, cutWalls: false, noInteriors: false });
   const SCALE_M = 0.0254;
   const cx = scene.cx, cy = scene.cy;
   const out = [
@@ -698,7 +703,7 @@ function renderHouse3D() {
   const ph = Math.max(240, Math.round(rectBox.height * dpr));
   if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
 
-  const cacheKey = JSON.stringify({ house, state, f: view3dOpts.floors, r: view3dOpts.showRoof, t: view3dOpts.tinRoof, c: view3dOpts.cutWalls });
+  const cacheKey = JSON.stringify({ house, state, f: view3dOpts.floors, r: view3dOpts.showRoof, t: view3dOpts.tinRoof, c: view3dOpts.cutWalls, ni: typeof municipalityMode !== 'undefined' && municipalityMode });
   if (!view3dBuffers || view3dLastKey !== cacheKey) {
     const scene = buildHouse3DScene(view3dOpts);
     view3dBuffers = {
