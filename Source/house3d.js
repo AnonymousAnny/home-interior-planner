@@ -235,10 +235,23 @@ function addFurn3D(b, x, y, w, h, zBase, id, fullObj) {
     b.addBox(x + 2, y + 6, zBase + 28, w - 4, h - 12, 2, '#d5bf9c', '#ead9bc');
     b.addBox(x + 5, y + 9, zBase, 3, 3, 28, '#8d7455');
     b.addBox(x + w - 8, y + h - 12, zBase, 3, 3, 28, '#8d7455');
-    for (const cx of [x + w * 0.28 - 6, x + w * 0.72 - 6]) {
+    b.addBox(x + 5, y + h - 12, zBase, 3, 3, 28, '#8d7455');
+    b.addBox(x + w - 8, y + 9, zBase, 3, 3, 28, '#8d7455');
+    const xs = w >= 54 ? [x + w * 0.2 - 6, x + w * 0.5 - 6, x + w * 0.8 - 6] : [x + w * 0.28 - 6, x + w * 0.72 - 6];
+    for (const cx of xs) {
       b.addBox(cx, y, zBase, 12, 6, 18, '#b5c7b2');
+      b.addBox(cx, y + 0.5, zBase + 18, 12, 2, 14, '#889e86');
       b.addBox(cx, y + h - 6, zBase, 12, 6, 18, '#b5c7b2');
+      b.addBox(cx, y + h - 2.5, zBase + 18, 12, 2, 14, '#889e86');
     }
+    return;
+  }
+  if (id === 'diningBasin') {
+    b.addBox(x + 0.5, y + 0.5, zBase, w - 1, h - 1, 31, '#b6a183', '#cab79b');
+    b.addBox(x, y, zBase + 31, w, h, 2, '#dfd3be', '#ebe4d6');
+    b.addBox(x + w * 0.22, y + 2.5, zBase + 33, w * 0.56, h - 6, 3.5, '#f2f7f8', '#ffffff');
+    b.addBox(x + w * 0.48, y + h - 4, zBase + 36, 2, 2.5, 5, '#7f8c8d');
+    b.addBox(x + 3, y + h - 1.5, zBase + (cut ? 34 : 38), w - 6, 1.5, cut ? 10 : 28, '#bcd8de', '#dcf0f4');
     return;
   }
   if (id === 'washer') {
@@ -325,7 +338,7 @@ function buildHouse3DScene(opts = view3dOpts) {
       { kind: 'door', t0: 4, t1: 32, outward: true }
     ], '#ebe8df', '#44594d');
     b.addWallSpan(g.utilityW, g.upperLeftH, g.leftW, g.upperLeftH, 0, wh, 5, [
-      { kind: 'door', t0: Math.max(4, Math.min(g.bath1W - 8, g.blueX - g.utilityW - 8) - 28), t1: Math.min(g.bath1W - 8, g.blueX - g.utilityW - 8) },
+      { kind: 'door', t0: Math.max(4, Math.min(g.bath1W - 30, g.blueX - g.utilityW - 30) - 26), t1: Math.min(g.bath1W - 30, g.blueX - g.utilityW - 30) },
       { kind: 'door', t0: Math.max(g.blueX, g.utilityW + g.bath1W) - g.utilityW + 4, t1: Math.min(g.coreW, Math.max(g.blueX, g.utilityW + g.bath1W) - g.utilityW + 32) }
     ], '#ebe8df', '#44594d');
     b.addWallSpan(g.utilityW + g.bath1W, g.upperLeftH, g.utilityW + g.bath1W, g.totalH, 0, wh, 5, [], '#ebe8df', '#44594d');
@@ -365,22 +378,29 @@ function buildHouse3DScene(opts = view3dOpts) {
     const nLeft = Math.max(2, sm.treads - nTop - nBot);
     let stepIdx = 0;
     const stepH = fh / (sm.risers || 17);
+    const waistH = 6.5;
+    const addFloatingTread = (tx, ty, tw, td, zTop) => {
+      const zBot = Math.max(0, zTop - waistH - stepH);
+      b.addBox(tx, ty, zBot, tw, td, zTop - zBot, '#dcd8ca', '#ece9dd');
+    };
     for (let i = 0; i < nTop; i++) {
       stepIdx++;
       const sx0 = st.stairTop.x + st.stairTop.w - (i + 1) * (st.stairTop.w / nTop);
-      b.addBox(sx0, st.stairTop.y, 0, st.stairTop.w / nTop, st.stairTop.h, stepIdx * stepH, '#dcd8ca', '#ece9dd');
+      addFloatingTread(sx0, st.stairTop.y, st.stairTop.w / nTop, st.stairTop.h, stepIdx * stepH);
     }
-    b.addBox(st.landingTop.x, st.landingTop.y, (stepIdx) * stepH - 6, st.landingTop.w, st.landingTop.h, 6, '#d6d2c3', '#eae7da');
+    const lTopZ = stepIdx * stepH;
+    b.addBox(st.landingTop.x, st.landingTop.y, Math.max(0, lTopZ - 6), st.landingTop.w, st.landingTop.h, Math.min(6, lTopZ), '#d6d2c3', '#eae7da');
     for (let i = 0; i < nLeft; i++) {
       stepIdx++;
       const sy0 = st.stairLeft.y + i * (st.stairLeft.h / nLeft);
-      b.addBox(st.stairLeft.x, sy0, 0, st.stairLeft.w, st.stairLeft.h / nLeft, stepIdx * stepH, '#dcd8ca', '#ece9dd');
+      addFloatingTread(st.stairLeft.x, sy0, st.stairLeft.w, st.stairLeft.h / nLeft, stepIdx * stepH);
     }
-    b.addBox(st.landingBot.x, st.landingBot.y, (stepIdx) * stepH - 6, st.landingBot.w, st.landingBot.h, 6, '#d6d2c3', '#eae7da');
+    const lBotZ = stepIdx * stepH;
+    b.addBox(st.landingBot.x, st.landingBot.y, Math.max(0, lBotZ - 6), st.landingBot.w, st.landingBot.h, Math.min(6, lBotZ), '#d6d2c3', '#eae7da');
     for (let i = 0; i < nBot; i++) {
       stepIdx++;
       const sx0 = st.stairBot.x + i * (st.stairBot.w / nBot);
-      b.addBox(sx0, st.stairBot.y, 0, st.stairBot.w / nBot, st.stairBot.h, Math.min(fh, stepIdx * stepH), '#dcd8ca', '#ece9dd');
+      addFloatingTread(sx0, st.stairBot.y, st.stairBot.w / nBot, st.stairBot.h, Math.min(fh, stepIdx * stepH));
     }
   }
 

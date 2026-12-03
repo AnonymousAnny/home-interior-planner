@@ -85,7 +85,8 @@ const houseDefaults={
   firstFloorBaths:'baths',
   showRoofBelow:true,
   furn:{
-    dining:{dx:18,dy:18,w:48,h:36,r:0},
+    dining:{dx:10,dy:20,w:60,h:38,r:0},
+    diningBasin:{dx:26,dy:102,w:34,h:18,r:0},
     kitchen:{dx:60,dy:6,w:24,h:78,r:0},
     tvChair:{dx:38,dy:12,w:28,h:28,r:0},
     tvTable:{dx:0,dy:6,w:18,h:40,r:0},
@@ -117,7 +118,8 @@ const houseRanges={
   sideDoorW:[28,72]
 };
 const houseFurnMeta={
-  dining:['Dining table','desk','#ead9bc'],
+  dining:['Dining table (6-person)','desk','#ead9bc'],
+  diningBasin:['Box-cupboard washbasin','window','#d8e9ec'],
   kitchen:['Kitchen counter','wardrobe','#d2dfd0'],
   tvChair:['TV room chair','chair','#d4dcd4'],
   tvTable:['TV on table','tv','#dfd7c5'],
@@ -135,7 +137,7 @@ const houseFurnMeta={
   f1Bed3Ward:['1st floor front wardrobe','wardrobe','#ead7b2']
 };
 const houseFurnFloor={
-  dining:'ground',kitchen:'ground',tvChair:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',washer:'ground',reservoir:'ground',
+  dining:'ground',diningBasin:'ground',kitchen:'ground',tvChair:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',washer:'ground',reservoir:'ground',
   f1Lounge:'first',f1LivingSofa:'first',f1Bed3:'first',f1Bed3Ward:'first'
 };
 const houseFurnKeys=Object.keys(houseFurnMeta);
@@ -262,7 +264,7 @@ try{
   if(cache&&typeof cache==='object'){
     if(validHouse(cache.house)){
       house=loadHouse(cache.house);
-      const legacyV1={kitchen:{dx:60,dy:6,w:24,h:84,r:0},tvBed:{dx:16,dy:0,w:60,h:78,r:0},bed1:{dx:42,dy:0,w:72,h:84,r:0},bed2:{dx:42,dy:0,w:72,h:84,r:0}};
+      const legacyV1={dining:{dx:18,dy:18,w:48,h:36,r:0},kitchen:{dx:60,dy:6,w:24,h:84,r:0},tvBed:{dx:16,dy:0,w:60,h:78,r:0},bed1:{dx:42,dy:0,w:72,h:84,r:0},bed2:{dx:42,dy:0,w:72,h:84,r:0}};
       for(const [k,o] of Object.entries(legacyV1)){
         const f=house.furn[k];
         if(f&&f.dx===o.dx&&f.dy===o.dy&&f.w===o.w&&f.h===o.h&&f.r===o.r)house.furn[k]=clone(houseDefaults.furn[k]);

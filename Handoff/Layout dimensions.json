@@ -426,7 +426,7 @@
       }
     },
     "stairs": {
-      "type": "U-wrap two-L staircase",
+      "type": "U-wrap two-L hanging staircase (open space underneath)",
       "directions": [
         "left",
         "down",
@@ -436,7 +436,8 @@
       "risers": 17,
       "treads": 16,
       "riser_in": 7.06,
-      "tread_in": 13.88
+      "tread_in": 13.88,
+      "note": "Cantilevered/hanging concrete flights with open space beneath stairs"
     },
     "entrances": {
       "sideDoor": {
@@ -481,6 +482,8 @@
       {"from": "veranda", "to": "bed2", "wall_y_in": 114, "x1_in": 484, "x2_in": 514, "span_in": 30, "type": "door"}
     ],
     "ground_floor_furniture": {
+      "dining": {"dx_in": 10, "dy_in": 20, "w_in": 60, "h_in": 38, "r_deg": 0, "type": "6-person dining table"},
+      "diningBasin": {"dx_in": 26, "dy_in": 102, "w_in": 34, "h_in": 18, "r_deg": 0, "location": "outer bathroom wall between Bath 1 and Bath 2 beneath hanging stairs"},
       "kitchen": {"dx_in": 60, "dy_in": 6, "w_in": 24, "h_in": 78, "r_deg": 0},
       "tvChair": {"dx_in": 38, "dy_in": 12, "w_in": 28, "h_in": 28, "r_deg": 0},
       "tvTable": {"dx_in": 0, "dy_in": 6, "w_in": 18, "h_in": 40, "r_deg": 0},

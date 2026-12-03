@@ -62,7 +62,7 @@ function houseGeometry() {
 }
 
 function houseFurnRoom(id, g = houseGeometry()) {
-  if (id === 'dining') return { x: g.diningX, y: g.stairW, w: g.diningW + g.blueW, h: g.diningH };
+  if (id === 'dining' || id === 'diningBasin') return { x: g.diningX, y: g.stairW, w: g.diningW + g.blueW, h: g.upperLeftH - g.stairW };
   const map = {
     kitchen: g.zones.kitchen,
     tvChair: g.zones.tvRoom,
@@ -185,9 +185,9 @@ function houseStairsSvg(g, floor) {
   const nBot = nTop;
   const nLeft = Math.max(2, treads - nTop - nBot);
 
-  let s = '<g aria-label="U-wrap concrete staircase">';
+  let s = `<g aria-label="U-wrap hanging concrete staircase"${floor === 'ground' ? ' opacity=".56"' : ''}>`;
   for (const b of [landingTop, stairTop, stairLeft, landingBot, stairBot]) {
-    s += rect(b.x, b.y, b.w, b.h, '#ebe8dc', '#8f9689', .6);
+    s += rect(b.x, b.y, b.w, b.h, '#ebe8dc', '#8f9689', .6, 0).replace('/>', floor === 'ground' ? ' stroke-dasharray="2.5 1.8"/>' : '/>');
   }
   for (const b of [landingTop, landingBot]) {
     s += rect(b.x + 2, b.y + 2, b.w - 4, b.h - 4, '#e3dfd1', '#b4b8aa', .45);
@@ -223,6 +223,7 @@ function houseStairsSvg(g, floor) {
   if (floor === 'ground') {
     s += rect(g.blueX - 18, ty - 5.5, 15, 11, '#f7f5eb', '#5d7362', .5, 1.5);
     s += wording(g.blueX - 10.5, ty, 'UP', 6, 'fill="#354e3f" font-weight="700"');
+    s += wording(stairBot.x + stairBot.w * .45, stairBot.y + 7, 'HANGING · OPEN BELOW', 4.3, 'fill="#556657" font-weight="650"');
   } else {
     s += rect(g.blueX - 18, by - 5.5, 15, 11, '#dceef9', '#2c7fb8', .6, 1.5);
     s += wording(g.blueX - 10.5, by, 'DN', 6, 'fill="#1d5f8d" font-weight="700"');
@@ -245,9 +246,10 @@ function houseStairsSvg(g, floor) {
 
 function groundFurnArt(id, w, h) {
   if (id === 'dining') {
-    const ci = Math.min(5.5, h * .17), cw = Math.min(13, w * .26);
+    const ci = Math.min(5.5, h * .16), xs = w >= 54 ? [w * .2, w * .5, w * .8] : [w * .28, w * .72];
+    const cw = Math.min(12.5, w / xs.length * .54);
     let s = '';
-    for (const cx of [w * .28, w * .72]) {
+    for (const cx of xs) {
       s += rect(cx - cw / 2, .4, cw, ci + 1.5, '#c8d6c4', '#637862', .7, 1.6);
       s += line(cx - cw / 2 + 1.5, 1.8, cx + cw / 2 - 1.5, 1.8, '#556a54', 1.2);
       s += rect(cx - cw / 2, h - ci - 1.9, cw, ci + 1.5, '#c8d6c4', '#637862', .7, 1.6);
@@ -255,6 +257,17 @@ function groundFurnArt(id, w, h) {
     }
     s += rect(1, ci, w - 2, h - 2 * ci, '#ead9bc', '#7b6447', .85, 2.2);
     s += rect(3, ci + 2, w - 6, h - 2 * ci - 4, 'none', '#c4ae8c', .45, 1.4);
+    return s;
+  }
+
+  if (id === 'diningBasin') {
+    let s = rect(.4, .4, w - .8, h - .8, '#dfd3be', '#6c5a44', .9, 1.6);
+    s += line(w / 2, h - 3.5, w / 2, h - .8, '#8d7961', .65);
+    s += line(2, h - 1.5, w - 2, h - 1.5, '#9ec3c8', 1.2);
+    const bw = Math.min(20, w * .58), bh = Math.max(8, h - 6);
+    s += rect((w - bw) / 2, 2.4, bw, bh, '#f4f9fa', '#5a787e', .75, 2.2);
+    s += `<circle cx="${w / 2}" cy="${2.4 + bh * .48}" r="1.6" fill="#4f6c72"/>`;
+    s += line(w / 2, 2.4 + bh - 1, w / 2, 2.4 + bh - 4.2, '#415a60', 1.1);
     return s;
   }
 
@@ -402,13 +415,15 @@ function groundFurnSvg(id, g) {
   s += `<g transform="${transform({ x: b.x, y: b.y, w: o.w, h: o.h, r: o.r })}">${groundFurnArt(id, o.w, o.h)}</g>`;
   const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
   const shortTag = {
-    dining: 'Dining', kitchen: 'Counter', tvChair: 'Chair', tvTable: 'TV Table', tvFridge: 'Fridge', tvBed: 'Bed', tvAC: 'AC',
+    dining: 'Dining (6P)', diningBasin: 'Washbasin', kitchen: 'Counter', tvChair: 'Chair', tvTable: 'TV Table', tvFridge: 'Fridge', tvBed: 'Bed', tvAC: 'AC',
     bed1: 'Bed 1', bed2: 'Bed 2', bed2AC: 'AC', washer: 'Washer', reservoir: 'Reservoir',
     f1Lounge: 'Pantry / Desk', f1LivingSofa: 'Living Sofa', f1Bed3: 'Front Bed', f1Bed3Ward: 'Wardrobe'
   }[id];
   if (id === 'dining') {
-    s += rect(cx - 14, cy - 5, 28, 10, '#f4ebd7', '#b39d79', .35, 1.5);
-    s += wording(cx, cy, shortTag, 5.8, 'fill="#5a4834" font-weight="650"');
+    s += rect(cx - 17, cy - 5, 34, 10, '#f4ebd7', '#b39d79', .35, 1.5);
+    s += wording(cx, cy, shortTag, 5.4, 'fill="#5a4834" font-weight="650"');
+  } else if (id === 'diningBasin') {
+    s += wording(cx, cy + 5.5, shortTag, 4.4, 'fill="#304850" font-weight="650" stroke="#e4eef0" stroke-width="1.4" paint-order="stroke"');
   } else if (id === 'bed1' || id === 'bed2' || id === 'tvBed' || id === 'f1Bed3') {
     s += wording(cx, cy + 4, shortTag, 6.8, 'fill="#5c4739" font-weight="650"');
     s += wording(cx, cy + 12.5, `${ft(o.w)} × ${ft(o.h)}`, 5.4, 'fill="#725a49"');
@@ -624,9 +639,9 @@ function houseSvgParts(floor, printOnly = false) {
       [g.utilityW + g.bath1W, g.upperLeftH, g.utilityW + g.bath1W, g.totalH]
     ];
     for (const [x1, y1, x2, y2] of wallsList) s += line(x1, y1, x2, y2, wallCol, 2.8);
-    s += line(g.diningX, g.stairW, g.blueX, g.stairW, '#758278', 1.1);
-    s += line(g.diningX, g.stairW, g.diningX, g.stairW + g.diningH, '#758278', 1.1);
-    s += line(g.diningX, g.stairW + g.diningH, g.blueX, g.stairW + g.diningH, '#758278', 1.1);
+    s += line(g.diningX, g.stairW, g.blueX, g.stairW, '#758278', 1, 'stroke-dasharray="3 2"');
+    s += line(g.diningX, g.stairW, g.diningX, g.stairW + g.diningH, '#758278', 1, 'stroke-dasharray="3 2"');
+    s += line(g.diningX, g.stairW + g.diningH, g.blueX, g.stairW + g.diningH, '#758278', 1, 'stroke-dasharray="3 2"');
   } else {
     const rightIsBed3 = house.firstFloorRight !== 'terrace';
     const bathsBuilt = house.firstFloorBaths !== 'terrace';
@@ -669,8 +684,8 @@ function houseSvgParts(floor, printOnly = false) {
     s += houseSwingDoor(g.leftW + HOUSE_RIGHT.bed1W, HOUSE_RIGHT.topH + 4, 28, 0, 1, 1, 0);
     s += houseSwingDoor(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW + 4, HOUSE_RIGHT.topH, 30, 1, 0, 0, 1);
 
-    const b1DoorX = Math.min(g.utilityW + g.bath1W - 8, g.blueX - 8);
-    s += houseSwingDoor(b1DoorX, g.upperLeftH, 28, -1, 0, 0, 1);
+    const b1DoorX = Math.min(g.utilityW + g.bath1W - 30, g.blueX - 30);
+    s += houseSwingDoor(b1DoorX, g.upperLeftH, 26, -1, 0, 0, 1);
 
     const b2Start = Math.max(g.blueX, g.utilityW + g.bath1W);
     if (g.leftW - b2Start >= 24) {
@@ -925,7 +940,8 @@ function houseInspector() {
     const canRot = b.h <= room.w && b.w <= room.h;
     content += `<div class="rotation-row"><h3 class="mini-title">Orientation</h3><div><span class="angle">${o.r}°</span><button id="rotate" class="rotate" ${canRot ? '' : 'disabled'} title="${canRot ? 'Turn clockwise by 90 degrees' : 'This rotation exceeds the room dimensions'}">${svgIcon('rotate')}Rotate 90°</button></div></div>`;
     const hints = {
-      dining: 'Placed inside the U-wrap stair pocket and openly connected blue zone — drag across either zone.',
+      dining: '6-person dining table placed in the dining pocket & open under-stair space — drag anywhere up to the open blue zone.',
+      diningBasin: 'Box-cupboard style washbasin along the outer bathroom wall between Bath 1 & Bath 2 beneath the hanging stairs.',
       kitchen: 'Placed in the 7′ × 9′ 6″ ground kitchen. Leaves passage to the TV room and Bedroom 1.',
       tvChair: 'Single chair inside the 13′ × 9′ 6″ ground TV / living room (no sofa).',
       tvTable: 'TV placed on a table along the kitchen dividing wall facing the daybed.',
