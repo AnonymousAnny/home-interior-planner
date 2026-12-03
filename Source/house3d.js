@@ -159,8 +159,26 @@ class Scene3DBuilder {
   }
 }
 
-function addFurn3D(b, x, y, w, h, zBase, id, fullObj) {
-  const cut = view3dOpts.cutWalls;
+function addTinSheetRoof(b, x0, y0, x1, y1, z0, z1, thick = 1.4, ribStep = 12) {
+  const topCol = hexRgb('#8fa3a9'), botCol = hexRgb('#73868c'), edgeCol = hexRgb('#62757b'), ribCol = hexRgb('#758a91');
+  const t00 = b.pt(x0, y0, z0), t10 = b.pt(x1, y0, z1), t11 = b.pt(x1, y1, z1), t01 = b.pt(x0, y1, z0);
+  const b00 = b.pt(x0, y0, z0 - thick), b10 = b.pt(x1, y0, z1 - thick), b11 = b.pt(x1, y1, z1 - thick), b01 = b.pt(x0, y1, z0 - thick);
+  b.addQuad(t00, t01, t11, t10, topCol, true);
+  b.addQuad(b00, b10, b11, b01, botCol, false);
+  b.addQuad(b01, b11, t11, t01, edgeCol, true);
+  b.addQuad(b10, b00, t00, t10, edgeCol, true);
+  b.addQuad(b11, b10, t10, t11, edgeCol, true);
+  b.addQuad(b00, b01, t01, t00, edgeCol, true);
+  for (let yr = y0 + ribStep * 0.5; yr <= y1 - 2.5; yr += ribStep) {
+    const r00 = b.pt(x0 + 0.4, yr - 1.1, z0 + 0.7), r10 = b.pt(x1 - 0.4, yr - 1.1, z1 + 0.7);
+    const r11 = b.pt(x1 - 0.4, yr + 1.1, z1 + 0.7), r01 = b.pt(x0 + 0.4, yr + 1.1, z0 + 0.7);
+    b.addQuad(r00, r01, r11, r10, ribCol, true);
+  }
+}
+
+function addFurn3D(b, x, y, w, h, zBase, id, fullObj, opts = view3dOpts) {
+  const cut = opts.cutWalls ?? view3dOpts.cutWalls;
+  const showTinRoof = opts.tinRoof !== false;
   const maxZ = z => cut ? Math.min(z, 43) : z;
   const rotBox = (lx, ly, lw, lh, z0, zh, col, top = null) => {
     const r = fullObj.r || 0;
@@ -264,10 +282,23 @@ function addFurn3D(b, x, y, w, h, zBase, id, fullObj) {
     return;
   }
   if (id === 'bikeShed') {
-    const postH = cut ? 44 : 84;
+    const ridgeH = showTinRoof ? (cut ? 78 : 88) : 46;
+    const eaveH = ridgeH - 10;
     b.addBox(x, y, zBase, w, h, 1.5, '#cfd4cf', '#e1e5e0');
-    for (const [px, py] of [[x + 1, y + 1], [x + w - 4, y + 1], [x + 1, y + h - 4], [x + w - 4, y + h - 4]]) {
-      b.addBox(px, py, zBase + 1.5, 3, 3, postH, '#4c5b50', '#607264');
+    for (const [px, py, ph] of [
+      [x + 1, y + 1, ridgeH - 1.5],
+      [x + 1, y + h - 4, ridgeH - 1.5],
+      [x + w - 4, y + 1, eaveH - 1.5],
+      [x + w - 4, y + h - 4, eaveH - 1.5]
+    ]) {
+      b.addBox(px, py, zBase + 1.5, 3, 3, ph, '#4c5b50', '#607264');
+    }
+    // South corrugated tin side cladding, low west safety skirt & north entry fascia bar (entry open on north)
+    b.addBox(x + 1.5, y + h - 2.5, zBase + 1.5, w - 3, 2, Math.max(24, eaveH - 3), '#97a8ae', '#75888e');
+    b.addBox(x + 0.5, y + 4, zBase + 1.5, 1.8, h - 8, 24, '#8b9ca2', '#708288');
+    if (showTinRoof) {
+      b.addBox(x + 3.5, y + 1, zBase + eaveH - 4.5, w - 7, 2, 4, '#6a7d84', '#7f939a');
+      b.addBox(x + w - 3, y + 3, zBase + eaveH - 3.5, 2, h - 6, 3.5, '#6a7d84', '#7f939a');
     }
     const nBikes = h >= 68 ? 2 : 1;
     const ys = nBikes === 2 ? [y + h * 0.34, y + h * 0.72] : [y + h * 0.54];
@@ -279,11 +310,8 @@ function addFurn3D(b, x, y, w, h, zBase, id, fullObj) {
       b.addBox(bx0 + 14, cy - 4, zBase + 22, bl * 0.38, 8, 4, '#7d5f46', '#947357');
       b.addBox(bx0 + bl - 16, cy - 9, zBase + 25, 2.5, 18, 3, '#333f39');
     }
-    if (!cut) {
-      const zHigh = zBase + 92, zLow = zBase + 80;
-      const p00 = b.pt(x - 2, y - 2, zHigh), p10 = b.pt(x + w + 2, y - 2, zLow);
-      const p11 = b.pt(x + w + 2, y + h + 2, zLow), p01 = b.pt(x - 2, y + h + 2, zHigh);
-      b.addQuad(p00, p01, p11, p10, hexRgb('#8ea0a6'), true);
+    if (showTinRoof) {
+      addTinSheetRoof(b, x - 2, y - 2, x + w + 2, y + h + 2, zBase + ridgeH, zBase + eaveH, 1.4, 12);
     }
     return;
   }
@@ -415,7 +443,7 @@ function buildHouse3DScene(opts = view3dOpts) {
     b.addWallSpan(g.utilityW + g.bath1W, g.upperLeftH, g.utilityW + g.bath1W, g.totalH, 0, wh, 5, [], '#ebe8df', '#44594d');
 
     b.setGroup('Tin_Shed_Bay');
-    const tinH = opts.cutWalls ? 46 : 98;
+    const tinH = opts.tinRoof !== false ? (opts.cutWalls ? 84 : 98) : (opts.cutWalls ? 46 : 98);
     const tinDoorY = Math.min(82, g.reservoirY - 34);
     b.addWallSpan(0, 0, 0, g.totalH, 0, tinH, 5, [
       { kind: 'win', t0: 16, t1: 48, sill: 28, head: 42 },
@@ -424,12 +452,12 @@ function buildHouse3DScene(opts = view3dOpts) {
     b.addBox(0, 0, 0, g.utilityW, 4, tinH, '#dce2df', '#617275');
     b.addBox(0, g.totalH - 4, 0, g.utilityW, 4, tinH, '#dce2df', '#617275');
     b.addWallSpan(0, g.reservoirY, g.utilityW, g.reservoirY, 0, tinH, 4, [{ kind: 'door', t0: 14, t1: 36 }], '#dce2df', '#617275');
-    if (opts.tinRoof && (!show1 || !opts.cutWalls)) {
-      // Sloped tin roof panels above the ground-only utility bay
-      const zLow = 100, zHigh = 115;
-      const q = (p0, p1, p2, p3, c) => b.addQuad(p0, p1, p2, p3, hexRgb(c), true);
-      const p00 = b.pt(0, 0, zLow), p10 = b.pt(g.utilityW, 0, zHigh), p11 = b.pt(g.utilityW, g.totalH, zHigh), p01 = b.pt(0, g.totalH, zLow);
-      q(p00, p01, p11, p10, '#8ea0a6');
+    if (opts.tinRoof !== false) {
+      if (opts.cutWalls) {
+        // Neat upper tin gable fascia strip so sloped roof rests cleanly against the concrete core above the 46" cut line
+        b.addBox(g.utilityW - 2.5, 0, wh, 2.5, g.totalH, tinH + 9 - wh, '#cfd7d9', '#617275');
+      }
+      addTinSheetRoof(b, -2, -2, g.utilityW + 1, g.totalH + 2, tinH - 1, tinH + 11, 1.5, 14);
     }
     if (!show1 && !opts.cutWalls && g.stairInset >= 6) {
       b.setGroup('Washbasin_Ceiling_Soffit');
@@ -440,7 +468,7 @@ function buildHouse3DScene(opts = view3dOpts) {
       b.setGroup('Ground_Furniture_And_AC');
       for (const fid of houseFurnKeys.filter(k => houseFurnFloor[k] === 'ground' && (k !== 'bikeShed' || (house.showSite !== false && g.frontYardW >= 24)))) {
         const bf = groundFurnBounds(fid, g);
-        addFurn3D(b, bf.x, bf.y, bf.w, bf.h, 0, fid, house.furn[fid]);
+        addFurn3D(b, bf.x, bf.y, bf.w, bf.h, 0, fid, house.furn[fid], opts);
       }
       b.addBox(z.bath1.x + 4, z.bath1.y + 4, 0, 20, 20, 2, '#d5e6ea');
       b.addBox(z.bath2.x + 4, z.bath2.y + 4, 0, 20, 20, 2, '#d5e6ea');
@@ -791,6 +819,7 @@ function view3dInspector() {
         </select>
       </label>
       <label><input id="v3dCutWalls" type="checkbox" ${view3dOpts.cutWalls ? 'checked' : ''} style="width:auto;height:auto;display:inline;margin-right:6px">Cutaway half-walls</label>
+      <label><input id="v3dTinRoof" type="checkbox" ${view3dOpts.tinRoof !== false ? 'checked' : ''} style="width:auto;height:auto;display:inline;margin-right:6px">Show both tin roofs</label>
       <label><input id="v3dRoof" type="checkbox" ${view3dOpts.showRoof ? 'checked' : ''} style="width:auto;height:auto;display:inline;margin-right:6px">Show 1st-fl roof slab</label>
     `)}
     ${section('Camera views', 'orbit & zoom', `

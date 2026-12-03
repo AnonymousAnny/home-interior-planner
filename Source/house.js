@@ -493,9 +493,9 @@ function groundFurnSvg(id, g) {
   } else if (id === 'tvFridge') {
     s += wording(cx - 1, cy, 'Fridge', 5.2, 'fill="#334a54" font-weight="650"');
   } else if (id === 'bikeShed') {
-    s += rect(cx - 32, b.y + 4, 64, 15, '#eef1ed', '#b4bfb7', .45, 1.5);
-    s += wording(cx, b.y + 9.5, 'Bike Garage (Tin)', 5.0, 'fill="#34463b" font-weight="700"');
-    s += wording(cx, b.y + 15.5, `${ft(o.w)} × ${ft(o.h)}`, 4.3, 'fill="#55665a"');
+    s += rect(cx - 34, b.y + 4, 68, 16, '#eef1ed', '#b4bfb7', .45, 1.5);
+    s += wording(cx, b.y + 9.5, 'TIN SHED · BIKE', 4.6, 'fill="#34463b" font-weight="700"');
+    s += wording(cx, b.y + 16, `Garage · ${ft(o.w)} × ${ft(o.h)}`, 4.1, 'fill="#55665a"');
   } else if (id === 'f1Lounge') {
     s += wording(cx + 5, cy + 5, 'Study / Pantry', 4.8, 'fill="#384e3b" font-weight="650"');
   } else if (id === 'f1Bed3Ward') {

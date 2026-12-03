@@ -160,6 +160,7 @@ $('inspector').addEventListener('change',e=>{
   if(view==='view3d'){
     if(e.target.id==='v3dFloors')view3dOpts.floors=e.target.value;
     else if(e.target.id==='v3dCutWalls')view3dOpts.cutWalls=e.target.checked;
+    else if(e.target.id==='v3dTinRoof')view3dOpts.tinRoof=e.target.checked;
     else if(e.target.id==='v3dRoof')view3dOpts.showRoof=e.target.checked;
     renderHouse3D();view3dMetrics();return;
   }
