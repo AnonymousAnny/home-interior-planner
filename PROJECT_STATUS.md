@@ -26,9 +26,10 @@
    - **Phase 3B (New 55″ TV + 1.5T AC + Fan, if not reusing):** `₹78,000 – ₹1,02,000` (Standard: **`₹87,500`**).
    - **Phase 3C (Starter Joinery Allowance for Study/Pantry, Family Living & Front Bedroom):** `₹1,45,000 – ₹2,25,000` (Standard: **`₹1,75,000`**).
 
-4. **Interactive 3D Model (`3D Model` Tab + `.obj`) & Live Budget Calculator (`1st-Fl Cost (₹)` Tab):**
+4. **Interactive 3D Model (`3D Model` Tab + `.obj`) & Live Budget Calculator (`1st-Fl Cost (₹)` Tab) + Full-Width Canvas:**
    - Built zero-dependency offline WebGL 3D architectural viewer ([Source/house3d.js](Source/house3d.js)) synced live to all 2D plan edits, with cutaway dollhouse/full-height toggle, orbit/zoom/pan, camera presets, and `.obj` download matching [Handoff/House ground and first floor - 3D.obj](Handoff/House%20ground%20and%20first%20floor%20-%203D.obj).
    - Built live interactive INR BOQ tab ([Source/costs.js](Source/costs.js)) with Economy/Standard/Premium finish tiers, AAC vs Clay Brick toggle, staircase/appliances/starter-furniture switches, contingency %, and `.csv` export matching [Handoff/First floor cost estimate - INR.csv](Handoff/First%20floor%20cost%20estimate%20-%20INR.csv).
+   - Stretched the webpage layout edge-to-edge (`width: 100%`) with larger default canvas heights (`62–65vh`, up to `780px`) so 2D plans, 3D model, cost sheet, and wall elevations fill wide screens generously.
 
 ---
 
