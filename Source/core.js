@@ -248,7 +248,7 @@ function loadPlan(items){
   if(!oldFan && next.tv.wall==='bottom' && next.tv.offset===34 && next.tv.span===40 && next.tv.depth===2)next.tv=clone(defaults.tv);
   fit(next.fan);return next;
 }
-const views=['ground','first','floor','ceiling'];
+const views=['ground','first','floor','ceiling','view3d','costs'];
 let state=loadPlan(embed?.items);
 let house=loadHouse(embed?.house);
 let view=views.includes(embed?.view)?embed.view:(embed?.ceilingView===true?'ceiling':(embed?.items?'floor':'ground'));

@@ -26,17 +26,16 @@
    - **Phase 3B (New 55″ TV + 1.5T AC + Fan, if not reusing):** `₹78,000 – ₹1,02,000` (Standard: **`₹87,500`**).
    - **Phase 3C (Starter Joinery Allowance for Study/Pantry, Family Living & Front Bedroom):** `₹1,45,000 – ₹2,25,000` (Standard: **`₹1,75,000`**).
 
+4. **Interactive 3D Model (`3D Model` Tab + `.obj`) & Live Budget Calculator (`1st-Fl Cost (₹)` Tab):**
+   - Built zero-dependency offline WebGL 3D architectural viewer ([Source/house3d.js](Source/house3d.js)) synced live to all 2D plan edits, with cutaway dollhouse/full-height toggle, orbit/zoom/pan, camera presets, and `.obj` download matching [Handoff/House ground and first floor - 3D.obj](Handoff/House%20ground%20and%20first%20floor%20-%203D.obj).
+   - Built live interactive INR BOQ tab ([Source/costs.js](Source/costs.js)) with Economy/Standard/Premium finish tiers, AAC vs Clay Brick toggle, staircase/appliances/starter-furniture switches, contingency %, and `.csv` export matching [Handoff/First floor cost estimate - INR.csv](Handoff/First%20floor%20cost%20estimate%20-%20INR.csv).
+
 ---
 
-## 2. Next Plan (To Resume in Next Session)
+## 2. Next Plan (User Measurements & Final 3D Reorganization)
 
 1. **Collect Exact Left-Wing & Site Measurements (from user):**
    - Site-verify provisional left-wing dimensions: Tin-shed bay width (`6′` assumed), U-wrap stair width (`3′ 6″` / `42″`), Dining pocket (`6′ × 6′ 6″`), Blue Space width (`4′ 6″`), Bath 1 & Bath 2 (`7′ × 6′` each), floor-to-ceiling slab height (`10′` assumed), and Side/Main Entrance widths/positions.
    - Structural engineer check on existing Ground Veranda slab/pillars where the `16′` 1st-floor Master Bedroom wall shifts `3′` forward (transfer beam & lightweight `4″–5″` AAC walls).
 2. **Collect Room-by-Room Object Inventory (from user):**
-   - Receive exact furniture, wardrobes, TV units, study/pantry items, appliances, and dimensions for **Ground Kitchen, Dining, Utility/Reservoir** and **1st-Floor Upper Study/Pantry, Family Living Lounge, Front Bedroom, Linen/Utility, Bath**.
-   - Optimize placement and suggest space-saving reorganizations across every room in the interactive planner.
-3. **Build Interactive 3D Model + `.obj` / Texture Export:**
-   - Add a live **3D View tab** inside the offline/hosted web planner (rendering Ground Floor, 1st Floor, Tin Shed roof, U-wrap stairs, railings, lighting, and all room furniture in interactive 3D orbit/walkthrough) plus downloadable `.obj` / 3D assets, while syncing all CAD DXF, SVGs, CSVs, JSON, and PDFs.
-4. **Integrate Cost Calculator & Custom Quantity Updates:**
-   - Refine `First floor cost estimate - INR.csv` (and optionally add an in-app Cost Estimator breakdown) once actual contractor quotes, stair existence, and AAC vs `5″` brick preference are confirmed.
+   - Receive exact furniture, wardrobes, TV units, study/pantry items, appliances, and dimensions for **Ground Kitchen, Dining, Utility/Reservoir** and **1st-Floor Upper Study/Pantry, Family Living Lounge, Front Bedroom, Linen/Utility, Bath** so we update both 2D and 3D views and suggest ergonomic reorganizations.

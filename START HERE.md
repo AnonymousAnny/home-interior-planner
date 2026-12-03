@@ -1,6 +1,6 @@
 # Complete house, bedroom & balcony interior project
 
-Open **[index.html](index.html)** or **[Bedroom and Balcony Planner.html](Bedroom%20and%20Balcony%20Planner.html)** in a browser for the interactive four-tab planner (**Ground floor**, **1st floor**, **Bedroom floor**, and **Bedroom ceiling**), wall elevations, and lighting scene controls. Open **[House and Bedroom Design Set.pdf](House%20and%20Bedroom%20Design%20Set.pdf)** for the complete **7-sheet issue**, or **[Bedroom Interior Design Set.pdf](Bedroom%20Interior%20Design%20Set.pdf)** for the **5-sheet bedroom-only issue**. All plans, lighting scenes, and elevations work offline; external design reference links require an internet connection.
+Open **[index.html](index.html)** or **[Bedroom and Balcony Planner.html](Bedroom%20and%20Balcony%20Planner.html)** in a browser for the interactive six-tab planner (**Ground floor**, **1st floor**, **Bedroom floor**, **Bedroom ceiling**, **3D Model** with `.obj` export, and **1st-Fl Cost (₹)** live BOQ calculator), wall elevations, and lighting scene controls. Open **[House and Bedroom Design Set.pdf](House%20and%20Bedroom%20Design%20Set.pdf)** for the complete **7-sheet issue**, or **[Bedroom Interior Design Set.pdf](Bedroom%20Interior%20Design%20Set.pdf)** for the **5-sheet bedroom-only issue**. All plans, 3D WebGL view, cost calculator, lighting scenes, and elevations work offline; external design reference links require an internet connection.
 
 ---
 
@@ -74,6 +74,7 @@ Use smoked oak, warm ivory plaster, sage linen, brushed/aged bronze, and pale-oa
   - **[Handoff/Lighting fixture schedule.csv](Handoff/Lighting%20fixture%20schedule.csv)** — `L1–L9` fixture quantities, color temperature/CRI, and placement specifications.
   - **[Handoff/Lighting scene presets.csv](Handoff/Lighting%20scene%20presets.csv)** — starting dimmer percentages for all six lighting scenes.
 - **CAD & vector exports (`Handoff/` and `Handoff/Vector drawings/`):**
+  - **[Handoff/House ground and first floor - 3D.obj](Handoff/House%20ground%20and%20first%20floor%20-%203D.obj)** — Wavefront 3D architectural mesh in metres (`1 in = 0.0254 m`) of both Ground & 1st floors, sloped tin-shed roof, U-wrap stairs, ACs, furniture, and Option 1 Master Suite (`1,699` quads, `6,796` vertices).
   - **[Handoff/House ground and first floor - millimetres.dxf](Handoff/House%20ground%20and%20first%20floor%20-%20millimetres.dxf)** — complete Ground & First Floor CAD drawing in millimetres (`AC1024`, layers `A-WALL`, `A-TIN-SHED`, `A-STAIR`, `A-BLUE-HALL`, `A-DOOR`, `A-OPEN`, `A-BALCONY`, `A-FURN`, `A-TEXT`, `A-DIM`).
   - **[Handoff/Bedroom floor and ceiling - millimetres.dxf](Handoff/Bedroom%20floor%20and%20ceiling%20-%20millimetres.dxf)** — layered bedroom CAD drawing in millimetres (origin at lower-left finished inside corner; +Y toward top wall; layers `A-WALL`, `A-OPEN`, `A-DOOR`, `A-FURN`, `A-BALCONY`, `A-CEILING`, `E-FAN`, `E-LIGHTS`, `M-AC`, `A-TEXT`, `E-TEXT`).
   - **[Handoff/Vector drawings/Ground floor plan.svg](Handoff/Vector%20drawings/Ground%20floor%20plan.svg)** — complete ground floor vector plan (`46′ × 19′ 6″`).

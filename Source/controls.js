@@ -4,7 +4,15 @@ const options=(arr,value)=>arr.map(([key,name])=>`<option value="${key}" ${key==
 const dropdown=(key,name,value,arr)=>`<label>${name}<select id="edit-${key}" data-key="${key}">${options(arr,value)}</select></label>`;
 const section=(name,unit,content)=>`<section class="field-section"><div class="field-heading"><h3>${name}</h3><span class="unit">${unit}</span></div><div class="fields">${content}</div></section>`;
 const isHouseView=()=>view==='ground'||view==='first';
+function downloadBlob(name,text,type){
+  const blob=new Blob([text],{type}),link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);link.download=name;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+}
 function inspector(){
+  if(view==='view3d'){$('inspector').innerHTML=view3dInspector();return;}
+  if(view==='costs'){$('inspector').innerHTML=costInspector();return;}
   if(isHouseView()){$('inspector').innerHTML=houseInspector();return;}
   if(ceilingView){$('inspector').innerHTML=fanInspector();return;}
   const o=state[selected],info=meta[selected],wall='wall' in o;
@@ -40,7 +48,21 @@ function updateMetricPanel(a){
   $('alerts').innerHTML=hasIssues?'<ul>'+a.issues.map(issue=>`<li>${issue}</li>`).join('')+'</ul>':'';
 }
 function updateIntro(){
-  if(isHouseView()){
+  if(view==='view3d'){
+    const g=houseGeometry();
+    $('introEyebrow').textContent='Interactive 3D architecture model';
+    $('introTitle').textContent='Complete house in 3D';
+    $('introMeta').innerHTML=`<b>${ft(g.totalW)} × ${ft(g.totalH)}</b><span class="dot">/</span><span>Ground + 1st floor + Tin shed</span><span class="dot">/</span><span>Option 1 Master Suite</span>`;
+    $('introNote').textContent='Live-synced to 2D plans';
+    $('introNote').title='Edits on Ground floor, 1st floor, and Bedroom floor appear here immediately.';
+  }else if(view==='costs'){
+    const c=computeFirstFloorCosts();
+    $('introEyebrow').textContent='Belghoria / Kamarhati · Kolkata 700056';
+    $('introTitle').textContent='1st-floor cost estimate';
+    $('introMeta').innerHTML=`<b>${c.roofSlabSqFt} sq ft 1st-floor slab</b><span class="dot">/</span><span>10″ ground brick + thin 1st-fl walls</span><span class="dot">/</span><span>Total ${fmtInr(c.total)}</span>`;
+    $('introNote').textContent='3-phase INR BOQ';
+    $('introNote').title='All rates reflect Greater Kolkata mid-range market pricing; verify brick-pillar footings on site.';
+  }else if(isHouseView()){
     const g=houseGeometry(),tinSqFt=Math.round((g.utilityW*g.totalH)/144),concSqFt=Math.round(((g.coreW+HOUSE_RIGHT.totalW)*g.totalH)/144);
     $('introEyebrow').textContent=view==='ground'?'Existing home · ground level':'1st floor expansion · concrete slab';
     $('introTitle').textContent=view==='ground'?'Ground floor plan':'First floor plan';
@@ -57,8 +79,15 @@ function updateIntro(){
 }
 function refresh(){
   const a=analyze();
-  renderDrawing(a);inspector();
-  if(isHouseView())houseMetrics(view);
+  const is2D=view!=='view3d'&&view!=='costs';
+  drawing.toggleAttribute('hidden',!is2D);
+  $('view3dHost').hidden=view!=='view3d';
+  $('costSheet').hidden=view!=='costs';
+  if(is2D)renderDrawing(a);
+  inspector();
+  if(view==='view3d'){renderHouse3D();view3dMetrics();}
+  else if(view==='costs'){renderCostSheet();costMetrics();}
+  else if(isHouseView())houseMetrics(view);
   else if(ceilingView)ceilingMetrics();
   else updateMetricPanel(a);
   updateIntro();
@@ -66,7 +95,11 @@ function refresh(){
   $('firstTab').setAttribute('aria-pressed',view==='first');
   $('floorTab').setAttribute('aria-pressed',view==='floor');
   $('ceilingTab').setAttribute('aria-pressed',view==='ceiling');
-  $('metricsTitle').textContent=isHouseView()?(view==='ground'?'Ground floor metrics':'1st floor metrics'):(ceilingView?'Ceiling dimensions':'Live clearances');
+  $('view3dTab').setAttribute('aria-pressed',view==='view3d');
+  $('costTab').setAttribute('aria-pressed',view==='costs');
+  $('boardTools').hidden=!is2D;
+  $('boardFootnote').innerHTML=view==='view3d'?`${svgIcon('move')}Drag to orbit · Scroll to zoom · Shift+drag to pan`:view==='costs'?`${svgIcon('sliders')}Adjust scope, tier & wall type on the right`:`${svgIcon('move')}Drag to move · Select to edit`;
+  $('metricsTitle').textContent=view==='view3d'?'3D model summary':view==='costs'?'1st-floor budget summary (INR)':isHouseView()?(view==='ground'?'Ground floor metrics':'1st floor metrics'):(ceilingView?'Ceiling dimensions':'Live clearances');
   $('dimsLabel').textContent=isHouseView()||ceilingView?'Dimensions':'Clearances';
   $('houseLegend').hidden=!isHouseView();
   $('floorLegend').hidden=view!=='floor';
@@ -101,11 +134,29 @@ $('groundTab').onclick=()=>setView('ground');
 $('firstTab').onclick=()=>setView('first');
 $('ceilingTab').onclick=()=>setView('ceiling');
 $('floorTab').onclick=()=>setView('floor');
+$('view3dTab').onclick=()=>setView('view3d');
+$('costTab').onclick=()=>setView('costs');
 function announce(text){$('announcement').textContent=text;}
 $('undo').onclick=()=>undoRedo(false);$('redo').onclick=()=>undoRedo(true);
 $('gridToggle').onclick=()=>{grid=!grid;save();refresh();};
 $('dimToggle').onclick=()=>{dimensions=!dimensions;save();refresh();};
 $('inspector').addEventListener('change',e=>{
+  if(view==='view3d'){
+    if(e.target.id==='v3dFloors')view3dOpts.floors=e.target.value;
+    else if(e.target.id==='v3dCutWalls')view3dOpts.cutWalls=e.target.checked;
+    else if(e.target.id==='v3dRoof')view3dOpts.showRoof=e.target.checked;
+    renderHouse3D();view3dMetrics();return;
+  }
+  if(view==='costs'){
+    if(e.target.id==='costTier')costState.tier=e.target.value;
+    else if(e.target.id==='costMasonry')costState.masonry=e.target.value;
+    else if(e.target.id==='costStairs')costState.includeStairs=e.target.checked;
+    else if(e.target.id==='costMasterFurn')costState.includeMasterFurn=e.target.checked;
+    else if(e.target.id==='costAppliances')costState.includeAppliances=e.target.checked;
+    else if(e.target.id==='costOtherFurn')costState.includeOtherFurn=e.target.checked;
+    else if(e.target.id==='costCont')costState.contingencyPct=clamp(Math.round(e.target.valueAsNumber||0),0,25);
+    refresh();return;
+  }
   if(e.target.id==='itemSelect'){selected=e.target.value;save();refresh();$('itemSelect').focus();return;}
   if(e.target.id==='houseSelect'){houseSelected=e.target.value;save();refresh();$('houseSelect').focus();return;}
   const input=e.target,key=input.dataset.key;
@@ -136,6 +187,32 @@ $('inspector').addEventListener('change',e=>{
   });
 });
 $('inspector').addEventListener('click',e=>{
+  if(view==='view3d'){
+    const camBtn=e.target.closest('[data-cam]');
+    if(camBtn){
+      const cams={
+        iso:{yaw:-0.58,pitch:0.74,zoom:1.05,panX:0,panY:0,panZ:0},
+        front:{yaw:1.45,pitch:0.52,zoom:1.12,panX:20,panY:0,panZ:0},
+        suite:{floors:'first',yaw:0.55,pitch:0.78,zoom:2.1,panX:115,panY:0,panZ:-56},
+        top:{yaw:0,pitch:1.48,zoom:0.95,panX:0,panY:0,panZ:0}
+      };
+      Object.assign(view3dOpts,cams[camBtn.dataset.cam]||{});
+      if(camBtn.dataset.cam==='suite')$('v3dFloors').value='first';
+      renderHouse3D();view3dMetrics();return;
+    }
+    if(e.target.closest('#exportObjBtn')){
+      downloadBlob('House ground and first floor - 3D.obj',buildHouseObj(),'text/plain;charset=utf-8');
+      announce('Downloaded 3D Wavefront OBJ model.');
+    }
+    return;
+  }
+  if(view==='costs'){
+    if(e.target.closest('#exportCostCsvBtn')){
+      downloadBlob('First floor cost estimate - INR.csv',buildCostCsvString(),'text/csv;charset=utf-8');
+      announce('Downloaded customized 1st-floor cost estimate CSV.');
+    }
+    return;
+  }
   if(e.target.closest('#openBedroomBtn')){setView('floor');return;}
   if(e.target.closest('#centerFan')){change(()=>{state.fan.x=ROOM.w/2;state.fan.y=ROOM.h/2;});return;}
   if(!e.target.closest('#rotate'))return;
@@ -262,11 +339,10 @@ $('download').onclick=()=>{
   doc.querySelector('#embedded').textContent=JSON.stringify({edition:Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),items:state,house,selected:ceilingView?lastFloor:selected,houseSelected,grid,dimensions,ceilingView,view,scene:activeScene});
   doc.querySelector('#printPlans').innerHTML='';
   doc.querySelector('#drawing').innerHTML='';
+  doc.querySelector('#costSheet').innerHTML='';
   doc.querySelector('#inspector').innerHTML='';
   doc.querySelector('#resetDialog').removeAttribute('open');
-  const blob=new Blob(['<!doctype html>\n'+doc.outerHTML],{type:'text/html;charset=utf-8'});
-  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='House and bedroom - editable copy.html';
-  document.body.append(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(link.href),2000);announce('Downloaded an editable copy of this layout.');
+  downloadBlob('House and bedroom - editable copy.html','<!doctype html>\n'+doc.outerHTML,'text/html;charset=utf-8');
+  announce('Downloaded an editable copy of this layout.');
 };
-setupInterior();refresh();save();
+setupInterior();setup3DEvents();window.addEventListener('resize',()=>{if(view==='view3d')renderHouse3D();});refresh();save();
