@@ -296,6 +296,12 @@ function addFurn3D(b, x, y, w, h, zBase, id, fullObj) {
     b.addBox(x, y, zBase, w, h, 32, '#cad8c4', '#dce6d8');
     return;
   }
+  if (id === 'homeTemple') {
+    b.addBox(x, y, zBase, w, h, 24, '#c9aa76', '#e6d3ad');
+    b.addBox(x + 2, y + 2, zBase + 24, w - 4, h - 4, 14, '#efe1be', '#caa86f');
+    b.addBox(x + 4, y + 4, zBase + 38, w - 8, h - 8, 5, '#d4af6e', '#99743a');
+    return;
+  }
   if (id === 'tvAC' || id === 'bed2AC') {
     const acZ = view3dOpts.cutWalls ? 36 : 88;
     b.addBox(x, y, zBase + acZ, w, h, 10, '#d7e6ea', '#eef5f7');
@@ -394,7 +400,7 @@ function buildHouse3DScene(opts = view3dOpts) {
     ], '#ebe8df', '#44594d');
     b.addWallSpan(g.leftW, HOUSE_RIGHT.topH, g.totalW, HOUSE_RIGHT.topH, 0, wh, 5, [
       { kind: 'door', t0: 40, t1: 70, hingeEnd: true },
-      { kind: 'door', t0: HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW + 4, t1: HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW + 34 }
+      { kind: 'door', t0: HOUSE_RIGHT.totalW - 33, t1: HOUSE_RIGHT.totalW - 3, hingeEnd: true }
     ], '#ebe8df', '#44594d');
     b.addWallSpan(g.leftW + HOUSE_RIGHT.bed1W, HOUSE_RIGHT.topH, g.leftW + HOUSE_RIGHT.bed1W, g.totalH, 0, wh, 5, [
       { kind: 'door', t0: 4, t1: 32, outward: true }

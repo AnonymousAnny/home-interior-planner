@@ -26,7 +26,7 @@ These concrete rooms reflect site measurements and are locked in the planner:
   - **Veranda (ground):** **`6′ × 9′ 6″`** (`72″ × 114″`, `57 sq ft`) — outward-swinging double main entrance (`3′ 8″` / `44″` provisional width) with front window beside it on the east wall, plus doors to the TV room and Bedroom 2.
 - **Bottom row (`10′ 0″` / `120″` deep):**
   - **Bedroom 1 (ground):** **`13′ × 10′`** (`156″ × 120″`, `130 sq ft`) — doors from kitchen and to Bedroom 2; `6′ × 7′` bed at bottom-right (headboard on south wall).
-  - **Bedroom 2 (ground):** **`13′ × 10′`** (`156″ × 120″`, `130 sq ft`) — doors from veranda and Bedroom 1; `5′ × 7′` bed in bottom-right corner (headboard on east front wall) and overhead AC on the south outer wall.
+  - **Bedroom 2 (ground):** **`13′ × 10′`** (`156″ × 120″`, `130 sq ft`) — top-right corner door from veranda (`x = 519″–549″`) & door from Bedroom 1; `5′ × 7′` bed in bottom-right corner (headboard on east front wall), **home temple (`2′ × 1′ 6″`)** on the south AC wall beside the bed, and overhead AC on the south outer wall.
 - **First floor over the measured right wing:**
   - **Upper study / pantry** (optional toggle: open stair passage): **`7′ × 9′ 6″`** (`84″ × 114″`, `66.5 sq ft`) over the ground kitchen.
   - **1st-floor master bedroom:** **`16′ × 9′ 6″`** (`192″ × 114″`, `152 sq ft`) spanning over the `13′` TV room plus `3′` of the `6′` veranda below.

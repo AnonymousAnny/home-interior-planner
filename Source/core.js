@@ -101,7 +101,8 @@ const houseDefaults={
     tvAC:{dx:38,dy:0,w:34,h:8,r:0},
     bed1:{dx:82,dy:36,w:72,h:84,r:180},
     bed2:{dx:72,dy:60,w:60,h:84,r:90},
-    bed2AC:{dx:14,dy:112,w:34,h:8,r:180},
+    bed2AC:{dx:10,dy:112,w:34,h:8,r:180},
+    homeTemple:{dx:46,dy:102,w:24,h:18,r:0},
     washer:{dx:12,dy:16,w:28,h:28,r:0},
     reservoir:{dx:8,dy:32,w:48,h:52,r:0},
     bikeShed:{dx:6,dy:128,w:84,h:98,r:0},
@@ -141,6 +142,7 @@ const houseFurnMeta={
   bed1:['Bedroom 1 bed (6×7)','bed','#e9c6ad'],
   bed2:['Bedroom 2 bed (5×7)','bed','#e9c6ad'],
   bed2AC:['Bedroom 2 AC (overhead)','ac','#c9dee0'],
+  homeTemple:['Home temple (mandir)','plan','#efe2c4'],
   washer:['Washing machine (utility)','ac','#dce5e7'],
   reservoir:['Water reservoir & wash','window','#cbe0e4'],
   bikeShed:['Bike garage (tin shed)','plan','#dfe4df'],
@@ -150,7 +152,7 @@ const houseFurnMeta={
   f1Bed3Ward:['1st floor front wardrobe','wardrobe','#ead7b2']
 };
 const houseFurnFloor={
-  dining:'ground',diningBasin:'ground',kitchen:'ground',tvChair:'ground',tvChair2:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',washer:'ground',reservoir:'ground',bikeShed:'ground',
+  dining:'ground',diningBasin:'ground',kitchen:'ground',tvChair:'ground',tvChair2:'ground',tvTable:'ground',tvFridge:'ground',tvBed:'ground',tvAC:'ground',bed1:'ground',bed2:'ground',bed2AC:'ground',homeTemple:'ground',washer:'ground',reservoir:'ground',bikeShed:'ground',
   f1Lounge:'first',f1LivingSofa:'first',f1Bed3:'first',f1Bed3Ward:'first'
 };
 const houseFurnKeys=Object.keys(houseFurnMeta);

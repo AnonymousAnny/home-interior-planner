@@ -95,6 +95,7 @@ function houseFurnRoom(id, g = houseGeometry()) {
     bed1: g.zones.bed1,
     bed2: g.zones.bed2,
     bed2AC: g.zones.bed2,
+    homeTemple: g.zones.bed2,
     washer: g.zones.tinWasher,
     reservoir: g.zones.tinReservoir,
     bikeShed: g.zones.frontYard,
@@ -443,6 +444,16 @@ function groundFurnArt(id, w, h) {
     const x2 = Math.min(w - 2, d), y2 = Math.max(resY, resY + d - w + 2);
     if (x2 > x1 && y1 > y2) s += line(x1, y1, x2, y2, '#88b2bd', .45);
   }
+  if (id === 'homeTemple') {
+    let s = rect(.4, .4, w - .8, h - .8, '#efe2c4', '#7e6238', .9, 1.8);
+    s += rect(2, 3.5, w - 4, h - 5.5, '#f6edd7', '#a68756', .65, 1.2);
+    s += rect(3, h - 3.8, w - 6, 2.4, '#c7a163', '#7e6238', .5, .8);
+    const pr = Math.min(3.4, (h - 6) * .28);
+    s += `<circle cx="${w / 2}" cy="${h * .50}" r="${pr}" fill="#e6c88a" stroke="#99763c" stroke-width=".65"/>`;
+    s += `<circle cx="${w / 2}" cy="${h * .50}" r="1.2" fill="#9c6c2d"/>`;
+    return s;
+  }
+
   const hs = Math.min(14, w * .34, resH * .55);
   s += rect((w - hs) / 2, resY + (resH - hs) / 2, hs, hs, '#e4f0f2', '#4c6d75', .7, 1);
   s += line((w - hs) / 2, resY + (resH - hs) / 2, (w + hs) / 2, resY + (resH + hs) / 2, '#7e9ea6', .45);
@@ -458,7 +469,7 @@ function groundFurnSvg(id, g) {
   const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
   const shortTag = {
     dining: 'Dining (6P)', diningBasin: 'Washbasin', kitchen: 'Counter', tvChair: 'Chair', tvChair2: 'Chair', tvTable: 'TV Table', tvFridge: 'Fridge', tvBed: 'Bed', tvAC: 'AC',
-    bed1: 'Bed 1', bed2: 'Bed 2', bed2AC: 'AC', washer: 'Washer', reservoir: 'Reservoir', bikeShed: 'Bike Garage',
+    bed1: 'Bed 1', bed2: 'Bed 2', bed2AC: 'AC', homeTemple: 'Temple', washer: 'Washer', reservoir: 'Reservoir', bikeShed: 'Bike Garage',
     f1Lounge: 'Pantry / Desk', f1LivingSofa: 'Living Sofa', f1Bed3: 'Front Bed', f1Bed3Ward: 'Wardrobe'
   }[id];
   if (id === 'dining') {
@@ -466,6 +477,8 @@ function groundFurnSvg(id, g) {
     s += wording(cx, cy, shortTag, 5.4, 'fill="#5a4834" font-weight="650"');
   } else if (id === 'diningBasin') {
     s += wording(cx, cy + 5.5, shortTag, 4.4, 'fill="#304850" font-weight="650" stroke="#e4eef0" stroke-width="1.4" paint-order="stroke"');
+  } else if (id === 'homeTemple') {
+    s += wording(cx, cy - 2.5, shortTag, 4.4, 'fill="#5e451e" font-weight="700" stroke="#f6edd7" stroke-width="1.4" paint-order="stroke"');
   } else if (id === 'bed1' || id === 'bed2' || id === 'tvBed' || id === 'f1Bed3') {
     s += wording(cx, cy + 4, shortTag, 6.8, 'fill="#5c4739" font-weight="650"');
     s += wording(cx, cy + 12.5, `${ft(o.w)} × ${ft(o.h)}`, 5.4, 'fill="#725a49"');
@@ -841,7 +854,7 @@ function houseSvgParts(floor, printOnly = false, noInteriors = typeof municipali
 
     s += houseSwingDoor(g.leftW + 70, HOUSE_RIGHT.topH, 30, -1, 0, 0, 1);
     s += houseSwingDoor(g.leftW + HOUSE_RIGHT.bed1W, HOUSE_RIGHT.topH + 4, 28, 0, 1, 1, 0);
-    s += houseSwingDoor(g.leftW + HOUSE_RIGHT.kitchenW + HOUSE_RIGHT.tvRoomW + 4, HOUSE_RIGHT.topH, 30, 1, 0, 0, 1);
+    s += houseSwingDoor(g.totalW - 3, HOUSE_RIGHT.topH, 30, -1, 0, 0, 1);
 
     const b1DoorR = g.utilityW + g.bath1W - 3;
     const b1Span = Math.min(26, g.bath1W - 8);
@@ -1166,6 +1179,7 @@ function houseInspector() {
       bed1: '6′ × 7′ bed inside ground Bedroom 1 (13′ × 10′).',
       bed2: '5′ × 7′ bed inside ground Bedroom 2 (13′ × 10′).',
       bed2AC: 'Overhead split AC mounted high on the south side outer wall of Bedroom 2.',
+      homeTemple: 'Home temple (mandir) placed on the south AC outer wall beside the 5′ × 7′ bed in Bedroom 2.',
       washer: 'Located in the ground-only far-left tin-shed utility bay (no concrete slab above), with back access to the 10′ garden.',
       reservoir: 'Water reservoir and twin utensils wash area inside the tin-shed reservoir bay, accessed directly from under the stairs beside the fridge.',
       bikeShed: 'Proposed corrugated tin-shed garage for bikes inside the 8′ front open space, positioned clear of the Main Entry swing and 3′ north side lane.',
@@ -1201,6 +1215,9 @@ function houseAlerts(floor, g) {
           issues.push(`${houseFurnMeta[stairKeys[i]][0]} and ${houseFurnMeta[stairKeys[j]][0].toLowerCase()} overlap in plan.`);
         }
       }
+    }
+    if (overlap(groundFurnBounds('bed2', g), groundFurnBounds('homeTemple', g))) {
+      issues.push('Bedroom 2 bed and home temple overlap in plan.');
     }
     if (g.bath2W < 48) issues.push(`Bathroom 2 width (${ft(g.bath2W)}) is tight.`);
     const b2Shared = g.leftW - Math.max(g.blueX, g.utilityW + g.bath1W);

@@ -504,7 +504,7 @@
       {"from": "tvRoom", "to": "veranda", "wall_x_in": 480, "y1_in": 82, "y2_in": 112, "span_in": 30, "type": "door"},
       {"from": "kitchen", "to": "bed1", "wall_y_in": 114, "x1_in": 280, "x2_in": 310, "span_in": 30, "type": "door"},
       {"from": "bed1", "to": "bed2", "wall_x_in": 396, "y1_in": 118, "y2_in": 146, "span_in": 28, "type": "door"},
-      {"from": "veranda", "to": "bed2", "wall_y_in": 114, "x1_in": 484, "x2_in": 514, "span_in": 30, "type": "door"},
+      {"from": "veranda", "to": "bed2", "wall_y_in": 114, "x1_in": 519, "x2_in": 549, "span_in": 30, "type": "door", "hinge": "right corner against east outer wall", "swing": "inward"},
       {"from": "underStairs", "to": "tinReservoir", "wall_x_in": 72, "y1_in": 146, "y2_in": 172, "span_in": 26, "type": "door", "note": "Reservoir entry door beside under-stair fridge"},
       {"from": "underStairs", "to": "bath1", "wall_y_in": 174, "x1_in": 127, "x2_in": 153, "span_in": 26, "type": "door", "hinge": "right corner", "swing": "inward"},
       {"from": "openPassage", "to": "bath2", "wall_y_in": 174, "x1_in": 211, "x2_in": 237, "span_in": 26, "type": "door", "hinge": "right corner", "swing": "inward"}
@@ -521,7 +521,8 @@
       "tvAC": {"dx_in": 38, "dy_in": 0, "w_in": 34, "h_in": 8, "r_deg": 0, "wall": "north outer wall"},
       "bed1": {"dx_in": 82, "dy_in": 36, "w_in": 72, "h_in": 84, "r_deg": 180, "size": "6x7 ft", "headboard": "south wall"},
       "bed2": {"dx_in": 72, "dy_in": 60, "w_in": 60, "h_in": 84, "r_deg": 90, "size": "5x7 ft", "headboard": "east front wall"},
-      "bed2AC": {"dx_in": 14, "dy_in": 112, "w_in": 34, "h_in": 8, "r_deg": 180, "wall": "south outer wall"},
+      "bed2AC": {"dx_in": 10, "dy_in": 112, "w_in": 34, "h_in": 8, "r_deg": 180, "wall": "south outer wall"},
+      "homeTemple": {"dx_in": 46, "dy_in": 102, "w_in": 24, "h_in": 18, "r_deg": 0, "wall": "south outer AC wall", "location": "beside 5x7 ft bed on Bedroom 2 south AC wall"},
       "reservoir": {"dx_in": 8, "dy_in": 32, "w_in": 48, "h_in": 52, "r_deg": 0, "layout": "Wash sinks on top (inside); water reservoir tank on bottom against south outer wall"},
       "bikeShed": {"dx_in": 6, "dy_in": 128, "w_in": 84, "h_in": 98, "r_deg": 0, "zone": "8 ft front yard", "type": "Proposed tin-shed bike garage (2 bikes)"}
     }
